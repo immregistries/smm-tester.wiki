@@ -10,6 +10,8 @@ A Java web application (WAR) that can be deployed in Tomcat. This allows for tes
 
 A stand-alone Java application that can be used as a client for the Aggregate Analysis Reporting Tool (AART) to connect to.
 
+[Latest Release](https://github.com/immregistries/smm-tester/releases/tag/v2.10-client)
+
 Here is the command for running the client:
 
 `java -classpath tester.jar;lib\* org.immregistries.smm.tester.CertifyClient tester.config.txt` 
