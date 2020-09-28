@@ -4,7 +4,7 @@ The Simple Message Mover / Tester was originally written to support connecting t
 
 A Java web application (WAR) that can be deployed in Tomcat. This allows for testing connections to IIS. 
 
-[Latest Release](https://github.com/immregistries/smm-tester/releases/tag/v2.10)
+[Latest Release](https://github.com/immregistries/smm-tester/releases)
 
 # SMM/Tester Client
 
@@ -14,7 +14,7 @@ A stand-alone Java application that can be used as a client for the Aggregate An
 
 Here is the command for running the client:
 
-`java -classpath tester.jar;lib\* org.immregistries.smm.tester.CertifyClient tester.config.txt` 
+`java -classpath smm-tester-2.25.1-jar-with-dependencies.jar org.immregistries.smm.tester.CertifyClient tester.config.txt` 
 
 See [tester.config.txt](https://github.com/immregistries/smm-tester/blob/master/src/data/tester.config.txt) example. 
 
