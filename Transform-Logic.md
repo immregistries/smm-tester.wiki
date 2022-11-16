@@ -1,4 +1,8 @@
-Messages can be transformed
+The SMM/Tester supports a simple system for modifying messages. This was adapted to meet testing requirements and is functional but not a complete system for modifications. 
+
+# Testing Transforms
+
+These transforms can be tried out on the [SMM/Tester Message Modifier](https://florence.immregistries.org/tester/ModifyMessageServlet) .
 
 # Custom Transforms
 
