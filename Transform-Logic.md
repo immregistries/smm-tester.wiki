@@ -796,6 +796,19 @@ These are the prefixes that are recognized:
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
 
+Simply moves the name from the middle name position to the first name position, concatenated behind the name. Unless the middle name is empty, then it tries to find the second name behind the first and moves that to the middle name. If there is no first name, or the middle name is missing and the first name does not have an extra name, then no change is made. This function is not safe for use on real data. If the first name contains three or more names, it assumes the first name is the first name, and the rest are part of the middle name. Thus "Mary Ann" will be split. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Sam, Liam|Sam Liam, |
+|Sam Liam, |Sam, Liam|
+|SamLiam, |SamLiam, |
+|Sam, |Sam, |
+|, Liam|, Liam|
+|Mary Ann Sue, |Mary, Ann Sue|
+
 ## Phone Change
 
 `run procedure PHONE_CHANGE`
