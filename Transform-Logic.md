@@ -79,6 +79,7 @@ The following values are available for reference in the immunization context:
 * SUFFIX
 * GENDER
 * BOY_OR_GIRL, GIRL, BOY
+* ALIAS_BOY_OR_GIRL, ALIAS_GIRL, ALIAS_BOY
 * VFC, VFC_LABEL
 * GIRL_MIDDLE, BOY_MIDDLE, BOY_OR_GIRL_MIDDLE
 * GIRL_MIDDLE_INITIAL, BOY_MIDDLE_INITIAL
@@ -186,6 +187,7 @@ Problems might exist in the message that need to be fixed. For example there can
 
 The first one removes any ampersands in files. The second one removes escape characters. These should not be used in messages where ampersands and escape characters are expected to be used. 
 
+AT one time, some systems could accept a mother's maiden name without the mother's first name also indicated. If the mother's maiden name is indicated but not the first name, then this attempts to find the mother's name in NK1 and add it, or if not able to do this to clear the entire value in PID-6. 
 
 ## Adding Segments
 
@@ -218,6 +220,13 @@ Segments can also be removed as such:
 `remove segment PID`
 
 `remove segment RXA#2`
+
+## Removing Repeatable Field
+
+Fields that repeat can be removed based on a value found in the repeat. This example removes the Medicaid Number from the list of patient identifiers. This is used when a receiving system cannot process a certain type of repeat. 
+
+`remove repeat PID-3.5 valued MA'
+
 
 ## Removing Observations
 
