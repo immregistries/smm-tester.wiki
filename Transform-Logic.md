@@ -263,15 +263,33 @@ This means that the transformation will only take affect if the patient’s age 
 
 `run procedure ADDRESS_STREET_CHANGE`
 
+This will change the name of the street the address indicates. This is not as good as was hoped for, such as picking a new name that might be a variation of the original one. The biggest impediment is that the address is not a real address, so it's not possible to vary it in a way that keeps it as a mailable address. 
+
+The function assumes that the street is in this format [street_number] [street_name] [street_type]. The street name will be replaced without inspection.
+
+Example:
+
+|Input|Output|
+|-----|------|
+|1562 Weerijnen Ln|1562 Meurne Ln|
+
 ## Address Street Typo
 
 `run procedure ADDRESS_STREET_TYPO`
+
+This uses the standard typo logic to introduce one issue into the street. This will ensure it is slightly different, but mostly the same. 
+
+|Input|Output|
+|-----|------|
+|1562 Weerijnen Ln|1562 Weerijnen Lm|
 
 [See Typo](#typo)
 
 ## Administrative Sex Variation
 
 `run procedure ADMINISTRATIVE_SEX_VARIATION`
+
+Allows for switching between `M` and `F`.  If you want to use the value `U`, then start the first test message on `U` and it will transition to `F`. If you leave the field blank then it will go to `U`. 
 
 ## Anonymize and Update Record
 
@@ -369,9 +387,13 @@ Examples:
 
 `run procedure EMAIL_CHANGE`
 
+Replaces email with a newly generated email. Same as Email Typo, it only acts on emailsthat are already present in the message in PID-13. If there is no value then no email will be generated. An email is any value in PID-13.4 that has an `@` sign. 
+
 ## Email Typo
 
 `run procedure EMAIL_TYPO`
+
+Only affects the value in PID-13.4. It will check all repeats and if it sees content that includes a ampersand, it will create a typo. There is no need to specially designate it. Just to be aware, the ampersand could be typoed and if it is running the procedure again will not detect that this is an email address. Thus running this repeatedly might give inconsistent number of typos. 
 
 [See Typo](#typo)
 
@@ -891,9 +913,13 @@ Examples:
 
 `run procedure PHONE_CHANGE`
 
+Replaces phone with a newly generated phone or email. Same as the Phone Typo, it only acts on phones that are already present in the message in PID-13. If there is no value then no phone will be generated. A phone is considered to be any value in PID-13.7 that is more than 3 characters long.
+
 ## Phone Typo
 
 `run procedure PHONE_TYPO`
+
+Only affects the value in PID-13.7. It will check all repeats and if it sees content longer at least 4 characters long it will create a typo in it. It does not check any other value in PID-13, and does not depend on designating this as a phone number. The area code is not affected. 
 
 [See Typo](#typo)
 
