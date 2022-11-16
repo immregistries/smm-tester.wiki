@@ -838,3 +838,18 @@ Examples
 |Smith, Sam, |Smith, Sam, Jr|
 |Smith, Sam, UNKNOWN|Smith, Sam, Jr|
 
+## Typo
+
+Procedures for inducing a typo in user entered fields are all solved with the same logic. A random letter is chosen in the name, any letter after the first one. (The first one is never typoed.) The randomly chosen letter is replaced with a letter that sits next to it on the keyboard.
+
+Examples
+
+|Input|Output|
+|-----|------|
+|Samuel|Sajuel|
+|Emily|Emoly|
+|Mary Sue|Magy Sue|
+|Ye Sune|Ye Sume|
+|CARPENTER|CATPENTER|
+
+There is an interesting article on typing mistakes here: https://datagenetics.com/blog/november42012/index.html I did not end up following this, but want to keep this for future reference in case we want to make further improvements.
