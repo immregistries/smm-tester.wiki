@@ -233,77 +233,143 @@ This means that the transformation will only take affect if the patient’s age 
 
 # Procedures
 
-## Add Funding Eligibility To All RXA
+## Add Funding Eligibility to all RXA
 
 ADD_FUNDING_ELGIBILITY_TO_ALL_RXA
 
-## Remove Vaccination Groups
+## Add OBX for Funding Eligibility to all Administered RXA
+
+ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_ADMINISTERED_RXA
+
+## Add OBX for Funding Eligibility to all RXA
+
+ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_RXA
+
+## Add OBX for Funding Source to all Administered RXA
+
+ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_ADMINISTERED_RXA
+
+## Add OBX for Funding Source to all RXA
+
+ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_RXA
+
+## Address City Typo
+
+ADDRESS_CITY_TYPO
+
+## Address Street Change
+
+ADDRESS_STREET_CHANGE
+
+## Address Street Typo
+
+ADDRESS_STREET_TYPO
+
+## Administrative Sex Variation
+
+ADMINISTRATIVE_SEX_VARIATION
+
+## Anonymize and Update Record
+
+ANONYMIZE_AND_UPDATE_RECORD
+
+## Date of Birth Day Shift
+
+DATE_OF_BIRTH_DAY_SHIFT
+
+## Date of Birth Month Day Swap
+
+DATE_OF_BIRTH_MONTH_DAY_SWAP
+
+## Date of Birth Month Shift
+
+DATE_OF_BIRTH_MONTH_SHIFT
+
+## Date of Birth Rectify
+
+DATE_OF_BIRTH_RECTIFY
+
+## Date of Birth Year Shift
+
+DATE_OF_BIRTH_YEAR_SHIFT
+
+## Email Change
+
+EMAIL_CHANGE
+
+## Email Typo
+
+EMAIL_TYPO
+
+## First Name Add Variation
+
+FIRST_NAME_ADD_VARIATION
+
+## First Name Add Variation
+
+FIRST_NAME_ALTERNATIVE_BEGINNINGS
+
+## First Name Alternative Beginnings
+
+FIRST_NAME_ALTERNATIVE_ENDINGS
+
+## First Name Alternative Endings
+
+FIRST_NAME_ALTERNATIVE_VOWELS
+
+## First Name Alternative Vowels
+
+FIRST_NAME_CONVERT_TO_NICKNAME
+
+## First Name Convert to Nickname
+
+FIRST_NAME_REMOVE_AIRA_SUFFIX
+
+## First Name Remove AIRA Suffix
+
+FIRST_NAME_REPEATED_CONSONANTS
+
+## First Name Repeated Consonants
+
+FIRST_NAME_TYPO
+
+## First Name Typo
+
+LAST_NAME_HYPHENATE_OR_SWAP
+
+## Last Name Hyphenate or Swap
+
+LAST_NAME_HYPHENATE_VARIATION
+
+## Last Name Hyphenate Variation
+
+LAST_NAME_PREFIX_VARIATION
+
+## Last Name Prefix Variation
+
+LAST_NAME_REMOVE_AIRA_SUFFIX
+
+## Last Name Remove AIRA Suffix
+
+LAST_NAME_TYPO
+
+## Last Name Typo
+
+MIDDLE_NAME_IN_FIRST_NAME_VARIATION
+
+## Middle Name In First Name Variation
+
+PHONE_CHANGE
+
+## Phone Change
+
+PHONE_TYPO
+
+## Phone Typo
 
 REMOVE_VACCINATION_GROUPS
 
-## ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_RXA
+## Suffix Variation
 
-## ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_ADMINISTERED_RXA
-
-## ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_RXA
-
-## ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_ADMINISTERED_RXA
-
-## ANONYMIZE_AND_UPDATE_RECORD
-
-## FIRST_NAME_REMOVE_AIRA_SUFFIX
-
-## LAST_NAME_REMOVE_AIRA_SUFFIX
-
-## FIRST_NAME_CONVERT_TO_NICKNAME
-
-## FIRST_NAME_ADD_VARIATION
-
-## LAST_NAME_HYPHENATE_OR_SWAP
-
-## LAST_NAME_HYPHENATE_VARIATION
-
-## LAST_NAME_PREFIX_VARIATION
-
-## FIRST_NAME_ALTERNATIVE_VOWELS
-
-## FIRST_NAME_REPEATED_CONSONANTS
-
-## FIRST_NAME_ALTERNATIVE_BEGINNINGS
-
-## FIRST_NAME_ALTERNATIVE_ENDINGS
-
-## MIDDLE_NAME_IN_FIRST_NAME_VARIATION
-
-## SUFFIX_VARIATION
-
-## LAST_NAME_TYPO
-
-## FIRST_NAME_TYPO
-
-## ADDRESS_STREET_CHANGE
-
-## ADDRESS_STREET_TYPO
-
-## ADDRESS_CITY_TYPO
-
-## DATE_OF_BIRTH_MONTH_DAY_SWAP
-
-## DATE_OF_BIRTH_RECTIFY
-
-## DATE_OF_BIRTH_MONTH_SHIFT
-
-## DATE_OF_BIRTH_YEAR_SHIFT
-
-## DATE_OF_BIRTH_DAY_SHIFT
-
-## ADMINISTRATIVE_SEX_VARIATION
-
-## EMAIL_CHANGE
-
-## EMAIL_TYPO
-
-## PHONE_CHANGE
-
-## PHONE_TYPO
+SUFFIX_VARIATION
 
