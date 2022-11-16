@@ -986,7 +986,15 @@ Only affects the value in PID-13.7. It will check all repeats and if it sees con
 
 ## Remove Vaccination Groups
 
-`run procedure REMOVE_VACCINATION_GROUPS`
+`run procedure REMOVE_VACCINATION_GROUPS where [Field Ref] equals '[Value]'`
+
+This is a general purpose procedure to remove all segments associated with a specific vaccination criteria that meet a specific condition. This was originally developed to remove all refused vaccinations from production messages being sent to IIS. When running the message you must specify which field in the segment group to look at and what value it must be. If the value is met then that ORC/RXA/OBX group is removed from the message. 
+
+Example that shows removing all refusals from the message:
+
+`run procedure Remove_Vaccination_Groups where RXA-20 equals 'RE'`
+
+
 
 ## Suffix Variation
 
