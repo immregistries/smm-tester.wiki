@@ -319,7 +319,88 @@ FIRST_NAME_ALTERNATIVE_VOWELS
 
 ## First Name Alternative Vowels
 
-FIRST_NAME_CONVERT_TO_NICKNAME
+`run procedure FIRST_NAME_CONVERT_TO_NICKNAME`
+
+Will cycle from name to nickname and then back to name, each procedure is called. Here is an example cycle with "Henry":
+
+> Henry --> Hen
+> Hen --> Henry
+> Henry --> Hy
+> Hy --> Henry
+> Henry --> Hal
+> Hal --> Henry
+> Henry --> Hen
+> Hen --> Henry
+> Henry --> Harry
+> Harry --> Harold
+> Harold --> Harry
+> Harry --> Harold
+> Harold --> Har
+> Harry --> Henry
+> Henry --> Hy
+> Hy --> Henry
+> Henry --> Hal
+> Hal --> Henry
+> Henry --> Hy
+> Hy --> Henry
+
+As you can see every name can have more than one nickname. Here is a more complicated example:
+
+> Isabella --> Izzie
+> Izzie --> Isabella
+> Isabella --> Izzie
+> Izzie --> Isabel
+> Isabel --> Bella
+> Bella --> Arabella
+> Arabella --> Bel
+> Bel --> Isabel
+> Isabel --> Tib
+> Tib --> Isabeau
+> Isabeau --> Tibbie
+> Tibbie --> Isabella
+> Isabella --> Tib
+> Tib --> Isobel
+> Isobel --> Bella
+> Bella --> Isobel
+> Isobel --> Issy
+> Issy --> Isobel
+> Isobel --> Bel
+> Bel --> Arabella
+
+In this example the nicknames also map back to more than one possible name. So this can cycle between different names and nicknames.
+
+If the starting name does not have a nickname then it is replaced with a new name that will have a nickname. Here is an example starting at "Hello":
+
+> Hello --> Sammy
+> Sammy --> Samuel
+> Samuel --> Sam
+> Sam --> Samuel
+> Samuel --> Sam
+> Sam --> Samuel
+
+The nickname list was taken from this website: https://www.familiesunearthed.com/nicknames.htm  Most of these names are historic. They might work well for older patients, but younger patients may have other nicknames. The challenge is that modern nicknames are highly inconsistent and not likely to be useful for this type of exercise. If we find a list of additional nicknames to add, I'll be happy to add them. The current list has 387 names mapping to 281 nicknames, for a total of 746 unique links. 
+
+The last function is that the case of the name will match what is entered in. The names are mixed case by default, but if the input is all-caps or all-lower case then it will keep that. 
+
+Example:
+
+> HENRY --> HAL
+> HAL --> HENRY
+> HENRY --> HENNY
+> HENNY --> HENRY
+> HENRY --> HARRY
+> HARRY --> HAROLD
+> HAROLD --> HARRY
+> HARRY --> HAROLD
+
+Another example:
+
+> henry --> henny
+> henny --> henry
+> henry --> hal
+> hal --> henry
+> henry --> henny
+> henny --> henry
 
 ## First Name Convert to Nickname
 
