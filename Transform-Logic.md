@@ -235,91 +235,121 @@ This means that the transformation will only take affect if the patient’s age 
 
 ## Add Funding Eligibility to all RXA
 
-ADD_FUNDING_ELGIBILITY_TO_ALL_RXA
+`run procedure ADD_FUNDING_ELGIBILITY_TO_ALL_RXA`
 
 ## Add OBX for Funding Eligibility to all Administered RXA
 
-ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_ADMINISTERED_RXA
+`run procedure ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_ADMINISTERED_RXA`
 
 ## Add OBX for Funding Eligibility to all RXA
 
-ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_RXA
+`run procedure ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_RXA`
 
 ## Add OBX for Funding Source to all Administered RXA
 
-ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_ADMINISTERED_RXA
+`run procedure ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_ADMINISTERED_RXA`
 
 ## Add OBX for Funding Source to all RXA
 
-ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_RXA
+`run procedure ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_RXA`
 
 ## Address City Typo
 
-ADDRESS_CITY_TYPO
+`run procedure ADDRESS_CITY_TYPO`
 
 ## Address Street Change
 
-ADDRESS_STREET_CHANGE
+`run procedure ADDRESS_STREET_CHANGE`
 
 ## Address Street Typo
 
-ADDRESS_STREET_TYPO
+`run procedure ADDRESS_STREET_TYPO`
 
 ## Administrative Sex Variation
 
-ADMINISTRATIVE_SEX_VARIATION
+`run procedure ADMINISTRATIVE_SEX_VARIATION`
 
 ## Anonymize and Update Record
 
-ANONYMIZE_AND_UPDATE_RECORD
+`run procedure ANONYMIZE_AND_UPDATE_RECORD`
 
 ## Date of Birth Day Shift
 
-DATE_OF_BIRTH_DAY_SHIFT
+`run procedure DATE_OF_BIRTH_DAY_SHIFT`
 
 ## Date of Birth Month Day Swap
 
-DATE_OF_BIRTH_MONTH_DAY_SWAP
+`run procedure DATE_OF_BIRTH_MONTH_DAY_SWAP`
 
 ## Date of Birth Month Shift
 
-DATE_OF_BIRTH_MONTH_SHIFT
+`run procedure DATE_OF_BIRTH_MONTH_SHIFT`
 
 ## Date of Birth Rectify
 
-DATE_OF_BIRTH_RECTIFY
+`run procedure DATE_OF_BIRTH_RECTIFY`
 
 ## Date of Birth Year Shift
 
-DATE_OF_BIRTH_YEAR_SHIFT
+`run procedure DATE_OF_BIRTH_YEAR_SHIFT`
 
 ## Email Change
 
-EMAIL_CHANGE
+`run procedure EMAIL_CHANGE`
 
 ## Email Typo
 
-EMAIL_TYPO
+`run procedure EMAIL_TYPO`
 
 ## First Name Add Variation
 
-FIRST_NAME_ADD_VARIATION
+`run procedure FIRST_NAME_ADD_VARIATION`
+
+The first name will be varied by shifting between these three states:
+
+* Name with apostrophe is replaced with name with space, in same place as apostrophe
+* Name with space is removed and name is ensured to be mixed case
+* Name without spaces or apostrophes will have an apostrophe before the first capitalized letter (for words not in upper case) or after the last set of vowels
+
+There are edge cases where a name will not be transformed, for names that are too short or do not have vowels. 
+
+Here are some example transitions. 
+
+|Input|Output|
+|-----|------|
+|De'Shawn|De Shawn|
+|De Shawn|DeShawn|
+|DeShawn|De'Shawn|
+|Deshawn|De'Shawn|
+|DesHawn|Des'Hawn|
+|DESHAWN|DE'SHAWN|
+|Anne|A'Nne|
+|May|Ma'Y|
+|Bee|Bee|
+||Neelima|Nee'Lima|
+|Be e|BeE|
+|Peter|Pe'Ter|
+|O'Henry|O Henry|
+|O Henry|OHenry|
+|OHenry|O'Henry|
+|Deuteaux|Deu'Teaux|
 
 ## First Name Add Variation
 
-FIRST_NAME_ALTERNATIVE_BEGINNINGS
+`run procedure FIRST_NAME_ALTERNATIVE_BEGINNINGS`
 
 ## First Name Alternative Beginnings
 
-FIRST_NAME_ALTERNATIVE_ENDINGS
+`run procedure FIRST_NAME_ALTERNATIVE_ENDINGS`
 
 ## First Name Alternative Endings
 
-FIRST_NAME_ALTERNATIVE_VOWELS
+`run procedure FIRST_NAME_ALTERNATIVE_VOWELS`
 
 ## First Name Convert to Nickname
 
 `run procedure FIRST_NAME_CONVERT_TO_NICKNAME`
+
 
 Will cycle from name to nickname and then back to name, each procedure is called. Here is an example cycle with "Henry":
 
@@ -348,61 +378,41 @@ Will cycle from name to nickname and then back to name, each procedure is called
 
 As you can see every name can have more than one nickname. Here is a more complicated example:
 
-`Isabella --> Izzie`
-
-`Izzie --> Isabella`
-
-`Isabella --> Izzie`
-
-`Izzie --> Isabel`
-
-`Isabel --> Bella`
-
-`Bella --> Arabella`
-
-`Arabella --> Bel`
-
-`Bel --> Isabel`
-
-`Isabel --> Tib`
-
-`Tib --> Isabeau`
-
-`Isabeau --> Tibbie`
-
-`Tibbie --> Isabella`
-
-`Isabella --> Tib`
-
-`Tib --> Isobel`
-
-`Isobel --> Bella`
-
-`Bella --> Isobel`
-
-`Isobel --> Issy`
-
-`Issy --> Isobel`
-
-`Isobel --> Bel`
-
-`Bel --> Arabella`
+|Input|Output|
+|-----|------|
+|Isabella|Izzie|
+|Izzie|Isabella|
+|Isabella|Izzie|
+|Izzie|Isabel|
+|Isabel|Bella|
+|Bella|Arabella|
+|Arabella|Bel|
+|Bel|Isabel|
+|Isabel|Tib|
+|Tib|Isabeau|
+|Isabeau|Tibbie|
+|Tibbie|Isabella|
+|Isabella|Tib|
+|Tib|Isobel|
+|Isobel|Bella|
+|Bella|Isobel|
+|Isobel|Issy|
+|Issy|Isobel|
+|Isobel|Bel|
+|Bel|Arabella|
 
 In this example the nicknames also map back to more than one possible name. So this can cycle between different names and nicknames.
 
 If the starting name does not have a nickname then it is replaced with a new name that will have a nickname. Here is an example starting at "Hello":
 
-`Hello --> Sammy`
-
-`Sammy --> Samuel`
-
-`Samuel --> Sam`
-
-`Sam --> Samuel`
-
-`Samuel --> Sam`
-
-`Sam --> Samuel`
+|Input|Output|
+|-----|------|
+|Hello|Sammy|
+|Sammy|Samuel|
+|Samuel|Sam|
+|Sam|Samuel|
+|Samuel|Sam|
+|Sam|Samuel|
 
 The nickname list was taken from this website: https://www.familiesunearthed.com/nicknames.htm  Most of these names are historic. They might work well for older patients, but younger patients may have other nicknames. The challenge is that modern nicknames are highly inconsistent and not likely to be useful for this type of exercise. If we find a list of additional nicknames to add, I'll be happy to add them. The current list has 387 names mapping to 281 nicknames, for a total of 746 unique links. 
 
@@ -410,86 +420,89 @@ The last function is that the case of the name will match what is entered in. Th
 
 Example:
 
-`HENRY --> HAL`
-
-`HAL --> HENRY`
-
-`HENRY --> HENNY`
-
-
-`HENNY --> HENRY`
-
-`HENRY --> HARRY`
-
-`HARRY --> HAROLD`
-
-`HAROLD --> HARRY`
-
-`HARRY --> HAROLD`
+|Input|Output|
+|-----|------|
+|HENRY|HAL|
+|HAL|HENRY|
+|HENRY|HENNY|
+|HENNY|HENRY|
+|HENRY|HARRY|
+|HARRY|HAROLD|
+|HAROLD|HARRY|
+|HARRY|HAROLD|
 
 Another example:
 
-`henry --> henny`
+|Input|Output|
+|-----|------|
+|henry|henny|
+|henny|henry|
+|henry|hal|
+|hal|henry|
+|henry|henny|
+|henny|henry|
 
-`henny --> henry`
-
-`henry --> hal`
-
-`hal --> henry`
-
-`henry --> henny`
-
-`henny --> henry`
 
 ## First Name Remove AIRA Suffix
 
-FIRST_NAME_REMOVE_AIRA_SUFFIX
+`run procedure FIRST_NAME_REMOVE_AIRA_SUFFIX`
 
 ## First Name Repeated Consonants
 
-FIRST_NAME_REPEATED_CONSONANTS
+`run procedure FIRST_NAME_REPEATED_CONSONANTS`
 
 ## First Name Typo
 
-FIRST_NAME_TYPO
+`run procedure FIRST_NAME_TYPO`
 
 ## Last Name Hyphenate or Swap
 
-LAST_NAME_HYPHENATE_OR_SWAP
+`run procedure LAST_NAME_HYPHENATE_OR_SWAP`
+
+Will reverse names that have a dash. If there is no dash then the a random last name is appended with a dash separating. If in mixed case the beginning letter of each name will always be capitalized. Otherwise it will keep lower or upper case. 
+
+|Input|Output|
+|-----|------|
+|Smith-Jones|Jones-Smith|
+|Smith-jones|Jones-Smith|
+|smith-jones|jones-smith|
+|Smith|Smith-Hougen|
+|JONES|JONES-SPONLAND|
+|carpenter|carpenter-lueatos|
 
 ## Last Name Hyphenate Variation
 
-LAST_NAME_HYPHENATE_VARIATION
+`run procedure LAST_NAME_HYPHENATE_VARIATION`
 
 ## Last Name Prefix Variation
 
-LAST_NAME_PREFIX_VARIATION
+`run procedure LAST_NAME_PREFIX_VARIATION`
 
 ## Last Name Remove AIRA Suffix
 
-LAST_NAME_REMOVE_AIRA_SUFFIX
+`run procedure LAST_NAME_REMOVE_AIRA_SUFFIX`
 
 ## Last Name Typo
 
-LAST_NAME_TYPO
+`run procedure LAST_NAME_TYPO`
 
 ## Middle Name In First Name Variation
 
-MIDDLE_NAME_IN_FIRST_NAME_VARIATION
+`run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
 
 ## Phone Change
 
-PHONE_CHANGE
+`run procedure PHONE_CHANGE`
 
 ## Phone Typo
 
-PHONE_TYPO
+`run procedure PHONE_TYPO`
 
 ## Remove Vaccination Groups
 
-REMOVE_VACCINATION_GROUPS
+`run procedure REMOVE_VACCINATION_GROUPS`
 
 ## Suffix Variation
 
-SUFFIX_VARIATION
+`run procedure SUFFIX_VARIATION`
 
