@@ -322,6 +322,36 @@ Allows for switching between `M` and `F`.  If you want to use the value `U`, the
 
 `run procedure ANONYMIZE_AND_UPDATE_RECORD`
 
+The purpose of this procedure is to modify the message so that the patient identifying information has been changed so that the patient will likely not match with this same message sent previously. The other change is to move foward all the dates of the message so that it appears this message was generated yesterday. This ensures that example message do not appear to be dated, but rather to represent recent events. 
+
+Fields Modified
+
+|Field|Modification|
+|-----|------------|
+|MSH-7 Date/Time of Message|The date is moved forward to represent yesterday's date, hereafter referred to as 'message date'|
+|PID-7 Date/Time of Birth|The date is moved forward in time the same number of days as the message date|
+|PID-3 Patient Identifier List|The medical record nubmer is assumed to be in the first repetition and if present is replaced with a newly randomly generated medical record number|
+|PID-5.1 Patient Name - Family Name|If present, a newly randomized last name, usually a US county name, appended with 'AIRA'|
+|PID-5.2 Patient Name - Given Name|If present, a newly randomized girl name, if PID-8 Administered Sex is F, otherwise it is given a newly randomized boy name|
+|PID-5.3 Patient Name - Additional Names|If present, a newly randomized girl name, if PID-8 Administered Sex is F, otherwise it is given a newly randomized boy name, appended with 'AIRA'|
+|PID-6.1 Mother's Maiden Name - Family Name|If present, a newly randomized last name, usually a US county name, appended with 'AIRA' |
+|PID-6.2 Mother's Maiden Name - Given Name|If present, a newly randomized girls name, appended with 'AIRA'|
+|PID-11 Patient Address|A newly randomized patient address, not a valid mailable address, but city, state and zip are correct. |
+|PID-13 Phone Number - Home|Any phone or email listed in repeats will be replaced with a newly randomized phone or email|
+|PD1-13 Protection Indicator Effective Date|The date is moved forward in time the same nubmer of days as the message date|
+|PD1-13 Immunization Registry Effective Date|The date is moved forward in time the same nubmer of days as the message date|
+|PD1-13 Publicity Code Effective Date|The date is moved forward in time the same nubmer of days as the message date|
+|NK1-2 Name|If relationship is `MTH`, `GRD`, ``, or `FTH` and if present, last, first and middle names are updated with randonly selected mothers or fathers name, appendeded with AIRA. |
+|NK1-4 address|If present the address is replaced with the same address as was randomly generated for the patient. |
+|ORC-2 Placer Order Number|If present, the value is replaced with `A` + newly generated MRN in PID-3 + the ORC count to this position in the message|
+|ORC-3 Filler Order Number|If present, the value is replaced with `B` + newly generated MRN in PID-3 + the ORC count to this position in the message||||
+|RXA-3 Date/Time Start of Administration|If present the date is moved forward in time the same nubmer of days as the message date|
+|RXA-3 Date/Time Start End of Administration|If present the date is moved forward in time the same nubmer of days as the message date|
+|RXA-16 Substance Expiration Date|If present the date is moved forward in time the same nubmer of days as the message date|
+|OBX-14 Date/Time of Observation|If present the date is moved forward in time the same nubmer of days as the message date|
+|OBX-5 Observation Value where OBX-3 = `29769-7`|If present the date is moved forward in time the same nubmer of days as the message date|
+
+
 ## Date of Birth Day Shift
 
 `run procedure DATE_OF_BIRTH_DAY_SHIFT`
