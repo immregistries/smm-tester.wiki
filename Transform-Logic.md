@@ -243,19 +243,42 @@ Adds a default OBX segment to any ORC/RXA segment group that does not have an OB
 
 ## Add OBX for Funding Eligibility to all Administered RXA
 
-`run procedure ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_ADMINISTERED_RXA`
+`run procedure ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_ADMINISTERED_RXA`Adds a default OBX segment to any ORC/RXA segment group, where RXA-9 = `00` and that does not have an OBX that contains = `|64994-7`.
+
+`OBX|%d|CE|64994-7^Vaccine funding program eligibility category^LN|%d|V01^Not VFC eligible^HL70064||||||F|||20150817|||VXC40^Eligibility captured at the immunization level^CDCPHINVS|`
+
+The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there is no previous OBX-2 value or it cannot be parsed as a number then it puts in the count of OBX up to that point. It does not modify any OBX values in other OBX segments that may be present already in the message. 
 
 ## Add OBX for Funding Eligibility to all RXA
 
 `run procedure ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_RXA`
 
+Adds a default OBX segment to any ORC/RXA segment group that does not have an OBX that contains = `|64994-7`.
+
+`OBX|%d|CE|64994-7^Vaccine funding program eligibility category^LN|%d|V01^Not VFC eligible^HL70064||||||F|||20150817|||VXC40^Eligibility captured at the immunization level^CDCPHINVS|`
+
+The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there is no previous OBX-2 value or it cannot be parsed as a number then it puts in the count of OBX up to that point. It does not modify any OBX values in other OBX segments that may be present already in the message. 
+
 ## Add OBX for Funding Source to all Administered RXA
 
 `run procedure ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_ADMINISTERED_RXA`
 
+Adds a default OBX segment to any ORC/RXA segment group, where RXA-9 = `00` and that does not have an OBX that contains = `|30963-3`.
+
+`OBX|%d|CE|30963-3^Vaccine Funding Source^LN|%d|VXC50^Public^CDCPHINVS||||||F|`
+
+The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there is no previous OBX-2 value or it cannot be parsed as a number then it puts in the count of OBX up to that point. It does not modify any OBX values in other OBX segments that may be present already in the message. 
+
+
 ## Add OBX for Funding Source to all RXA
 
 `run procedure ADD_OBX_FOR_FUNDING_SOURCE_TO_ALL_RXA`
+
+Adds a default OBX segment to any ORC/RXA segment group that does not have an OBX that contains = `|30963-3`.
+
+`OBX|%d|CE|30963-3^Vaccine Funding Source^LN|%d|VXC50^Public^CDCPHINVS||||||F|`
+
+The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there is no previous OBX-2 value or it cannot be parsed as a number then it puts in the count of OBX up to that point. It does not modify any OBX values in other OBX segments that may be present already in the message. 
 
 ## Address City Typo
 
