@@ -338,6 +338,98 @@ Here are some example transitions.
 
 `run procedure FIRST_NAME_ALTERNATIVE_BEGINNINGS`
 
+Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter. 
+
+Here are the examples:
+
+|Input|Output|
+|-----|------|
+|Sam|Tsam|
+|Liam|Jiam|
+|Noah|Moah|
+|Oliver|Aliver|
+|Elijah|Alijah|
+|James|Games|
+|William|Villiam|
+|Benjamin|Venjamin|
+|Lucas|Jucas|
+|Henry|Venry|
+|Olivia|Alivia|
+|Emma|Amma|
+|Charlotte|Sarlotte|
+|Amelia|Emelia|
+|Ava|Eva|
+|Sophia|Tsophia|
+|Isabella|Esabella|
+|Mia|Nia|
+|Evelyn|Avelyn|
+|Harper|Varper|
+
+This is the list of substitutions, the top ones are tried first and the rest in order. This ensures the three digit, then two digit match before trying to match the single digits. 
+
+|Consonant|Substitution|
+|-----|------|
+|chr|kr|
+|spl|pl|
+|squ|qu|
+|thr|fr|
+|bl|l|
+|br|r|
+|ch|s|
+|cl|kl|
+|cr|kr|
+|dr|tr|
+|dw|tw|
+|fl|l|
+|fr|th|
+|gl|l|
+|gr|g|
+|kl|l|
+|kr|chr|
+|pl|l|
+|pr|r|
+|sc|c|
+|sh|th|
+|sk|c|
+|sl|l|
+|sn|n|
+|sp|p|
+|st|t|
+|str|t|
+|sw|w|
+|th|f|
+|tr|r|
+|tw|w|
+|wr|r|
+|qu|k|
+|a|e|
+|b|v|
+|c|k|
+|d|th|
+|e|a|
+|f|b|
+|g|k|
+|h|v|
+|i|e|
+|j|g|
+|k|c|
+|l|j|
+|m|n|
+|n|m|
+|o|a|
+|p|qu|
+|q|p|
+|r|h|
+|s|ts|
+|t|l|
+|u|y|
+|v|w|
+|w|v|
+|x|ek|
+|y|w|
+|z|s|
+
+
 ## First Name Alternative Endings
 
 `run procedure FIRST_NAME_ALTERNATIVE_ENDINGS`
@@ -345,6 +437,65 @@ Here are some example transitions.
 ## First Name Alternative Vowels
 
 `run procedure FIRST_NAME_ALTERNATIVE_VOWELS`
+
+The algorithm randomly selects a vowel or vowel combination and tries to substitute with another randomly selected vowel that is considered be similar to it in pronunciation in at least some English words. It has no context, so often the substitution will make little sense in it's position. But it seems to make sensible replacements, that many are possible, if not all of them likely. This algorithm does not guarantee to find a substitution. It will not work if there are no vowels or no vowels passed the first position. If the name begins with a vowel then no substitution is made. If a substitution can not be randomly found in 100 tries, then the name is not changed, but rather left as is. 
+
+Here are the groups of vowels that are considered to be self-replaceable:
+
+* a, ai, ay, ei, ey, ea
+* ar, ai
+* e, ee, ea, ie, ei
+* e, ea
+* er, ur, ir, or, ear, ar
+* i, y
+* i, ie, y, uy
+* o, oa, ow
+* oi, oy
+* oo, u, ou
+* ou, ow
+* ow, aw, au
+* u, ew, eu, ue, ui
+* ouu, o, oo, ew, ue, ui, ou
+
+Here are example outputs:
+
+|Input|Output|
+|-----|------|
+|Sammie|Sammiea|
+|Sammie|Sammye|
+|Sammie|Sammei|
+|Sammie|Sammi|
+|Sammie|Sammiea|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Greyson|Greison|
+|Greyson|Greayson|
+|Greyson|Greayson|
+|Greyson|Greayson|
+|Greyson|Greysoan|
+|Emily|Emyly|
+|Emily|Emili|
+|Emily|Emyly|
+|Emily|Emyly|
+|Emily|Emili|
+|Emily|Emyly|
+|Earl|Eail|
+|Earl|Eail|
+|Earl|Eearl
+|Earl|Eorl|
+|Earl|Eairl|
+|Annie|Annye|
+|Annie|Anne|
+|Annie|Annye|
+|Annie|Anniea|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+
 
 ## First Name Convert to Nickname
 
@@ -450,6 +601,19 @@ Another example:
 ## First Name Repeated Consonants
 
 `run procedure FIRST_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the first name. This will do nothing if the first name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Sammie|Sammmie|
+|Sam|Samm|
+|Kalyn|Kalyyn|
+|Howard|Howardd|
+|Heather|Heatherr|
+|Ivan|Ivvan|
 
 ## First Name Typo
 
