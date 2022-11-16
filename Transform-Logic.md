@@ -237,6 +237,10 @@ This means that the transformation will only take affect if the patient’s age 
 
 `run procedure ADD_FUNDING_ELGIBILITY_TO_ALL_RXA`
 
+Adds a default OBX segment to any ORC/RXA segment group that does not have an OBX that contains = `|64994-7`. 
+
+`OBX|1|CE|64994-7^Vaccine funding program eligibility category^LN|1|V01^Not VFC eligible^HL70064||||||F|||20150817|||VXC40^Eligibility captured at the immunization level^CDCPHINVS|`
+
 ## Add OBX for Funding Eligibility to all Administered RXA
 
 `run procedure ADD_OBX_FOR_FUNDING_ELIGIBILITY_TO_ALL_ADMINISTERED_RXA`
