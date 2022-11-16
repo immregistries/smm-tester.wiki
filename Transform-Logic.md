@@ -334,15 +334,15 @@ Here are some example transitions.
 |OHenry|O'Henry|
 |Deuteaux|Deu'Teaux|
 
-## First Name Add Variation
+## First Name Add Alternative Beginnings
 
 `run procedure FIRST_NAME_ALTERNATIVE_BEGINNINGS`
 
-## First Name Alternative Beginnings
+## First Name Alternative Endings
 
 `run procedure FIRST_NAME_ALTERNATIVE_ENDINGS`
 
-## First Name Alternative Endings
+## First Name Alternative Vowels
 
 `run procedure FIRST_NAME_ALTERNATIVE_VOWELS`
 
@@ -474,9 +474,74 @@ Will reverse names that have a dash. If there is no dash then the a random last 
 
 `run procedure LAST_NAME_HYPHENATE_VARIATION`
 
+Will cycle a last name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new last name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
+
+|Input|Output|
+|-----|------|
+|Smith-Jones|Smith Jones|
+|Smith Jones|Smith-Jones|
+|Smith-jones|Smith Jones|
+|smith-jones|smith jones|
+|Smith-Jones|Smith Jones|
+|Smith Jones|Smith-Jones|
+|Smith|Smith-Klickitat|
+|JONES|JONES-MAGRI|
+|carpenter|carpenter-mclean}
+
 ## Last Name Prefix Variation
 
 `run procedure LAST_NAME_PREFIX_VARIATION`
+
+Will cycle a name through two versions of a last name with a set of fairly common prefixes. Prefixes may be just prepended to a name (e.g. 'McDonald'), but in other cases may include a space (e.g. 'Mc Donald'). If the name does not have a recognized prefix then a prefix will be added. If the name is only a prefix (e.g. 'Mc') then a random name will be added. That way you can pick a standard prefix and get a random name every time. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Smith|De La Smith|
+|Von|Von Parasari|
+|Von Washington|VonWashington|
+|VonWashington|Von Washington|
+|De La Washington|DeLaWashington|
+|DeLaWashington|De La Washington|
+|smith|de la smith|
+|SMITH|BEN SMITH|
+
+These are the prefixes that are recognized:
+* Ab
+* Abu
+* Af
+* Al
+* Ap
+* Bar
+* Ben
+* Bet
+* Da
+* De
+* De La
+* Del
+* Della
+* Der
+* Di
+* Dos
+* Du
+* Du
+* El
+* La
+* Le
+* Mac
+* Mc
+* Mck
+* Mhic
+* Mic
+* Ter
+* Van
+* Van De
+* Van Den
+* Van Der
+* Ven Het
+* Von
+
 
 ## Last Name Remove AIRA Suffix
 
