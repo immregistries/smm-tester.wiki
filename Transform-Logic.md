@@ -111,6 +111,16 @@ The following values are available for reference in the immunization context:
 * ADMIN_ORG_2_NAME, ADMIN_ORG_2_ID,
 
 
+## Setting Connection Values
+
+When sending to a system that supports a transport layer protocol that needs additional identification parameters, such as in a CDC WSDL interface, these can be made available for transforms:
+
+* USERID
+* PASSWORD
+* FACILITYID
+* FILENAME
+* OTHERID
+
 ## Mapping Values
 
 Values within the message can be mapped from one value to another and default values set when field are blank:
