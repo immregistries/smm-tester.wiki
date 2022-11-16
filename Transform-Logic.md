@@ -828,6 +828,8 @@ Another example:
 
 `run procedure FIRST_NAME_REMOVE_AIRA_SUFFIX`
 
+If the first name ends with `AIRA` then the name is updated to be the same but without the AIRA suffix.
+
 ## First Name Repeated Consonants
 
 `run procedure FIRST_NAME_REPEATED_CONSONANTS`
@@ -942,6 +944,8 @@ These are the prefixes that are recognized:
 ## Last Name Remove AIRA Suffix
 
 `run procedure LAST_NAME_REMOVE_AIRA_SUFFIX`
+
+If the last name ends with `AIRA` then the name is updated to be the same but without the AIRA suffix.
 
 ## Last Name Typo
 
