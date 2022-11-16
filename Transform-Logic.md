@@ -257,6 +257,8 @@ This means that the transformation will only take affect if the patient’s age 
 
 `run procedure ADDRESS_CITY_TYPO`
 
+[See Typo](#typo)
+
 ## Address Street Change
 
 `run procedure ADDRESS_STREET_CHANGE`
@@ -264,6 +266,8 @@ This means that the transformation will only take affect if the patient’s age 
 ## Address Street Typo
 
 `run procedure ADDRESS_STREET_TYPO`
+
+[See Typo](#typo)
 
 ## Administrative Sex Variation
 
@@ -300,6 +304,8 @@ This means that the transformation will only take affect if the patient’s age 
 ## Email Typo
 
 `run procedure EMAIL_TYPO`
+
+[See Typo](#typo)
 
 ## First Name Add Variation
 
@@ -696,6 +702,8 @@ Examples:
 
 `run procedure FIRST_NAME_TYPO`
 
+[See Typo](#typo)
+
 ## Last Name Hyphenate or Swap
 
 `run procedure LAST_NAME_HYPHENATE_OR_SWAP`
@@ -792,6 +800,8 @@ These are the prefixes that are recognized:
 
 `run procedure LAST_NAME_TYPO`
 
+[See Typo](#typo)
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -816,6 +826,8 @@ Examples:
 ## Phone Typo
 
 `run procedure PHONE_TYPO`
+
+[See Typo](#typo)
 
 ## Remove Vaccination Groups
 
