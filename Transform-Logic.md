@@ -5,7 +5,41 @@ Messages can be transformed
 The custom transforms allow for complete control and change of the message, and can reference any of the randomly selected data made available by the scripting engine. In fact, these transformations form the basis for all other functions of the scripting engine.
 
 A simple example is shown thus:
-PID-5.1=Smith
+
+`PID-5.1=Smith`
+
+In this example PID-5.1 is being set to Smith. The value there can also be removed:
+
+`PID-5.1=`
+
+If the segment is not found then no value is set. If the field or sub-field is not found in a segment then it is added. (Separators are added to the segment.)
+
+## Referencing Repeats
+
+Repeating fields can be referenced thus:
+
+`PID-5.1#2=Smith`
+
+This results in PID-5 looking like this:
+
+`|Alger^Immanuel^^^^^L~Smith|`
+
+Repeating segments can also be referenced as thus:
+
+`RXA#2-1=Hello`
+
+The parser reads down until it arrives at the second RXA, as it appears in the message, and sets the first field to Hello. 
+Referencing nested repeats is a little more complicated, as the scripting engine does not know the actual structure of the message. But can be done as thus:
+
+`RXA#2:RXR-1.2=Hello`
+
+This indicates that the field is on the first RXR after the second RXA. Using this it’s possible to set the correct RXR whether or not the previous RXA has an RXR segment. 
+
+The next example is a little more complex, but shows how OBX segments associated with a specific RXA segment can be set:
+
+`RXA#2:OBX#3-5.3=HL70064`
+
+
 
 
 # Procedures
