@@ -323,45 +323,28 @@ FIRST_NAME_ALTERNATIVE_VOWELS
 
 Will cycle from name to nickname and then back to name, each procedure is called. Here is an example cycle with "Henry":
 
-`Henry --> Hen`
-
-`Hen --> Henry`
-
-`Henry --> Hy`
-
-`Hy --> Henry`
-
-`Henry --> Hal`
-
-`Hal --> Henry`
-
-`Henry --> Hen`
-
-`Hen --> Henry`
-
-`Henry --> Harry`
-
-`Harry --> Harold`
-
-`Harold --> Harry`
-
-`Harry --> Harold`
-
-`Harold --> Harry`
-
-`Harry --> Henry`
-
-`Henry --> Hy`
-
-`Hy --> Henry`
-
-`Henry --> Hal`
-
-`Hal --> Henry`
-
-`Henry --> Hy`
-
-`Hy --> Henry`
+|Input|Output|
+|-----|------|
+|Henry|Hen|
+|Hen|Henry|
+|Henry|Hy|
+|Hy|Henry|
+|Henry|Hal|
+|Hal|Henry|
+|Henry|Hen|
+|Hen|Henry|
+|Henry|Harry|
+|Harry|Harold|
+|Harold|Harry|
+|Harry|Harold|
+|Harold|Harry|
+|Harry|Henry|
+|Henry|Hy|
+|Hy|Henry|
+|Henry|Hal|
+|Hal|Henry|
+|Henry|Hy|
+|Hy|Henry|
 
 As you can see every name can have more than one nickname. Here is a more complicated example:
 
