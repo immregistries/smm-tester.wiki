@@ -825,3 +825,16 @@ Examples:
 
 `run procedure SUFFIX_VARIATION`
 
+Alternates a known suffix between the suffix, last name, and first name fields. The suffix must be Jr, Sr, II, or III. If the suffix is missing or not recognized in the suffix field, or not found at the end of the last name or first name field then a new suffix is randomly chosen and placed in the suffix field. 
+
+Examples
+
+|Input|Output|
+|-----|------|
+|Smith, Sam, Jr|Smith Jr, Sam, |
+|Smith Jr, Sam, |Smith, Sam Jr, |
+|Smith, Sam Jr, |Smith, Sam, Jr|
+|Smith, Sam, |Smith, Sam, II|
+|Smith, Sam, |Smith, Sam, Jr|
+|Smith, Sam, UNKNOWN|Smith, Sam, Jr|
+
