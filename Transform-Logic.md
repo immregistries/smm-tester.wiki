@@ -281,21 +281,89 @@ This means that the transformation will only take affect if the patient’s age 
 
 `run procedure DATE_OF_BIRTH_DAY_SHIFT`
 
+This will shift the date back by one day. If the day is the 1st of the month it will shift back to the 28th of the previous month. Recommended to run **Date of Birth Rectify** first to ensure the date is not close to the beginning of the month. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|20220105|20220104|
+|20220201|20220128|
+|20220202|20220201|
+
+
 ## Date of Birth Month Day Swap
 
 `run procedure DATE_OF_BIRTH_MONTH_DAY_SWAP`
+
+We want to see if IIS can pick up on accidental date swaps, such as reporting Jan 5 instead of May 1. 
+
+The challenge with this measure is that for a given random date there is only a 12/30.5 chance that the day will be between the 1st and 12th of the month. Any higher day can't be swapped without creating an invalid date, which we would expect IIS to not accept and most systems to never send. So the solution is that if the first time this argument is run the day is greater than 12 then the date will be shifted backwards in time until it lines up with a day in the 1-12 range. This seems to be an acceptable solution as making a patient a bit older is not usually a problem. The farthest that can be moved back is almost 3 months. A 31st date will be moved backwards two months and placed on the 7th day of the month. (E.g. 03/31/2022 would be moved back to 01/07/2022)
+
+However, if the date is within 1-12 days then it will flip the month and day. Warning, this could put the birth date into the future. Would recommend using patients that are at least a year old and have at least a year until the first vaccination was given, in order to give space for the swap to happen without breaking import rules. 
+
+If you think it would be helpful, I could also change the logic to look to see if the date would be in the future (in either swap position) and then move back the date so that in it's current state, or in it's flipped state it will always be in the present. This would mean that even after moving the date back 3 months, I may need to move it back even further if the current form, or the form I would flip it to in a second step would make a future date. Please tell me if you want me to take this extra step or if you would rather solve this with just making sure the test case is setup properly.
+
+Here are some examples:
+
+|Input|Output|
+|-----|------|
+|20220105|20220501|
+|20220215|20220103|
+|20220230|20211206|
+|2022023|2022023|
+|BAD|BAD|
+|20220105104530|20220501|
 
 ## Date of Birth Month Shift
 
 `run procedure DATE_OF_BIRTH_MONTH_SHIFT`
 
+This will shift the day back by one month. If the day is on the 29th, 30th, or 31st of month then it will be shifted back to the 28th to ensure there are no conflicts with calendar math. Recommend calling **Date of Birth Rectify** first to ensure date is not on the end of the end of the month.
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|20220105|20211205|
+|20220201|20220101|
+|20220531|20220428|
+
+
 ## Date of Birth Rectify
 
 `run procedure DATE_OF_BIRTH_RECTIFY`
 
+This function is needed to shift the dates so that they can be moved around without causing calendar date problems. Execute this first to normalize the dates an ensure there are no dates on the first couple of days of the month or on the last several days of the month. The dates will always shift back, but no more than a a few days. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|20220105|20220105|
+|20220201|20220128|
+|20220202|20220127|
+|20220203|20220203|
+|20220228|20220228|
+|20220128|20220128|
+|20220129|20220126|
+|20220130|20220127|
+|20220131|20220128|
+|20220101|20211228|
+
+
 ## Date of Birth Year Shift
 
 `run procedure DATE_OF_BIRTH_YEAR_SHIFT`
+
+Subtracts one year from the date of birth. If the patient is born on leap day, Feb 29, the date will be moved to Feb 28 in the new year. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|20220105|20210105|
+|20000229|19990228|
 
 ## Email Change
 
