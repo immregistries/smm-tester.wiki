@@ -39,6 +39,191 @@ The next example is a little more complex, but shows how OBX segments associated
 
 `RXA#2:OBX#3-5.3=HL70064`
 
+## Referencing Sub-Component Fields
+
+Sub-components can be referenced this way:
+
+`PID-5.1.2=Le`
+
+## Referencing all Fields
+
+An asterisk may be used to indicate that all fields should be modified. This will modify all fields in all referenced segments within a message:
+
+## Setting Random Value
+
+Random values are available to be set on any field. (For example the scripting engine always selects a boy’s first name and it is available to be set anywhere in the message.) These random values can be accessed by placing the name of the value in brackets as thus:
+
+PID-5.2=[BOY]
+
+The following values are available for reference in the immunization context:
+
+* PHONE, PHONE_AREA, PHONE_LOCAL
+* LANGUAGE, LANGUAGE_LABEL
+* ETHNICITY, ETHNICITY_LABEL
+* RACE, RACE_LABEL
+* SSN, MRN, WIC, MEDICAID
+* BIRTH_ORDER, BIRTH_MULTIPLE
+* DOB, FUTURE, NOW, TODAY, NOW_NO_TIMEZONE
+* CONTROL_ID
+* MOTHER_MAIDEN
+* FATHER
+* MOTHER
+* LAST, LAST_DIFFERENT
+* SUFFIX
+* GENDER
+* BOY_OR_GIRL, GIRL, BOY
+* VFC, VFC_LABEL
+* GIRL_MIDDLE, BOY_MIDDLE, BOY_OR_GIRL_MIDDLE
+* GIRL_MIDDLE_INITIAL, BOY_MIDDLE_INITIAL
+* CITY, STREET, STATE, ZIP
+* VAC1_DATE, VAC2_DATE, VAC3_DATE
+* VAC1_CVX, VAC2_CVX, VAC3_CVX
+* VAC1_CVX_LABEL, VAC2_CVX_LABEL, VAC3_CVX_LABEL
+* VAC1_VACCINE_NAME, VAC2_VACCINE_NAME, VAC3_VACCINE_NAME
+* VAC1_VACCINE_LOT, VAC2__VACCINE_LOT, VAC3_VACCINE_LOT
+* VAC1_VACCINE_MVX, VAC2_VACCINE_MVX, VAC3_VACCINE_MVX
+* VAC1_VACCINE_MANUFACTURE, VAC2_VACCINE_MANUFACTURE, VAC3_VACCINE_MANUFACTURE
+* VAC1_TRADE_NAME, VAC2_TRADE_NAME, VAC3_TRADE_NAME
+* VAC1_AMOUNT, VAC2 AMOUNT, VAC3 AMOUNT
+* VAC1_VACCINE_ROUTE, VAC2 VACCINE_ROUTE, VAC3 VACCINE_ROUTE
+* VAC1_VACCINE_SITE, VAC2 VACCINE_SITE, VAC3 VACCINE_SITE
+* VAC1_VIS_PUB, VAC2 VIS_PUB, VAC3 VIS_PUB
+* VAC1_VIS_PUB_CODE, VAC2 VIS_PUB, _CODE VAC3 VIS_PUB_CODE
+* VAC1_VIS_PUB_DATE, VAC2_VIS_PUB_DATE, VAC3_VIS_PUB_DATE
+* VAC1_VIS1_PUB_NAME, VAC2_VIS1_PUB_NAME, VAC3_VIS1_PUB_NAME
+* VAC1_VIS1_PUB_CODE, VAC2_VIS1_PUB_CODE, VAC3_VIS1_PUB_CODE
+* VAC1_VIS1_PUB_DATE, VAC2_VIS1_PUB_DATE, VAC3_VIS1_PUB_DATE
+* VAC1_VIS2_PUB_NAME, VAC2_VIS2_PUB_NAME, VAC3_VIS2_PUB_NAME
+* VAC1_VIS2_PUB_CODE, VAC2_VIS2_PUB_CODE, VAC3_VIS2_PUB_CODE
+* VAC1_VIS2_PUB_DATE, VAC2_VIS2_PUB_DATE, VAC3_VIS2_PUB_DATE
+
+## Mapping Values
+
+Values within the message can be mapped from one value to another and default values set when field are blank:
+
+`PID-8=[MAP 'M'=>'Male', 'F'=>'Female', DEFAULT='Unknown']`
+
+In this map M and F are turned into full names and if nothing is in the field the value Unknown is placed. If there are any other values in this besides M, F or empty then nothing is changed. 
+
+Matching of the values is not case sensitive but case is preserved in values that are se
+
+## Truncating Values
+
+Values can be arbitrarily shortened, as thus:
+
+`PID-5.1=[TRUNC 2]`
+
+The field will not be longer than 2 characters.
+
+## Data Type Modification
+
+This is a catchall for modifying the message in ways that are not defined elsewhere. The only example is as such:
+
+`[MODIFY dtm for webiz]`
+
+This modifies the DTM datatype so that it meets the requirements of a non-compliant HL7 server. 
+
+This could be extended to make standard modifications to fields in order to test common incorrect formats for data types. 
+
+## Clearing Fields
+
+This method removes values in a field with one command. There are three different versions:
+
+* Clear segment
+* Clear field (all repeats)
+* Clear field (only one repeat)
+* Clear component
+
+`CLEAR PID`
+
+`CLEAR PID-5`
+
+`CLEAR PID-5#1`
+
+`CLEAR PID-5.2`
+
+## Clean Message
+
+This method works on the entire message by removing extra separators that are no longer needed. All the transformations so far referenced will add separators as needed but do not remove them. This command can be used to clean all this up:
+
+`clean`
+
+A variation of this will also remove the very last separator at the end of each segment. (Some HL7 systems cannot process messages with a final separator on a segment line.)
+
+`clean no last slash`
+
+## Fix Message
+
+Problems might exist in the message that need to be fixed. For example there can be un-escaped ampersands and escaped characters. This is not a problem that is expected in testing, either the values are escaped properly or the tester is inducing the problem for negative testing. This command is used when sending real data that may have these issues:
+
+`fix ampersand`
+
+`fix escape`
+
+The first one removes any ampersands in files. The second one removes escape characters. These should not be used in messages where ampersands and escape characters are expected to be used. 
+
+
+## Adding Segments
+
+Segments can be added to a message. As the scripting engine has no concept of what should be in a segment, it will be blank. Here are examples of how a segment can be added:
+
+`insert segment PV1 after PID`
+
+`insert segment PV1 before NK1`
+
+`insert segment RXR after RXA#2`
+
+`insert segment PV1 last`
+
+`insert segment BHS first`
+
+`insert segment NK1 after PID if missing`
+
+Here is how the commands are interpreted:
+
+* After means after the segment specified. That segment is found and then the new segment is place immediately after. 
+* Before means before the segment specified. That segment is found and the new segment is placed immediately before. 
+* Last means the segment should be placed at the end of the message.
+* First means the segment should be placed at the beginning of the message. 
+* If missing modifies the command such that if the segment is already there it won’t be added again. 
+
+## Removing Segments
+
+Segments can also be removed as such:
+
+`remove segment PID`
+
+`remove segment RXA#2`
+
+## Removing Observations
+
+Observations take some special handling, and can be removed as following:
+
+`remove observation 64994-7`
+
+This will remove any OBX segments in the message that have a value of 64994-7 in OBX-3.1. 
+
+This was added to solve a problem in production where receiving systems could not process certain types of observations. It does not fix the other observations set ids that may now be missing one number. (Perhaps it should though.)
+
+An observation with no value in OBX-5 can also be removed thus:
+
+`remove empty observation`
+
+## Special Age Modifiers
+
+Any of these commands listed above can be modified with the following:
+
+* if 18+
+* if 19+
+* if 18-
+* if 19-
+
+This means that the transformation will only take affect if the patient’s age is satisfied. This is used in production systems where the receiver sets requirements for certain fields based on the age of the patient. 
+
+
+
+
+
 
 
 
@@ -117,3 +302,4 @@ REMOVE_VACCINATION_GROUPS
 ## PHONE_CHANGE
 
 ## PHONE_TYPO
+
