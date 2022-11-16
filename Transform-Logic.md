@@ -434,6 +434,83 @@ This is the list of substitutions, the top ones are tried first and the rest in 
 
 `run procedure FIRST_NAME_ALTERNATIVE_ENDINGS`
 
+The trailing letters should not be as important for matching and often have mistakes in them. This tries to replicate some of the common substitutions but always guarantees that the ending is changed to something else. Common cluster final sounds were taken from here: https://ab51.org/?page_id=10178   
+
+Examples
+
+|Input|Output|
+|-----|------|
+|Sam|Sann|
+|Liam|Liann|
+|Noah|Noaph|
+|Oliver|Oliverrie|
+|Elijah|Elijaph|
+|James|Jamesz|
+|William|Williann|
+|Benjamin|Benjamimm|
+|Lucas|Lucasz|
+|Henry|Henrie|
+|Olivia|Oliviay|
+|Emma|Emmay|
+|Charlotte|Charlottee|
+|Amelia|Ameliay|
+|Ava|Avay|
+|Sophia|Sophiay|
+|Isabella|Isabellay|
+|Mia|Miay|
+|Evelyn|Evelymm|
+|Harper|Harperrie|
+
+Here are the substitutions. They are tried in descending order until a match is found:
+
+|Ending|Replacement|
+|-----|------|
+|ck|kee|
+|ct|tus|
+|ft|ftee|
+|ld|lder|
+|lf|lfie|
+|lp|lpy|
+|lt|ltie|
+|mp|mpie|
+|nd|dy|
+|nk|ky|
+|nt|tie|
+|pt|ptie|
+|rn|rny|
+|rd|rdy|
+|rk|rkie|
+|sk|sky|
+|sm|smon|
+|sp|sper|
+|st|on|
+|a|ay|
+|b|bbie|
+|c|k|
+|d|dd|
+|e|ee|
+|f|ffy|
+|g|ggy|
+|h|ph|
+|i|ie|
+|j|ch|
+|k|ck|
+|l|ls|
+|m|nn|
+|n|mm|
+|o|oo|
+|p|ppy|
+|q|que|
+|r|rrie|
+|s|sz|
+|t|ts|
+|u|oo|
+|v|f|
+|w|o|
+|x|cks|
+|y|ie|
+|z|ss|
+
 ## First Name Alternative Vowels
 
 `run procedure FIRST_NAME_ALTERNATIVE_VOWELS`
