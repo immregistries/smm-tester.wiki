@@ -53,6 +53,18 @@ Sub-components can be referenced this way:
 
 An asterisk may be used to indicate that all fields should be modified. This will modify all fields in all referenced segments within a message:
 
+## Referencing Entire Segment
+
+The entire segment may be set in one line, but be careful this sets everything after the segment name exactly as you indicate. 
+
+`PID=Hello` results in `PIDHello`
+
+This can be used to copy contents from one segment to another. 
+
+`OBX#2=[OBX#1]`
+
+This copy segment will only work on segments that are already created. If you need a segment then use the insert segment logic to put a new segment in before doing the copy. 
+
 ## Setting Random Value
 
 Random values are available to be set on any field. (For example the scripting engine always selects a boy’s first name and it is available to be set anywhere in the message.) These random values can be accessed by placing the name of the value in brackets as thus:
