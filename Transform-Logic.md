@@ -499,11 +499,10 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 
 `run procedure FIRST_NAME_ADD_VARIATION`
 
-The first name will be varied by shifting between these three states:
+The first name will be varied by shifting between two possible states:
 
-* Name with apostrophe is replaced with name with space, in same place as apostrophe
-* Name with space is removed and name is ensured to be mixed case
-* Name without spaces or apostrophes will have an apostrophe before the first capitalized letter (for words not in upper case) or after the last set of vowels
+* Name without an apostrophe or space is replaced with a word with either an apostrophe or space appearing before the first capitalized letter after the first letter in a mixed-cased word or after the first group of vowels. 
+* Name with an apostrophe or space will be contracted back to a mixed-case name. The apostrophe takes precedence over the space, and only one of them is contracted. 
 
 There are edge cases where a name will not be transformed, for names that are too short or do not have vowels. 
 
@@ -511,22 +510,27 @@ Here are some example transitions.
 
 |Input|Output|
 |-----|------|
-|De'Shawn|De Shawn|
+|De'Shawn|DeShawn|
 |De Shawn|DeShawn|
 |DeShawn|De'Shawn|
 |Deshawn|De'Shawn|
 |DesHawn|Des'Hawn|
 |DESHAWN|DE'SHAWN|
-|Anne|A'Nne|
+|Anne|A Nne|
 |May|Ma'Y|
 |Bee|Bee|
-||Neelima|Nee'Lima|
+|Neelima|Nee Lima|
 |Be e|BeE|
 |Peter|Pe'Ter|
-|O'Henry|O Henry|
+|O'Henry|OHenry|
 |O Henry|OHenry|
 |OHenry|O'Henry|
 |Deuteaux|Deu'Teaux|
+|'DeShawn|'DeShawn|
+|DeShawn'|DeShawn'|
+|DeShaw'n|DeShawN|
+|D'eShawn|DEShawn|
+
 
 ## First Name Add Alternative Beginnings
 
