@@ -1015,6 +1015,12 @@ Examples:
 |, Liam|, Liam|
 |Mary Ann Sue, |Mary, Ann Sue|
 
+## Middle Name Typo
+
+`run procedure MIDDLE_NAME_TYPO`
+
+[See Typo](#typo)
+
 ## Phone Change
 
 `run procedure PHONE_CHANGE`
