@@ -1024,6 +1024,12 @@ Examples:
 
 [See Alternative Beginnings](#alternative-beginnings)
 
+## Mother's Maiden Name Remove AIRA Suffix
+
+`run procedure MOTHERS_MAIDEN_NAME_REMOVE_AIRA_SUFFIX`
+
+If the mother's maiden name ends with `AIRA` then the name is updated to be the same but without the AIRA suffix.
+
 ## Phone Change
 
 `run procedure PHONE_CHANGE`
