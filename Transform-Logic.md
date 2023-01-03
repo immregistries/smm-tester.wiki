@@ -565,10 +565,6 @@ Here are some example transitions.
 
 `run procedure FIRST_NAME_ALTERNATIVE_ENDINGS`
 
-The trailing letters should not be as important for matching and often have mistakes in them. This tries to replicate some of the common substitutions but always guarantees that the ending is changed to something else. Common cluster final sounds were taken from here: https://ab51.org/?page_id=10178   
-
-Examples
-
 |Input|Output|
 |-----|------|
 |Sam|Sann|
@@ -592,55 +588,7 @@ Examples
 |Evelyn|Evelymm|
 |Harper|Harperrie|
 
-Here are the substitutions. They are tried in descending order until a match is found:
-
-|Ending|Replacement|
-|-----|------|
-|ck|kee|
-|ct|tus|
-|ft|ftee|
-|ld|lder|
-|lf|lfie|
-|lp|lpy|
-|lt|ltie|
-|mp|mpie|
-|nd|dy|
-|nk|ky|
-|nt|tie|
-|pt|ptie|
-|rn|rny|
-|rd|rdy|
-|rk|rkie|
-|sk|sky|
-|sm|smon|
-|sp|sper|
-|st|on|
-|a|ay|
-|b|bbie|
-|c|k|
-|d|dd|
-|e|ee|
-|f|ffy|
-|g|ggy|
-|h|ph|
-|i|ie|
-|j|ch|
-|k|ck|
-|l|ls|
-|m|nn|
-|n|mm|
-|o|oo|
-|p|ppy|
-|q|que|
-|r|rrie|
-|s|sz|
-|t|ts|
-|u|oo|
-|v|f|
-|w|o|
-|x|cks|
-|y|ie|
-|z|ss|
+[See Alternative Endings](#alternative-endings)
 
 ## First Name Alternative Vowels
 
@@ -957,6 +905,21 @@ If the last name ends with `AIRA` then the name is updated to be the same but wi
 
 [See Alternative Beginnings](#alternative-beginnings)
 
+## Last Name Alternative Endings
+
+`run procedure LAST_NAME_ALTERNATIVE_ENDINGS`
+
+|Input|Output|
+|-----|------|
+|Brick|Brikee|
+|Benedict|Beneditus|
+|Swift|Swiftee|
+|Fairchild|Fairchilder|
+|Gandalf|Gandalfie|
+|Phelp|Phelpy|
+
+[See Alternative Endings](#alternative-endings)
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -1004,6 +967,22 @@ Examples:
 
 [See Alternative Beginnings](#alternative-beginnings)
 
+## Middle Name Alternative Endings
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_ENDINGS`
+
+|Input|Output|
+|-----|------|
+|Kemp|Kempie|
+|Armond|Armody|
+|Hank|Haky|
+|Belmont|Belmotie|
+|Egypt|Egyptie|
+|Claiborn|Claiborny|
+|Edelgard|Edelgardy|
+
+[See Alternative Endings](#alternative-endings)
+
 ## Mother's Maiden Name Typo
 
 `run procedure MOTHERS_MAIDEN_NAME_TYPO`
@@ -1023,6 +1002,20 @@ Examples:
 |Zozo|Sozo|
 
 [See Alternative Beginnings](#alternative-beginnings)
+
+## Mother's Maiden Name Alternative Endings
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_ENDINGS`
+
+|Input|Output|
+|-----|------|
+|York|Yorkie|
+|Fisk|Fisky|
+|Chasm|Chasmon|
+|Whisp|Whisper|
+|Forrest|Forreon|
+
+[See Alternative Endings](#alternative-endings)
 
 ## Mother's Maiden Name Remove AIRA Suffix
 
@@ -1156,3 +1149,57 @@ This is the list of substitutions, the top ones are tried first and the rest in 
 |x|ek|
 |y|w|
 |z|s|
+
+## Alternative Endings
+
+The trailing letters should not be as important for matching and often have mistakes in them. This tries to replicate some of the common substitutions but always guarantees that the ending is changed to something else. Common cluster final sounds were taken from here: https://ab51.org/?page_id=10178
+
+Here are the substitutions. They are tried in descending order until a match is found:
+
+|Ending|Replacement|
+|-----|------|
+|ck|kee|
+|ct|tus|
+|ft|ftee|
+|ld|lder|
+|lf|lfie|
+|lp|lpy|
+|lt|ltie|
+|mp|mpie|
+|nd|dy|
+|nk|ky|
+|nt|tie|
+|pt|ptie|
+|rn|rny|
+|rd|rdy|
+|rk|rkie|
+|sk|sky|
+|sm|smon|
+|sp|sper|
+|st|on|
+|a|ay|
+|b|bbie|
+|c|k|
+|d|dd|
+|e|ee|
+|f|ffy|
+|g|ggy|
+|h|ph|
+|i|ie|
+|j|ch|
+|k|ck|
+|l|ls|
+|m|nn|
+|n|mm|
+|o|oo|
+|p|ppy|
+|q|que|
+|r|rrie|
+|s|sz|
+|t|ts|
+|u|oo|
+|v|f|
+|w|o|
+|x|cks|
+|y|ie|
+|z|ss|
