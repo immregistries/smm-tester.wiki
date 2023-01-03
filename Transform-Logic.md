@@ -536,10 +536,6 @@ Here are some example transitions.
 
 `run procedure FIRST_NAME_ALTERNATIVE_BEGINNINGS`
 
-Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter. 
-
-Here are the examples:
-
 |Input|Output|
 |-----|------|
 |Sam|Tsam|
@@ -563,70 +559,7 @@ Here are the examples:
 |Evelyn|Avelyn|
 |Harper|Varper|
 
-This is the list of substitutions, the top ones are tried first and the rest in order. This ensures the three digit, then two digit match before trying to match the single digits. 
-
-|Consonant|Substitution|
-|-----|------|
-|chr|kr|
-|spl|pl|
-|squ|qu|
-|thr|fr|
-|bl|l|
-|br|r|
-|ch|s|
-|cl|kl|
-|cr|kr|
-|dr|tr|
-|dw|tw|
-|fl|l|
-|fr|th|
-|gl|l|
-|gr|g|
-|kl|l|
-|kr|chr|
-|pl|l|
-|pr|r|
-|sc|c|
-|sh|th|
-|sk|c|
-|sl|l|
-|sn|n|
-|sp|p|
-|st|t|
-|str|t|
-|sw|w|
-|th|f|
-|tr|r|
-|tw|w|
-|wr|r|
-|qu|k|
-|a|e|
-|b|v|
-|c|k|
-|d|th|
-|e|a|
-|f|b|
-|g|k|
-|h|v|
-|i|e|
-|j|g|
-|k|c|
-|l|j|
-|m|n|
-|n|m|
-|o|a|
-|p|qu|
-|q|p|
-|r|h|
-|s|ts|
-|t|l|
-|u|y|
-|v|w|
-|w|v|
-|x|ek|
-|y|w|
-|z|s|
-
+[See Alternative Beginnings](#alternative-beginnings)
 
 ## First Name Alternative Endings
 
@@ -998,6 +931,32 @@ If the last name ends with `AIRA` then the name is updated to be the same but wi
 
 [See Typo](#typo)
 
+## Last Name Add Alternative Beginnings
+
+`run procedure LAST_NAME_ALTERNATIVE_BEGINNINGS`
+
+|Input|Output|
+|-----|------|
+|Christopher|Kristopher|
+|Spletzer|Pletzer|
+|Squib|Quib|
+|Thraselton|Fraselton|
+|Bland|Land|
+|Brown|Rown|
+|Fleckner|Leckner|
+|Fraselton|Thaselton|
+|Klaus|Laus|
+|Proud|Roud|
+|Schrute|Chrute|
+|Skellig|Cellig|
+|Spratt|Pratt|
+|Stclair|Tclair|
+|Swartzman|Wartzman|
+|Thaselton|Faselton|
+|Twanbly|Wanbly|
+
+[See Alternative Beginnings](#alternative-beginnings)
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -1020,6 +979,50 @@ Examples:
 `run procedure MIDDLE_NAME_TYPO`
 
 [See Typo](#typo)
+
+## Middle Name Add Alternative Beginnings
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_BEGINNINGS`
+
+|Input|Output|
+|-----|------|
+|Clark|Klark|
+|Crow|Krow|
+|Drake|Trake|
+|Dwight|Twight|
+|Glass|Lass|
+|Grass|Gass|
+|Krow|Chrow|
+|Plaza|Laza|
+|Shane|Thane|
+|Slackford|Lackford|
+|Snore|Nore|
+|Stratford|Tatford|
+|Trill|Rill|
+|Wrtrykowski|Rtrykowski|
+|Quinn|Kinn|
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Mother's Maiden Name Typo
+
+`run procedure MOTHERS_MAIDEN_NAME_TYPO`
+
+[See Typo](#typo)
+
+## Mother's Maiden Name Add Alternative Beginnings
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_BEGINNINGS`
+
+|Input|Output|
+|-----|------|
+|Pastel|Quastel|
+|Sanders|Tsanders|
+|Xander|Ekander|
+|Yennifer|Wennifer|
+|Zozo|Sozo|
+
+[See Alternative Beginnings](#alternative-beginnings)
 
 ## Phone Change
 
@@ -1079,3 +1082,71 @@ Examples
 |CARPENTER|CATPENTER|
 
 There is an interesting article on typing mistakes here: https://datagenetics.com/blog/november42012/index.html I did not end up following this, but want to keep this for future reference in case we want to make further improvements.
+
+## Alternative Beginnings
+
+Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter.
+
+This is the list of substitutions, the top ones are tried first and the rest in order. This ensures the three digit, then two digit match before trying to match the single digits. 
+
+|Consonant|Substitution|
+|-----|------|
+|chr|kr|
+|spl|pl|
+|squ|qu|
+|thr|fr|
+|str|t|
+|bl|l|
+|br|r|
+|ch|s|
+|cl|kl|
+|cr|kr|
+|dr|tr|
+|dw|tw|
+|fl|l|
+|fr|th|
+|gl|l|
+|gr|g|
+|kl|l|
+|kr|chr|
+|pl|l|
+|pr|r|
+|sc|c|
+|sh|th|
+|sk|c|
+|sl|l|
+|sn|n|
+|sp|p|
+|st|t|
+|sw|w|
+|th|f|
+|tr|r|
+|tw|w|
+|wr|r|
+|qu|k|
+|a|e|
+|b|v|
+|c|k|
+|d|th|
+|e|a|
+|f|b|
+|g|k|
+|h|v|
+|i|e|
+|j|g|
+|k|c|
+|l|j|
+|m|n|
+|n|m|
+|o|a|
+|p|qu|
+|q|p|
+|r|h|
+|s|ts|
+|t|l|
+|u|y|
+|v|w|
+|w|v|
+|x|ek|
+|y|w|
+|z|s|
