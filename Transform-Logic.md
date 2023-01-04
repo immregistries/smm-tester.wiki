@@ -760,7 +760,7 @@ If the first name ends with `AIRA` then the name is updated to be the same but w
 
 `run procedure FIRST_NAME_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the first name. This will do nothing if the first name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -920,6 +920,23 @@ If the last name ends with `AIRA` then the name is updated to be the same but wi
 
 [See Alternative Endings](#alternative-endings)
 
+## Last Name Repeated Consonants
+
+`run procedure LAST_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Sanchez|Sancchez|
+|Yates|Yattes|
+|Wiggins|Wigggins|
+|Vasquez|Vasqquez|
+|Lambert|Lamberrt|
+|Daugherty|Dauggherty|
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -983,6 +1000,23 @@ Examples:
 
 [See Alternative Endings](#alternative-endings)
 
+## Middle Name Repeated Consonants
+
+`run procedure MIDDLE_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Bradley|Brradley|
+|Blankenship|Blankenshipp|
+|Mccarty|Mccartty|
+|Barrett|Barrettt|
+|Matthews|Matthewws|
+|Wyatt|Wyattt|
+
 ## Mother's Maiden Name Typo
 
 `run procedure MOTHERS_MAIDEN_NAME_TYPO`
@@ -1016,6 +1050,23 @@ Examples:
 |Forrest|Forreon|
 
 [See Alternative Endings](#alternative-endings)
+
+## Mother's Maiden Name Repeated Consonants
+
+`run procedure MOTHERS_MAIDEN_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Simmons|Simmmons|
+|Rasmussen|Rasmussenn|
+|Blanchard|Blancharrd|
+|Chandler|Chandlerr|
+|Carpenter|Carppenter|
+|Pitts|Pittss|
 
 ## Mother's Maiden Name Remove AIRA Suffix
 
