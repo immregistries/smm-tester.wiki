@@ -499,38 +499,7 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 
 `run procedure FIRST_NAME_ADD_VARIATION`
 
-The first name will be varied by shifting between two possible states:
-
-* Name without an apostrophe or space is replaced with a word with either an apostrophe or space appearing before the first capitalized letter after the first letter in a mixed-cased word or after the first group of vowels. 
-* Name with an apostrophe or space will be contracted back to a mixed-case name. The apostrophe takes precedence over the space, and only one of them is contracted. 
-
-There are edge cases where a name will not be transformed, for names that are too short or do not have vowels. 
-
-Here are some example transitions. 
-
-|Input|Output|
-|-----|------|
-|De'Shawn|DeShawn|
-|De Shawn|DeShawn|
-|DeShawn|De'Shawn|
-|Deshawn|De'Shawn|
-|DesHawn|Des'Hawn|
-|DESHAWN|DE'SHAWN|
-|Anne|A Nne|
-|May|Ma'Y|
-|Bee|Bee|
-|Neelima|Nee Lima|
-|Be e|BeE|
-|Peter|Pe'Ter|
-|O'Henry|OHenry|
-|O Henry|OHenry|
-|OHenry|O'Henry|
-|Deuteaux|Deu'Teaux|
-|'DeShawn|'DeShawn|
-|DeShawn'|DeShawn'|
-|DeShaw'n|DeShawN|
-|D'eShawn|DEShawn|
-
+[See Add Variation](#add-variation)
 
 ## First Name Add Alternative Beginnings
 
@@ -886,6 +855,12 @@ Examples:
 
 [See Alternative Vowels](#alternative-vowels)
 
+## Last Name Add Variation
+
+`run procedure LAST_NAME_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -972,6 +947,12 @@ Examples:
 
 [See Alternative Vowels](#alternative-vowels)
 
+## Middle Name Add Variation
+
+`run procedure MIDDLE_NAME_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
+
 ## Mother's Maiden Name Typo
 
 `run procedure MOTHERS_MAIDEN_NAME_TYPO`
@@ -1034,6 +1015,12 @@ If the mother's maiden name ends with `AIRA` then the name is updated to be the 
 `run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_VOWELS`
 
 [See Alternative Vowels](#alternative-vowels)
+
+## Mother's Maiden Name Add Variation
+
+`run procedure MOTHERS_MAIDEN_NAME_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
 
 ## Phone Change
 
@@ -1275,3 +1262,37 @@ Here are example outputs:
 |Ann|Ann|
 |Ann|Ann|
 |Ann|Ann|
+
+## Add Variation
+
+The name will be varied by shifting between two possible states:
+
+* Name without an apostrophe or space is replaced with a word with either an apostrophe or space appearing before the first capitalized letter after the first letter in a mixed-cased word or after the first group of vowels. 
+* Name with an apostrophe or space will be contracted back to a mixed-case name. The apostrophe takes precedence over the space, and only one of them is contracted. 
+
+There are edge cases where a name will not be transformed, for names that are too short or do not have vowels. 
+
+Here are some example transitions. 
+
+|Input|Output|
+|-----|------|
+|De'Shawn|DeShawn|
+|De Shawn|DeShawn|
+|DeShawn|De'Shawn|
+|Deshawn|De'Shawn|
+|DesHawn|Des'Hawn|
+|DESHAWN|DE'SHAWN|
+|Anne|A Nne|
+|May|Ma'Y|
+|Bee|Bee|
+|Neelima|Nee Lima|
+|Be e|BeE|
+|Peter|Pe'Ter|
+|O'Henry|OHenry|
+|O Henry|OHenry|
+|OHenry|O'Henry|
+|Deuteaux|Deu'Teaux|
+|'DeShawn|'DeShawn|
+|DeShawn'|DeShawn'|
+|DeShaw'n|DeShawN|
+|D'eShawn|DEShawn|
