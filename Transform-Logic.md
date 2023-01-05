@@ -594,64 +594,7 @@ Here are some example transitions.
 
 `run procedure FIRST_NAME_ALTERNATIVE_VOWELS`
 
-The algorithm randomly selects a vowel or vowel combination and tries to substitute with another randomly selected vowel that is considered be similar to it in pronunciation in at least some English words. It has no context, so often the substitution will make little sense in it's position. But it seems to make sensible replacements, that many are possible, if not all of them likely. This algorithm does not guarantee to find a substitution. It will not work if there are no vowels or no vowels passed the first position. If the name begins with a vowel then no substitution is made. If a substitution can not be randomly found in 100 tries, then the name is not changed, but rather left as is. 
-
-Here are the groups of vowels that are considered to be self-replaceable:
-
-* a, ai, ay, ei, ey, ea
-* ar, ai
-* e, ee, ea, ie, ei
-* e, ea
-* er, ur, ir, or, ear, ar
-* i, y
-* i, ie, y, uy
-* o, oa, ow
-* oi, oy
-* oo, u, ou
-* ou, ow
-* ow, aw, au
-* u, ew, eu, ue, ui
-* ouu, o, oo, ew, ue, ui, ou
-
-Here are example outputs:
-
-|Input|Output|
-|-----|------|
-|Sammie|Sammiea|
-|Sammie|Sammye|
-|Sammie|Sammei|
-|Sammie|Sammi|
-|Sammie|Sammiea|
-|Herbert|Hearbert|
-|Herbert|Hearbert|
-|Herbert|Hearbert|
-|Herbert|Hearbert|
-|Greyson|Greison|
-|Greyson|Greayson|
-|Greyson|Greayson|
-|Greyson|Greayson|
-|Greyson|Greysoan|
-|Emily|Emyly|
-|Emily|Emili|
-|Emily|Emyly|
-|Emily|Emyly|
-|Emily|Emili|
-|Emily|Emyly|
-|Earl|Eail|
-|Earl|Eail|
-|Earl|Eearl
-|Earl|Eorl|
-|Earl|Eairl|
-|Annie|Annye|
-|Annie|Anne|
-|Annie|Annye|
-|Annie|Anniea|
-|Ann|Ann|
-|Ann|Ann|
-|Ann|Ann|
-|Ann|Ann|
-|Ann|Ann|
-
+[See Alternative Vowels](#alternative-vowels)
 
 ## First Name Convert to Nickname
 
@@ -937,6 +880,12 @@ Examples:
 |Lambert|Lamberrt|
 |Daugherty|Dauggherty|
 
+## Last Name Alternative Vowels
+
+`run procedure LAST_NAME_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -1017,6 +966,12 @@ Examples:
 |Matthews|Matthewws|
 |Wyatt|Wyattt|
 
+## Middle Name Alternative Vowels
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
 ## Mother's Maiden Name Typo
 
 `run procedure MOTHERS_MAIDEN_NAME_TYPO`
@@ -1073,6 +1028,12 @@ Examples:
 `run procedure MOTHERS_MAIDEN_NAME_REMOVE_AIRA_SUFFIX`
 
 If the mother's maiden name ends with `AIRA` then the name is updated to be the same but without the AIRA suffix.
+
+## Mother's Maiden Name Alternative Vowels
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
 
 ## Phone Change
 
@@ -1254,3 +1215,63 @@ Here are the substitutions. They are tried in descending order until a match is 
 |x|cks|
 |y|ie|
 |z|ss|
+
+## Alternative Vowels
+
+The algorithm randomly selects a vowel or vowel combination and tries to substitute with another randomly selected vowel that is considered be similar to it in pronunciation in at least some English words. It has no context, so often the substitution will make little sense in it's position. But it seems to make sensible replacements, that many are possible, if not all of them likely. This algorithm does not guarantee to find a substitution. It will not work if there are no vowels or no vowels passed the first position. If the name begins with a vowel then no substitution is made. If a substitution can not be randomly found in 100 tries, then the name is not changed, but rather left as is. 
+
+Here are the groups of vowels that are considered to be self-replaceable:
+
+* a, ai, ay, ei, ey, ea
+* ar, ai
+* e, ee, ea, ie, ei
+* e, ea
+* er, ur, ir, or, ear, ar
+* i, y
+* i, ie, y, uy
+* o, oa, ow
+* oi, oy
+* oo, u, ou
+* ou, ow
+* ow, aw, au
+* u, ew, eu, ue, ui
+* ouu, o, oo, ew, ue, ui, ou
+
+Here are example outputs:
+
+|Input|Output|
+|-----|------|
+|Sammie|Sammiea|
+|Sammie|Sammye|
+|Sammie|Sammei|
+|Sammie|Sammi|
+|Sammie|Sammiea|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Greyson|Greison|
+|Greyson|Greayson|
+|Greyson|Greayson|
+|Greyson|Greayson|
+|Greyson|Greysoan|
+|Emily|Emyly|
+|Emily|Emili|
+|Emily|Emyly|
+|Emily|Emyly|
+|Emily|Emili|
+|Emily|Emyly|
+|Earl|Eail|
+|Earl|Eail|
+|Earl|Eearl
+|Earl|Eorl|
+|Earl|Eairl|
+|Annie|Annye|
+|Annie|Anne|
+|Annie|Annye|
+|Annie|Anniea|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
