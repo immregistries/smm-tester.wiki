@@ -499,46 +499,11 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 
 `run procedure FIRST_NAME_ADD_VARIATION`
 
-The first name will be varied by shifting between two possible states:
-
-* Name without an apostrophe or space is replaced with a word with either an apostrophe or space appearing before the first capitalized letter after the first letter in a mixed-cased word or after the first group of vowels. 
-* Name with an apostrophe or space will be contracted back to a mixed-case name. The apostrophe takes precedence over the space, and only one of them is contracted. 
-
-There are edge cases where a name will not be transformed, for names that are too short or do not have vowels. 
-
-Here are some example transitions. 
-
-|Input|Output|
-|-----|------|
-|De'Shawn|DeShawn|
-|De Shawn|DeShawn|
-|DeShawn|De'Shawn|
-|Deshawn|De'Shawn|
-|DesHawn|Des'Hawn|
-|DESHAWN|DE'SHAWN|
-|Anne|A Nne|
-|May|Ma'Y|
-|Bee|Bee|
-|Neelima|Nee Lima|
-|Be e|BeE|
-|Peter|Pe'Ter|
-|O'Henry|OHenry|
-|O Henry|OHenry|
-|OHenry|O'Henry|
-|Deuteaux|Deu'Teaux|
-|'DeShawn|'DeShawn|
-|DeShawn'|DeShawn'|
-|DeShaw'n|DeShawN|
-|D'eShawn|DEShawn|
-
+[See Add Variation](#add-variation)
 
 ## First Name Add Alternative Beginnings
 
 `run procedure FIRST_NAME_ALTERNATIVE_BEGINNINGS`
-
-Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter. 
-
-Here are the examples:
 
 |Input|Output|
 |-----|------|
@@ -563,78 +528,11 @@ Here are the examples:
 |Evelyn|Avelyn|
 |Harper|Varper|
 
-This is the list of substitutions, the top ones are tried first and the rest in order. This ensures the three digit, then two digit match before trying to match the single digits. 
-
-|Consonant|Substitution|
-|-----|------|
-|chr|kr|
-|spl|pl|
-|squ|qu|
-|thr|fr|
-|bl|l|
-|br|r|
-|ch|s|
-|cl|kl|
-|cr|kr|
-|dr|tr|
-|dw|tw|
-|fl|l|
-|fr|th|
-|gl|l|
-|gr|g|
-|kl|l|
-|kr|chr|
-|pl|l|
-|pr|r|
-|sc|c|
-|sh|th|
-|sk|c|
-|sl|l|
-|sn|n|
-|sp|p|
-|st|t|
-|str|t|
-|sw|w|
-|th|f|
-|tr|r|
-|tw|w|
-|wr|r|
-|qu|k|
-|a|e|
-|b|v|
-|c|k|
-|d|th|
-|e|a|
-|f|b|
-|g|k|
-|h|v|
-|i|e|
-|j|g|
-|k|c|
-|l|j|
-|m|n|
-|n|m|
-|o|a|
-|p|qu|
-|q|p|
-|r|h|
-|s|ts|
-|t|l|
-|u|y|
-|v|w|
-|w|v|
-|x|ek|
-|y|w|
-|z|s|
-
+[See Alternative Beginnings](#alternative-beginnings)
 
 ## First Name Alternative Endings
 
 `run procedure FIRST_NAME_ALTERNATIVE_ENDINGS`
-
-The trailing letters should not be as important for matching and often have mistakes in them. This tries to replicate some of the common substitutions but always guarantees that the ending is changed to something else. Common cluster final sounds were taken from here: https://ab51.org/?page_id=10178   
-
-Examples
 
 |Input|Output|
 |-----|------|
@@ -659,118 +557,13 @@ Examples
 |Evelyn|Evelymm|
 |Harper|Harperrie|
 
-Here are the substitutions. They are tried in descending order until a match is found:
-
-|Ending|Replacement|
-|-----|------|
-|ck|kee|
-|ct|tus|
-|ft|ftee|
-|ld|lder|
-|lf|lfie|
-|lp|lpy|
-|lt|ltie|
-|mp|mpie|
-|nd|dy|
-|nk|ky|
-|nt|tie|
-|pt|ptie|
-|rn|rny|
-|rd|rdy|
-|rk|rkie|
-|sk|sky|
-|sm|smon|
-|sp|sper|
-|st|on|
-|a|ay|
-|b|bbie|
-|c|k|
-|d|dd|
-|e|ee|
-|f|ffy|
-|g|ggy|
-|h|ph|
-|i|ie|
-|j|ch|
-|k|ck|
-|l|ls|
-|m|nn|
-|n|mm|
-|o|oo|
-|p|ppy|
-|q|que|
-|r|rrie|
-|s|sz|
-|t|ts|
-|u|oo|
-|v|f|
-|w|o|
-|x|cks|
-|y|ie|
-|z|ss|
+[See Alternative Endings](#alternative-endings)
 
 ## First Name Alternative Vowels
 
 `run procedure FIRST_NAME_ALTERNATIVE_VOWELS`
 
-The algorithm randomly selects a vowel or vowel combination and tries to substitute with another randomly selected vowel that is considered be similar to it in pronunciation in at least some English words. It has no context, so often the substitution will make little sense in it's position. But it seems to make sensible replacements, that many are possible, if not all of them likely. This algorithm does not guarantee to find a substitution. It will not work if there are no vowels or no vowels passed the first position. If the name begins with a vowel then no substitution is made. If a substitution can not be randomly found in 100 tries, then the name is not changed, but rather left as is. 
-
-Here are the groups of vowels that are considered to be self-replaceable:
-
-* a, ai, ay, ei, ey, ea
-* ar, ai
-* e, ee, ea, ie, ei
-* e, ea
-* er, ur, ir, or, ear, ar
-* i, y
-* i, ie, y, uy
-* o, oa, ow
-* oi, oy
-* oo, u, ou
-* ou, ow
-* ow, aw, au
-* u, ew, eu, ue, ui
-* ouu, o, oo, ew, ue, ui, ou
-
-Here are example outputs:
-
-|Input|Output|
-|-----|------|
-|Sammie|Sammiea|
-|Sammie|Sammye|
-|Sammie|Sammei|
-|Sammie|Sammi|
-|Sammie|Sammiea|
-|Herbert|Hearbert|
-|Herbert|Hearbert|
-|Herbert|Hearbert|
-|Herbert|Hearbert|
-|Greyson|Greison|
-|Greyson|Greayson|
-|Greyson|Greayson|
-|Greyson|Greayson|
-|Greyson|Greysoan|
-|Emily|Emyly|
-|Emily|Emili|
-|Emily|Emyly|
-|Emily|Emyly|
-|Emily|Emili|
-|Emily|Emyly|
-|Earl|Eail|
-|Earl|Eail|
-|Earl|Eearl
-|Earl|Eorl|
-|Earl|Eairl|
-|Annie|Annye|
-|Annie|Anne|
-|Annie|Annye|
-|Annie|Anniea|
-|Ann|Ann|
-|Ann|Ann|
-|Ann|Ann|
-|Ann|Ann|
-|Ann|Ann|
-
+[See Alternative Vowels](#alternative-vowels)
 
 ## First Name Convert to Nickname
 
@@ -879,7 +672,7 @@ If the first name ends with `AIRA` then the name is updated to be the same but w
 
 `run procedure FIRST_NAME_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the first name. This will do nothing if the first name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -998,6 +791,76 @@ If the last name ends with `AIRA` then the name is updated to be the same but wi
 
 [See Typo](#typo)
 
+## Last Name Add Alternative Beginnings
+
+`run procedure LAST_NAME_ALTERNATIVE_BEGINNINGS`
+
+|Input|Output|
+|-----|------|
+|Christopher|Kristopher|
+|Spletzer|Pletzer|
+|Squib|Quib|
+|Thraselton|Fraselton|
+|Bland|Land|
+|Brown|Rown|
+|Fleckner|Leckner|
+|Fraselton|Thaselton|
+|Klaus|Laus|
+|Proud|Roud|
+|Schrute|Chrute|
+|Skellig|Cellig|
+|Spratt|Pratt|
+|Stclair|Tclair|
+|Swartzman|Wartzman|
+|Thaselton|Faselton|
+|Twanbly|Wanbly|
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Last Name Alternative Endings
+
+`run procedure LAST_NAME_ALTERNATIVE_ENDINGS`
+
+|Input|Output|
+|-----|------|
+|Brick|Brikee|
+|Benedict|Beneditus|
+|Swift|Swiftee|
+|Fairchild|Fairchilder|
+|Gandalf|Gandalfie|
+|Phelp|Phelpy|
+
+[See Alternative Endings](#alternative-endings)
+
+## Last Name Repeated Consonants
+
+`run procedure LAST_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Sanchez|Sancchez|
+|Yates|Yattes|
+|Wiggins|Wigggins|
+|Vasquez|Vasqquez|
+|Lambert|Lamberrt|
+|Daugherty|Dauggherty|
+
+## Last Name Alternative Vowels
+
+`run procedure LAST_NAME_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
+## Last Name Add Variation
+
+`run procedure LAST_NAME_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -1014,6 +877,150 @@ Examples:
 |Sam, |Sam, |
 |, Liam|, Liam|
 |Mary Ann Sue, |Mary, Ann Sue|
+
+## Middle Name Typo
+
+`run procedure MIDDLE_NAME_TYPO`
+
+[See Typo](#typo)
+
+## Middle Name Add Alternative Beginnings
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_BEGINNINGS`
+
+|Input|Output|
+|-----|------|
+|Clark|Klark|
+|Crow|Krow|
+|Drake|Trake|
+|Dwight|Twight|
+|Glass|Lass|
+|Grass|Gass|
+|Krow|Chrow|
+|Plaza|Laza|
+|Shane|Thane|
+|Slackford|Lackford|
+|Snore|Nore|
+|Stratford|Tatford|
+|Trill|Rill|
+|Wrtrykowski|Rtrykowski|
+|Quinn|Kinn|
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Middle Name Alternative Endings
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_ENDINGS`
+
+|Input|Output|
+|-----|------|
+|Kemp|Kempie|
+|Armond|Armody|
+|Hank|Haky|
+|Belmont|Belmotie|
+|Egypt|Egyptie|
+|Claiborn|Claiborny|
+|Edelgard|Edelgardy|
+
+[See Alternative Endings](#alternative-endings)
+
+## Middle Name Repeated Consonants
+
+`run procedure MIDDLE_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Bradley|Brradley|
+|Blankenship|Blankenshipp|
+|Mccarty|Mccartty|
+|Barrett|Barrettt|
+|Matthews|Matthewws|
+|Wyatt|Wyattt|
+
+## Middle Name Alternative Vowels
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
+## Middle Name Add Variation
+
+`run procedure MIDDLE_NAME_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
+
+## Mother's Maiden Name Typo
+
+`run procedure MOTHERS_MAIDEN_NAME_TYPO`
+
+[See Typo](#typo)
+
+## Mother's Maiden Name Add Alternative Beginnings
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_BEGINNINGS`
+
+|Input|Output|
+|-----|------|
+|Pastel|Quastel|
+|Sanders|Tsanders|
+|Xander|Ekander|
+|Yennifer|Wennifer|
+|Zozo|Sozo|
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Mother's Maiden Name Alternative Endings
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_ENDINGS`
+
+|Input|Output|
+|-----|------|
+|York|Yorkie|
+|Fisk|Fisky|
+|Chasm|Chasmon|
+|Whisp|Whisper|
+|Forrest|Forreon|
+
+[See Alternative Endings](#alternative-endings)
+
+## Mother's Maiden Name Repeated Consonants
+
+`run procedure MOTHERS_MAIDEN_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Simmons|Simmmons|
+|Rasmussen|Rasmussenn|
+|Blanchard|Blancharrd|
+|Chandler|Chandlerr|
+|Carpenter|Carppenter|
+|Pitts|Pittss|
+
+## Mother's Maiden Name Remove AIRA Suffix
+
+`run procedure MOTHERS_MAIDEN_NAME_REMOVE_AIRA_SUFFIX`
+
+If the mother's maiden name ends with `AIRA` then the name is updated to be the same but without the AIRA suffix.
+
+## Mother's Maiden Name Alternative Vowels
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
+## Mother's Maiden Name Add Variation
+
+`run procedure MOTHERS_MAIDEN_NAME_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
 
 ## Phone Change
 
@@ -1073,3 +1080,219 @@ Examples
 |CARPENTER|CATPENTER|
 
 There is an interesting article on typing mistakes here: https://datagenetics.com/blog/november42012/index.html I did not end up following this, but want to keep this for future reference in case we want to make further improvements.
+
+## Alternative Beginnings
+
+Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter.
+
+This is the list of substitutions, the top ones are tried first and the rest in order. This ensures the three digit, then two digit match before trying to match the single digits. 
+
+|Consonant|Substitution|
+|-----|------|
+|chr|kr|
+|spl|pl|
+|squ|qu|
+|thr|fr|
+|str|t|
+|bl|l|
+|br|r|
+|ch|s|
+|cl|kl|
+|cr|kr|
+|dr|tr|
+|dw|tw|
+|fl|l|
+|fr|th|
+|gl|l|
+|gr|g|
+|kl|l|
+|kr|chr|
+|pl|l|
+|pr|r|
+|sc|c|
+|sh|th|
+|sk|c|
+|sl|l|
+|sn|n|
+|sp|p|
+|st|t|
+|sw|w|
+|th|f|
+|tr|r|
+|tw|w|
+|wr|r|
+|qu|k|
+|a|e|
+|b|v|
+|c|k|
+|d|th|
+|e|a|
+|f|b|
+|g|k|
+|h|v|
+|i|e|
+|j|g|
+|k|c|
+|l|j|
+|m|n|
+|n|m|
+|o|a|
+|p|qu|
+|q|p|
+|r|h|
+|s|ts|
+|t|l|
+|u|y|
+|v|w|
+|w|v|
+|x|ek|
+|y|w|
+|z|s|
+
+## Alternative Endings
+
+The trailing letters should not be as important for matching and often have mistakes in them. This tries to replicate some of the common substitutions but always guarantees that the ending is changed to something else. Common cluster final sounds were taken from here: https://ab51.org/?page_id=10178
+
+Here are the substitutions. They are tried in descending order until a match is found:
+
+|Ending|Replacement|
+|-----|------|
+|ck|kee|
+|ct|tus|
+|ft|ftee|
+|ld|lder|
+|lf|lfie|
+|lp|lpy|
+|lt|ltie|
+|mp|mpie|
+|nd|dy|
+|nk|ky|
+|nt|tie|
+|pt|ptie|
+|rn|rny|
+|rd|rdy|
+|rk|rkie|
+|sk|sky|
+|sm|smon|
+|sp|sper|
+|st|on|
+|a|ay|
+|b|bbie|
+|c|k|
+|d|dd|
+|e|ee|
+|f|ffy|
+|g|ggy|
+|h|ph|
+|i|ie|
+|j|ch|
+|k|ck|
+|l|ls|
+|m|nn|
+|n|mm|
+|o|oo|
+|p|ppy|
+|q|que|
+|r|rrie|
+|s|sz|
+|t|ts|
+|u|oo|
+|v|f|
+|w|o|
+|x|cks|
+|y|ie|
+|z|ss|
+
+## Alternative Vowels
+
+The algorithm randomly selects a vowel or vowel combination and tries to substitute with another randomly selected vowel that is considered be similar to it in pronunciation in at least some English words. It has no context, so often the substitution will make little sense in it's position. But it seems to make sensible replacements, that many are possible, if not all of them likely. This algorithm does not guarantee to find a substitution. It will not work if there are no vowels or no vowels passed the first position. If the name begins with a vowel then no substitution is made. If a substitution can not be randomly found in 100 tries, then the name is not changed, but rather left as is. 
+
+Here are the groups of vowels that are considered to be self-replaceable:
+
+* a, ai, ay, ei, ey, ea
+* ar, ai
+* e, ee, ea, ie, ei
+* e, ea
+* er, ur, ir, or, ear, ar
+* i, y
+* i, ie, y, uy
+* o, oa, ow
+* oi, oy
+* oo, u, ou
+* ou, ow
+* ow, aw, au
+* u, ew, eu, ue, ui
+* ouu, o, oo, ew, ue, ui, ou
+
+Here are example outputs:
+
+|Input|Output|
+|-----|------|
+|Sammie|Sammiea|
+|Sammie|Sammye|
+|Sammie|Sammei|
+|Sammie|Sammi|
+|Sammie|Sammiea|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Herbert|Hearbert|
+|Greyson|Greison|
+|Greyson|Greayson|
+|Greyson|Greayson|
+|Greyson|Greayson|
+|Greyson|Greysoan|
+|Emily|Emyly|
+|Emily|Emili|
+|Emily|Emyly|
+|Emily|Emyly|
+|Emily|Emili|
+|Emily|Emyly|
+|Earl|Eail|
+|Earl|Eail|
+|Earl|Eearl
+|Earl|Eorl|
+|Earl|Eairl|
+|Annie|Annye|
+|Annie|Anne|
+|Annie|Annye|
+|Annie|Anniea|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+|Ann|Ann|
+
+## Add Variation
+
+The name will be varied by shifting between two possible states:
+
+* Name without an apostrophe or space is replaced with a word with either an apostrophe or space appearing before the first capitalized letter after the first letter in a mixed-cased word or after the first group of vowels. 
+* Name with an apostrophe or space will be contracted back to a mixed-case name. The apostrophe takes precedence over the space, and only one of them is contracted. 
+
+There are edge cases where a name will not be transformed, for names that are too short or do not have vowels. 
+
+Here are some example transitions. 
+
+|Input|Output|
+|-----|------|
+|De'Shawn|DeShawn|
+|De Shawn|DeShawn|
+|DeShawn|De'Shawn|
+|Deshawn|De'Shawn|
+|DesHawn|Des'Hawn|
+|DESHAWN|DE'SHAWN|
+|Anne|A Nne|
+|May|Ma'Y|
+|Bee|Bee|
+|Neelima|Nee Lima|
+|Be e|BeE|
+|Peter|Pe'Ter|
+|O'Henry|OHenry|
+|O Henry|OHenry|
+|OHenry|O'Henry|
+|Deuteaux|Deu'Teaux|
+|'DeShawn|'DeShawn|
+|DeShawn'|DeShawn'|
+|DeShaw'n|DeShawN|
+|D'eShawn|DEShawn|
