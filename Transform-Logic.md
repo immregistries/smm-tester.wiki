@@ -265,7 +265,17 @@ Any of these commands listed above can be modified with the following:
 
 This means that the transformation will only take affect if the patient’s age is satisfied. This is used in production systems where the receiver sets requirements for certain fields based on the age of the patient. 
 
+## Concatenation
 
+Text can be appended to fields using the `+=` operator:
+
+`PID-5.1+=Burke`
+
+If the existing PID-5.1 field is set to `Caspar`, after the concatenation transformation it will be set to `CasparBurke`.
+
+Other fields can also be referenced in a concatenation, such as:
+
+`PID-5.1=[PID-5.2]`
 
 
 
