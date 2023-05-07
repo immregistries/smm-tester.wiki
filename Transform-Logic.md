@@ -348,7 +348,7 @@ The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there 
 
 ## Address City Add Variation
 
-`run procedure ADDRESS_CITY_ALTERNATIVE_ENDINGS`
+`run procedure ADDRESS_CITY_ADD_VARIATION`
 
 [See Add Variation](#add-variation)
 
