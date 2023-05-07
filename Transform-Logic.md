@@ -284,6 +284,21 @@ Other fields can also be referenced in a concatenation, such as:
 
 # Procedures
 
+## Subset grid of procedures
+
+|  | Alternate Vowels | Alternate Beginnings | Alternate Endings | Variation | Typo | Change | Repeated Consonants | Hyphenate Variation
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **First Name** | [link](#first-name-alternative-vowels) | [link](#last-name-add-alternative-beginnings) | [link](#last-name-alternative-endings) | [link](#last-name-add-variation) | [link](#last-name-typo) | [link](#last-name-change) | [link](#last-name-repeated-consonants) | [link](#last-name-hyphenate-variation) |
+| **Middle Name** | [link](#middle-name-alternative-vowels) | [link](#middle-name-alternative-beginnings) | [link](#middle-name-alternative-endings) | [link](#middle-name-variation) | [link](#middle-name-typo) | [link](#middle-name-change) | [link](#middle-name-repeated-consonants) | [link](#middle-name-hyphenate-variation) |
+| **Last Name** | [link](#last-name-alternative-vowels) | [link](#last-name-alternative-beginnings) | [link](#last-name-alternative-endings) | [link](#last-name-variation) | [link](#last-name-typo) | [link](#last-name-change) | [link](#last-name-repeated-consonants) | [link](#last-name-hyphenate-variation) |
+| **Mother's Maiden Name** | [link](#mothers-maiden-name-alternative-vowels) | [link](#mothers-maiden-name-alternative-beginnings) | [link](#mothers-maiden-name-alternative-endings) | [link](#mothers-maiden-name-variation) | [link](#mothers-maiden-name-typo) | [link](#mothers-maiden-name-change) | [link](#mothers-maiden-name-repeated-consonants) | [link](#mothers-maiden-name-hyphenate-variation) |
+| **Mother's Maiden First** | [link](#mothers-maiden-first-name-alternative-vowels) | [link](#mothers-maiden-first-name-alternative-beginnings) | [link](#mothers-maiden-first-name-alternative-endings) | [link](#mothers-maiden-first-name-variation) | [link](#mothers-maiden-first-name-typo) | [link](#mothers-maiden-first-name-change) | [link](#mothers-maiden-first-name-repeated-consonants) | [link](#mothers-maiden-first-name-hyphenate-variation) |
+| **Street Address Line 1** | [link](#address-street-alternative-vowels) | [link](#address-street-alternative-beginnings) | [link](#address-street-alternative-endings) | [link](#address-street-variation) | [link](#address-street-typo) | [link](#address-street-change) | [link](#address-street-repeated-consonants) | [link](#address-street-hyphenate-variation) |
+| **City** | [link](#address-city-alternative-vowels) | [link](#address-city-alternative-beginnings) | [link](#address-city-alternative-endings) | [link](#address-city-variation) | [link](#address-city-typo) | [link](#address-city-change) | [link](#address-city-repeated-consonants) | [link](#address-city-hyphenate-variation) |
+| **Email** | [link](#email-alternative-vowels) | [link](#email-alternative-beginnings) | [link](#email-alternative-endings) | [link](#email-variation) | [link](#email-typo) | [link](#email-change) | [link](#email-repeated-consonants) | [link](#email-hyphenate-variation) |
+
+
+
 ## Add Funding Eligibility to all RXA
 
 `run procedure ADD_FUNDING_ELGIBILITY_TO_ALL_RXA`
@@ -331,11 +346,98 @@ Adds a default OBX segment to any ORC/RXA segment group that does not have an OB
 
 The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there is no previous OBX-2 value or it cannot be parsed as a number then it puts in the count of OBX up to that point. It does not modify any OBX values in other OBX segments that may be present already in the message. 
 
+## Address City Add Variation
+
+`run procedure ADDRESS_CITY_ALTERNATIVE_ENDINGS`
+
+[See Add Variation](#add-variation)
+
+## Address City Add Alternative Beginnings
+
+`run procedure ADDRESS_CITY_ALTERNATIVE_BEGINNINGS`
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Address City Alternative Endings
+
+`run procedure ADDRESS_CITY_ALTERNATIVE_VOWELS`
+
+[See Alternative Endings](#alternative-endings)
+
+## Address City Alternative Vowels
+
+`run procedure ADDRESS_STREET_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
+## Address City Change
+
+`run procedure ADDRESS_CITY_CHANGE`
+
+Changes the city name to a random city name. Thet name will be replaced without inspection.
+
+Example:
+
+|Input|Output|
+|-----|------|
+|Orlando|Las Vegas|
+|Charleston|Chicago|
+
+## Address City Hyphenate Variation
+
+`run procedure ADDRESS_CITY_HYPHENATE_VARIATION`
+
+Will cycle a city name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new city name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
+
+|Input|Output|
+|-----|------|
+|Twin-Cities|Twin Cities|
+|Martha's Vineyard|Martha's-Vineyard|
+|Madison|Madison-Newark|
+
+## Address City Repeated Consonants
+
+`run procedure ADDRESS_CITY_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the city . This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|New York City|New York Citty|
+|Madison|Madisson|
+|Houston|Houstton|
+
 ## Address City Typo
 
 `run procedure ADDRESS_CITY_TYPO`
 
 [See Typo](#typo)
+
+## Address Street Add Alternative Beginnings
+
+`run procedure ADDRESS_STREET_ALTERNATIVE_BEGINNINGS`
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Address Street Add Variation
+
+`run procedure ADDRESS_STREET_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
+
+## Address Street Alternative Endings
+
+`run procedure ADDRESS_STREET_ALTERNATIVE_ENDINGS`
+
+[See Alternative Endings](#alternative-endings)
+
+## Address Street Alternative Vowels
+
+`run procedure ADDRESS_STREET_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
 
 ## Address Street Change
 
@@ -350,6 +452,29 @@ Example:
 |Input|Output|
 |-----|------|
 |1562 Weerijnen Ln|1562 Meurne Ln|
+
+## Address Street Hyphenate Variation
+
+`run procedure ADDRESS_STREET_HYPHENATE_VARIATION`
+
+Will append a random hyphenated street name to the existing street name.
+
+|Input|Output|
+|-----|------|
+|123 Main St.|123 Main-King St.|
+
+## Address Street Repeated Consonants
+
+`run procedure ADDRESS_STREET_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the street address. This will do nothing if the address has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|1562 Weerijnen Ln|1562 Weerrijnen Ln|
+|123 Main St.|123 Main Sst.|
 
 ## Address Street Typo
 
@@ -491,11 +616,57 @@ Examples:
 |20220105|20210105|
 |20000229|19990228|
 
+## Email Add Variation
+
+`run procedure EMAIL_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
+
+## Email Add Alternative Beginnings
+
+`run procedure EMAIL_ALTERNATIVE_BEGINNINGS`
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Email Alternative Endings
+
+`run procedure EMAIL_ALTERNATIVE_ENDINGS`
+
+[See Add Variation](#add-variation)
+
+## Email Alternative Vowels
+
+`run procedure EMAIL_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
 ## Email Change
 
 `run procedure EMAIL_CHANGE`
 
 Replaces email with a newly generated email. Same as Email Typo, it only acts on emailsthat are already present in the message in PID-13. If there is no value then no email will be generated. An email is any value in PID-13.4 that has an `@` sign. 
+
+## Email Hyphenate Variation
+
+`run procedure EMAIL_HYPHENATE_VARIATION`
+
+Will append a hyphen and random lowercase last name before the `@` in the email address.
+
+|Input|Output|
+|-----|------|
+|bob@gmail.com|bob-jones@gmail.com|
+
+## Email Repeated Consonants
+
+`run procedure EMAIL_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the email address. This will do nothing if the address has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|bob@gmail.com|bobb@gmail.com|
 
 ## Email Typo
 
@@ -574,6 +745,20 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 `run procedure FIRST_NAME_ALTERNATIVE_VOWELS`
 
 [See Alternative Vowels](#alternative-vowels)
+
+## First Name Change
+
+`run procedure FIRST_NAME_CHANGE`
+
+Changes the first name to a random boy or girl name. Thet name will be replaced without inspection.
+
+Example:
+
+|Input|Output|
+|-----|------|
+|Robert|Sally|
+|Susan|Theresa|
+|Cindy|George|
 
 ## First Name Convert to Nickname
 
@@ -671,6 +856,17 @@ Another example:
 |henry|henny|
 |henny|henry|
 
+## First Name Hyphenate Variation
+
+`run procedure FIRST_NAME_HYPHENATE_VARIATION`
+
+Will cycle a first name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new first name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
+
+|Input|Output|
+|-----|------|
+|Amelia-Rose|Amelia Rose|
+|Lily May|Lily-May|
+|Ruby|Ruby-Jo|
 
 ## First Name Remove AIRA Suffix
 
@@ -700,6 +896,20 @@ Examples:
 `run procedure FIRST_NAME_TYPO`
 
 [See Typo](#typo)
+
+## Last Name Change
+
+`run procedure LAST_NAME_CHANGE`
+
+Changes the last name to a random last name. Thet name will be replaced without inspection.
+
+Example:
+
+|Input|Output|
+|-----|------|
+|Washington|Gladwin|
+|Monroe|Crook|
+|Jefferson|McClain|
 
 ## Last Name Hyphenate or Swap
 
@@ -871,6 +1081,32 @@ Examples:
 
 [See Add Variation](#add-variation)
 
+## Middle Name Change
+
+`run procedure MIDDLE_NAME_CHANGE`
+
+Changes the middle name to a random boy or girl name. Thet name will be replaced without inspection.
+
+Example:
+
+|Input|Output|
+|-----|------|
+|Robert|Sally|
+|Susan|Theresa|
+|Cindy|George|
+
+## Middle Name Hyphenate Variation
+
+`run procedure MIDDLE_NAME_HYPHENATE_VARIATION`
+
+Will cycle a middle name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new middle name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
+
+|Input|Output|
+|-----|------|
+|Amelia-Rose|Amelia Rose|
+|Lily May|Lily-May|
+|Ruby|Ruby-Jo|
+
 ## Middle Name In First Name Variation
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
@@ -963,6 +1199,89 @@ Examples:
 
 [See Add Variation](#add-variation)
 
+## Mother's First Name Add Variation
+
+`run procedure MOTHERS_FIRST_NAME_ADD_VARIATION`
+
+[See Add Variation](#add-variation)
+
+## Mother's First Name Add Alternative Beginnings
+
+`run procedure MOTHERS_FIRST_NAME_ALTERNATIVE_BEGINNINGS`
+
+[See Alternative Beginnings](#alternative-beginnings)
+
+## Mother's First Name Alternative Endings
+
+`run procedure MOTHERS_FIRST_NAME_ALTERNATIVE_ENDINGS`
+
+[See Alternative Endings](#alternative-endings)
+
+## Mother's First Name Alternative Vowels
+
+`run procedure MOTHERS_FIRST_NAME_ALTERNATIVE_VOWELS`
+
+[See Alternative Vowels](#alternative-vowels)
+
+## Mother's First Name Change
+
+`run procedure MOTHERS_FIRST_NAME_CHANGE`
+
+Changes the mother's first name to a random girl name. Thet name will be replaced without inspection.
+
+Example:
+
+|Input|Output|
+|-----|------|
+|Susan|Theresa|
+|Cindy|Sally|
+
+## Mother's First Name Hyphenate Variation
+
+`run procedure MOTHERS_FIRST_NAME_HYPHENATE_VARIATION`
+
+Will cycle a mother's first name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new first name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
+
+|Input|Output|
+|-----|------|
+|Amelia-Rose|Amelia Rose|
+|Lily May|Lily-May|
+|Ruby|Ruby-Jo|
+
+## Mother's First Name Repeated Consonants
+
+`run procedure MOTHERS_FIRST_NAME_REPEATED_CONSONANTS`
+
+This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+
+Examples:
+
+|Input|Output|
+|-----|------|
+|Sammie|Sammmie|
+|Kalyn|Kalyyn|
+|Heather|Heatherr|
+
+## Mother's First Name Typo
+
+`run procedure MOTHERS_FIRST_NAME_TYPO`
+
+[See Typo](#typo)
+
+## Mother's Maiden Name Change
+
+`run procedure MOTHERS_MAIDEN_NAME_CHANGE`
+
+Changes the mother's maiden name to a random last name. Thet name will be replaced without inspection.
+
+Example:
+
+|Input|Output|
+|-----|------|
+|Washington|Gladwin|
+|Monroe|Crook|
+|Jefferson|McClain|
+
 ## Mother's Maiden Name Typo
 
 `run procedure MOTHERS_MAIDEN_NAME_TYPO`
@@ -996,6 +1315,24 @@ Examples:
 |Forrest|Forreon|
 
 [See Alternative Endings](#alternative-endings)
+
+## Mother's Maiden Name Hyphenate Variation
+
+`run procedure MOTHERS_MAIDEN_NAME_HYPHENATE_VARIATION`
+
+Will cycle a mother's maiden last name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new last name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
+
+|Input|Output|
+|-----|------|
+|Smith-Jones|Smith Jones|
+|Smith Jones|Smith-Jones|
+|Smith-jones|Smith Jones|
+|smith-jones|smith jones|
+|Smith-Jones|Smith Jones|
+|Smith Jones|Smith-Jones|
+|Smith|Smith-Klickitat|
+|JONES|JONES-MAGRI|
+|carpenter|carpenter-mclean}
 
 ## Mother's Maiden Name Repeated Consonants
 
