@@ -360,7 +360,7 @@ The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there 
 
 ## Address City Alternative Endings
 
-`run procedure ADDRESS_CITY_ALTERNATIVE_VOWELS`
+`run procedure ADDRESS_CITY_ALTERNATIVE_ENDINGS`
 
 [See Alternative Endings](#alternative-endings)
 
