@@ -366,7 +366,7 @@ The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there 
 
 ## Address City Alternative Vowels
 
-`run procedure ADDRESS_STREET_ALTERNATIVE_VOWELS`
+`run procedure ADDRESS_CITY_ALTERNATIVE_VOWELS`
 
 [See Alternative Vowels](#alternative-vowels)
 
