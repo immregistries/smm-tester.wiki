@@ -286,17 +286,16 @@ Other fields can also be referenced in a concatenation, such as:
 
 ## Subset grid of procedures
 
-|  | Alternative Vowels | Add Alternative Beginnings | Alternative Endings | Add Variation | Typo | Change | Repeated Consonants | Hyphenate Variation
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **First Name** | [link](#first-name-alternative-vowels) | [link](#first-name-add-alternative-beginnings) | [link](#first-name-alternative-endings) | [link](#first-name-add-variation) | [link](#first-name-typo) | [link](#first-name-change) | [link](#first-name-repeated-consonants) | [link](#first-name-hyphenate-variation) |
-| **Middle Name** | [link](#middle-name-alternative-vowels) | [link](#middle-name-add-alternative-beginnings) | [link](#middle-name-alternative-endings) | [link](#middle-name-add-variation) | [link](#middle-name-typo) | [link](#middle-name-change) | [link](#middle-name-repeated-consonants) | [link](#middle-name-hyphenate-variation) |
-| **Last Name** | [link](#last-name-alternative-vowels) | [link](#last-name-add-alternative-beginnings) | [link](#last-name-alternative-endings) | [link](#last-name-add-variation) | [link](#last-name-typo) | [link](#last-name-change) | [link](#last-name-repeated-consonants) | [link](#last-name-hyphenate-variation) |
-| **Mother's Maiden Name** | [link](#mothers-maiden-name-alternative-vowels) | [link](#mothers-maiden-name-add-alternative-beginnings) | [link](#mothers-maiden-name-alternative-endings) | [link](#mothers-maiden-name-add-variation) | [link](#mothers-maiden-name-typo) | [link](#mothers-maiden-name-change) | [link](#mothers-maiden-name-repeated-consonants) | [link](#mothers-maiden-name-hyphenate-variation) |
-| **Mother's First** | [link](#mothers-first-name-alternative-vowels) | [link](#mothers-first-name-add-alternative-beginnings) | [link](#mothers-first-name-alternative-endings) | [link](#mothers-first-name-add-variation) | [link](#mothers-first-name-typo) | [link](#mothers-first-name-change) | [link](#mothers-first-name-repeated-consonants) | [link](#mothers-first-name-hyphenate-variation) |
-| **Street Address Line 1** | [link](#address-street-alternative-vowels) | [link](#address-street-add-alternative-beginnings) | [link](#address-street-alternative-endings) | [link](#address-street-add-variation) | [link](#address-street-typo) | [link](#address-street-change) | [link](#address-street-repeated-consonants) | [link](#address-street-hyphenate-variation) |
-| **City** | [link](#address-city-alternative-vowels) | [link](#address-city-add-alternative-beginnings) | [link](#address-city-alternative-endings) | [link](#address-city-add-variation) | [link](#address-city-typo) | [link](#address-city-change) | [link](#address-city-repeated-consonants) | [link](#address-city-hyphenate-variation) |
-| **Email** | [link](#email-alternative-vowels) | [link](#email-add-alternative-beginnings) | [link](#email-alternative-endings) | [link](#email-add-variation) | [link](#email-typo) | [link](#email-change) | [link](#email-repeated-consonants) | [link](#email-hyphenate-variation) |
-
+|  | Alternative Vowels | Add Alternative Beginnings | Alternative Endings | Add Variation | Typo | Change | Repeated Consonants | Hyphenate Variation | Alternative Spellings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **First Name** | [link](#first-name-alternative-vowels) | [link](#first-name-add-alternative-beginnings) | [link](#first-name-alternative-endings) | [link](#first-name-add-variation) | [link](#first-name-typo) | [link](#first-name-change) | [link](#first-name-repeated-consonants) | [link](#first-name-hyphenate-variation) | [link](#first-name-alternative-spellings) |
+| **Middle Name** | [link](#middle-name-alternative-vowels) | [link](#middle-name-add-alternative-beginnings) | [link](#middle-name-alternative-endings) | [link](#middle-name-add-variation) | [link](#middle-name-typo) | [link](#middle-name-change) | [link](#middle-name-repeated-consonants) | [link](#middle-name-hyphenate-variation) | [link](#middle-name-alternative-spellings) |
+| **Last Name** | [link](#last-name-alternative-vowels) | [link](#last-name-add-alternative-beginnings) | [link](#last-name-alternative-endings) | [link](#last-name-add-variation) | [link](#last-name-typo) | [link](#last-name-change) | [link](#last-name-repeated-consonants) | [link](#last-name-hyphenate-variation) | [link](#last-name-alternative-spellings) |
+| **Mother's Maiden Name** | [link](#mothers-maiden-name-alternative-vowels) | [link](#mothers-maiden-name-add-alternative-beginnings) | [link](#mothers-maiden-name-alternative-endings) | [link](#mothers-maiden-name-add-variation) | [link](#mothers-maiden-name-typo) | [link](#mothers-maiden-name-change) | [link](#mothers-maiden-name-repeated-consonants) | [link](#mothers-maiden-name-hyphenate-variation) | [link](#mothers-maiden-name-alternative-spellings) |
+| **Mother's First** | [link](#mothers-first-name-alternative-vowels) | [link](#mothers-first-name-add-alternative-beginnings) | [link](#mothers-first-name-alternative-endings) | [link](#mothers-first-name-add-variation) | [link](#mothers-first-name-typo) | [link](#mothers-first-name-change) | [link](#mothers-first-name-repeated-consonants) | [link](#mothers-first-name-hyphenate-variation) | [link](#mothers-first-name-alternative-spellings) |
+| **Street Address Line 1** | [link](#address-street-alternative-vowels) | [link](#address-street-add-alternative-beginnings) | [link](#address-street-alternative-endings) | [link](#address-street-add-variation) | [link](#address-street-typo) | [link](#address-street-change) | [link](#address-street-repeated-consonants) | [link](#address-street-hyphenate-variation) | [link](#address-street-alternative-spellings) |
+| **City** | [link](#address-city-alternative-vowels) | [link](#address-city-add-alternative-beginnings) | [link](#address-city-alternative-endings) | [link](#address-city-add-variation) | [link](#address-city-typo) | [link](#address-city-change) | [link](#address-city-repeated-consonants) | [link](#address-city-hyphenate-variation) | [link](#address-city-alternative-spellings) |
+| **Email** | [link](#email-alternative-vowels) | [link](#email-add-alternative-beginnings) | [link](#email-alternative-endings) | [link](#email-add-variation) | [link](#email-typo) | [link](#email-change) | [link](#email-repeated-consonants) | [link](#email-hyphenate-variation) | |
 
 
 ## Add Funding Eligibility to all RXA
@@ -363,6 +362,14 @@ The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there 
 `run procedure ADDRESS_CITY_ALTERNATIVE_ENDINGS`
 
 [See Alternative Endings](#alternative-endings)
+
+## Address City Alternative Spellings
+
+`run procedure ADDRESS_CITY_ALTERNATIVE_SPELLINGS`
+
+Since U.S. city names with existing alternative spellings are rather rare, the eligible list mostly contains common misspellings, such as `Pittsburgh` and `Pittsburg`.
+
+[See Alternative Spellings](#alternative-spellings)
 
 ## Address City Alternative Vowels
 
@@ -432,6 +439,14 @@ Examples:
 `run procedure ADDRESS_STREET_ALTERNATIVE_ENDINGS`
 
 [See Alternative Endings](#alternative-endings)
+
+## Address Street Alternative Spellings
+
+`run procedure ADDRESS_STREET_ALTERNATIVE_SPELLINGS`
+
+Uses the last name list to check alternative spelling eligibility and to swap an ineligible name to an eligible one.
+
+[See Alternative Spellings](#alternative-spellings)
 
 ## Address Street Alternative Vowels
 
@@ -739,6 +754,14 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 |Harper|Harperrie|
 
 [See Alternative Endings](#alternative-endings)
+
+## First Name Alternative Spellings
+
+`run procedure FIRST_NAME_ALTERNATIVE_SPELLINGS`
+
+If the first name passed in does not have an eligible alternative spelling, it will change to a first name that does have one. The algorithm attempts to preserve the gender of the name, but cannot guarantee that.
+
+[See Alternative Spellings](#alternative-spellings)
 
 ## First Name Alternative Vowels
 
@@ -1069,6 +1092,12 @@ Examples:
 |Lambert|Lamberrt|
 |Daugherty|Dauggherty|
 
+## Last Name Alternative Spellings
+
+`run procedure LAST_NAME_ALTERNATIVE_SPELLINGS`
+
+[See Alternative Spellings](#alternative-spellings)
+
 ## Last Name Alternative Vowels
 
 `run procedure LAST_NAME_ALTERNATIVE_VOWELS`
@@ -1187,6 +1216,14 @@ Examples:
 |Matthews|Matthewws|
 |Wyatt|Wyattt|
 
+## Middle Name Alternative Spellings
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_SPELLINGS`
+
+If the middle name passed in does not have an eligible alternative spelling, it will change to a middle name that does have one. The algorithm attempts to preserve the gender of the name, but cannot guarantee that.
+
+[See Alternative Spellings](#alternative-spellings)
+
 ## Middle Name Alternative Vowels
 
 `run procedure MIDDLE_NAME_ALTERNATIVE_VOWELS`
@@ -1216,6 +1253,14 @@ Examples:
 `run procedure MOTHERS_FIRST_NAME_ALTERNATIVE_ENDINGS`
 
 [See Alternative Endings](#alternative-endings)
+
+## Mother's First Name Alternative Spellings
+
+`run procedure MOTHERS_FIRST_NAME_ALTERNATIVE_SPELLINGS`
+
+Will only use the eligible girl's name list if the name passed in is not eliglble.
+
+[See Alternative Spellings](#alternative-spellings)
 
 ## Mother's First Name Alternative Vowels
 
@@ -1356,6 +1401,12 @@ Examples:
 `run procedure MOTHERS_MAIDEN_NAME_REMOVE_AIRA_SUFFIX`
 
 If the mother's maiden name ends with `AIRA` then the name is updated to be the same but without the AIRA suffix.
+
+## Mother's Maiden Name Alternative Spellings
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_SPELLINGS`
+
+[See Alternative Spellings](#alternative-spellings)
 
 ## Mother's Maiden Name Alternative Vowels
 
@@ -1549,6 +1600,25 @@ Here are the substitutions. They are tried in descending order until a match is 
 |x|cks|
 |y|ie|
 |z|ss|
+
+## Alternative Spellings
+
+Proper names can be swapped out for a name with an alternative spelling, for example `Sarah` to `Sara`, or vice-versa. If a name is provided that doesn't have an alternative spelling, such as `Brad`, a name that does have an alternative spelling will be swapped in, for example `Zach` (`Zack`). Some names have more than one alternative spelling, in that case the swap is randomly selected from that group.
+
+A different name is always guaranteed, whether it's swapping between two names, picking among a small group of similar names, or switching from an ineligible name to a name that does have an alternative spelling.
+
+Here are a few example swaps:
+
+|Input|Output|
+|-----|------|
+|Steven|Stephen|
+|Stephen|Steven|
+|Kurt|Curt|
+|Aria|Arya|
+|Zackary|Zachary|
+|Zackary|Zackery|
+|Zackary|Zachery|
+|Smith|Smyth|
 
 ## Alternative Vowels
 
