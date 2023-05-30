@@ -433,6 +433,30 @@ Examples:
 
 [See Typo](#typo)
 
+## Address City Transpose
+
+`run procedure ADDRESS_CITY_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Address City Letter to Number
+
+`run procedure ADDRESS_CITY_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Address City Number to Letter
+
+`run procedure ADDRESS_CITY_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Address City Random Typo
+
+`run procedure ADDRESS_CITY_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
+
 ## Address Street Add Alternative Beginnings
 
 `run procedure ADDRESS_STREET_ALTERNATIVE_BEGINNINGS`
@@ -513,6 +537,30 @@ This uses the standard typo logic to introduce one issue into the street. This w
 |1562 Weerijnen Ln|1562 Weerijnen Lm|
 
 [See Typo](#typo)
+
+## Address Street Transpose
+
+`run procedure ADDRESS_STREET_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Address Street Letter to Number
+
+`run procedure ADDRESS_STREET_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Address Street Number to Letter
+
+`run procedure ADDRESS_STREET_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Address Street Random Typo
+
+`run procedure ADDRESS_STREET_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
 
 ## Administrative Sex Variation
 
@@ -701,6 +749,30 @@ Examples:
 Only affects the value in PID-13.4. It will check all repeats and if it sees content that includes a ampersand, it will create a typo. There is no need to specially designate it. Just to be aware, the ampersand could be typoed and if it is running the procedure again will not detect that this is an email address. Thus running this repeatedly might give inconsistent number of typos. 
 
 [See Typo](#typo)
+
+## Email Transpose
+
+`run procedure EMAIL_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Email Letter to Number
+
+`run procedure EMAIL_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Email Number to Letter
+
+`run procedure EMAIL_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Email Random Typo
+
+`run procedure EMAIL_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
 
 ## First Name Add Variation
 
@@ -1069,6 +1141,30 @@ If the last name ends with `AIRA` then the name is updated to be the same but wi
 
 [See Typo](#typo)
 
+## Last Name Transpose
+
+`run procedure LAST_NAME_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Last Name Letter to Number
+
+`run procedure LAST_NAME_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Last Name Number to Letter
+
+`run procedure LAST_NAME_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Last Name Random Typo
+
+`run procedure LAST_NAME_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
+
 ## Last Name Add Alternative Beginnings
 
 `run procedure LAST_NAME_ALTERNATIVE_BEGINNINGS`
@@ -1193,6 +1289,30 @@ Examples:
 `run procedure MIDDLE_NAME_TYPO`
 
 [See Typo](#typo)
+
+## Middle Name Transpose
+
+`run procedure MIDDLE_NAME_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Middle Name Letter to Number
+
+`run procedure MIDDLE_NAME_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Middle Name Number to Letter
+
+`run procedure MIDDLE_NAME_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Middle Name Random Typo
+
+`run procedure MIDDLE_NAME_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
 
 ## Middle Name Add Alternative Beginnings
 
@@ -1348,9 +1468,33 @@ Examples:
 
 [See Typo](#typo)
 
+## Mother's First Name Transpose
+
+`run procedure MOTHERS_FIRST_NAME_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Mother's First Name Letter to Number
+
+`run procedure MOTHERS_FIRST_NAME_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Mother's First Name Number to Letter
+
+`run procedure MOTHERS_FIRST_NAME_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Mother's First Name Random Typo
+
+`run procedure MOTHERS_FIRST_NAME_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
+
 ## Mother's Maiden Name Change
 
-`run procedure MOTHERS_MAIDEN_NAME_CHANGE`
+`run procedure MOTHERS_FIRST_NAME_CHANGE`
 
 Changes the mother's maiden name to a random last name. Thet name will be replaced without inspection.
 
@@ -1367,6 +1511,30 @@ Example:
 `run procedure MOTHERS_MAIDEN_NAME_TYPO`
 
 [See Typo](#typo)
+
+## Mother's Maiden Name Transpose
+
+`run procedure MOTHERS_MAIDEN_NAME_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Mother's Maiden Name Letter to Number
+
+`run procedure MOTHERS_MAIDEN_NAME_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Mother's Maiden Name Number to Letter
+
+`run procedure MOTHERS_MAIDEN_NAME_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Mother's Maiden Name Random Typo
+
+`run procedure MOTHERS_MAIDEN_NAME_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
 
 ## Mother's Maiden Name Add Alternative Beginnings
 
@@ -1468,6 +1636,30 @@ Replaces phone with a newly generated phone or email. Same as the Phone Typo, it
 Only affects the value in PID-13.7. It will check all repeats and if it sees content longer at least 4 characters long it will create a typo in it. It does not check any other value in PID-13, and does not depend on designating this as a phone number. The area code is not affected. 
 
 [See Typo](#typo)
+
+## Phone Transpose
+
+`run procedure PHONE_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## Phone Letter to Number
+
+`run procedure PHONE_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## Phone Number to Letter
+
+`run procedure PHONE_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## Phone Random Typo
+
+`run procedure PHONE_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
 
 ## Remove Vaccination Groups
 
