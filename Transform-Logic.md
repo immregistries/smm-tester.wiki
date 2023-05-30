@@ -1504,6 +1504,45 @@ Examples
 |Ye Sune|Ye Snue|
 |CARPENTER|CARPNETER|
 
+## Letter to Number Typo
+
+Introduces a typo by changing a random letter to a "similar" number in the user entered field. The first character will never be swapped.
+
+Examples
+
+|Input|Output|
+|-----|------|
+|Samuel|S4muel|
+|Emily|Em1ly|
+|Mary Sue|Mary 5ue|
+|Ye Sune|Ye Sun3|
+|CARPENTER|CAR0ENTER|
+
+## Number to Letter Typo
+
+Introduces a typo by changing a random number to a "similar" letter in the user entered field. The first character will never be swapped. For most text, no typo will be introduced since there are no numbers.
+
+Examples
+
+|Input|Output|
+|-----|------|
+|100 Main St.|1o0 Main St.|
+|555-123-4567|5S5-123-4567|
+|555-123-4567|555-l23-4567|
+
+## Random Typo
+
+Not a unique procedure in and of itself, but a way to randomly apply one of the existing typo procedures against the user entered field. This procedure will randomly order the four existing typo procedures: [Typo](#typo), [Transpose Typo](#transpose-typo), [Letter to Number Typo](#letter-to-number-typo), and [Number to Letter Typo](#number-to-letter-typo), and apply the procedure until the text changes.
+
+Examples
+
+|Input|Output|
+|-----|------|
+|100 Main St.|100 Mqin St.|
+|100 Main St.|100 Mian St.|
+|100 Main St.|100 Ma1n St.|
+|100 Main St.|1o0 Main St.|
+
 ## Alternative Beginnings
 
 Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter.
