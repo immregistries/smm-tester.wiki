@@ -1490,6 +1490,20 @@ Examples
 
 There is an interesting article on typing mistakes here: https://datagenetics.com/blog/november42012/index.html I did not end up following this, but want to keep this for future reference in case we want to make further improvements.
 
+## Transpose Typo
+
+Introduces a typo by randomly swapping two characters next to or near each other in the user entered field. The first character will never be swapped, and we don't swap two of the same character (for example `Brooke` will avoid swapping the `o`s to produce the exact same result).
+
+Examples
+
+|Input|Output|
+|-----|------|
+|Samuel|Saumel|
+|Emily|Emiyl|
+|Mary Sue|Mayr Sue|
+|Ye Sune|Ye Snue|
+|CARPENTER|CARPNETER|
+
 ## Alternative Beginnings
 
 Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter.
