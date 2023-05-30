@@ -931,6 +931,30 @@ Examples:
 
 [See Typo](#typo)
 
+## First Name Transpose
+
+`run procedure FIRST_NAME_TRANSPOSE`
+
+[See Transpose Typo](#transpose-typo)
+
+## First Name Letter to Number
+
+`run procedure FIRST_NAME_LETTER_TO_NUMBER`
+
+[See Letter to Number Typo](#letter-to-number-typo)
+
+## First Name Number to Letter
+
+`run procedure FIRST_NAME_NUMBER_TO_LETTER`
+
+[See Number to Letter Typo](#number-to-letter-typo)
+
+## First Name Random Typo
+
+`run procedure FIRST_NAME_RANDOM_TYPO`
+
+[See Random Typo](#random-typo)
+
 ## Last Name Change
 
 `run procedure LAST_NAME_CHANGE`
