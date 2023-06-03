@@ -303,6 +303,11 @@ Other fields can also be referenced in a concatenation, such as:
 | **[Letter to Number Typo](#letter-to-number-typo)** | [link](#first-name-letter-to-number) | [link](#middle-name-letter-to-number) | [link](#last-name-letter-to-number) | [link](#mothers-maiden-name-letter-to-number) | [link](#mothers-first-name-letter-to-number) | [link](#address-street-letter-to-number) | [link](#address-city-letter-to-number) | [link](#email-letter-to-number) | [link](#phone-letter-to-number) |
 | **[Number to Letter Typo](#number-to-letter-typo)** | [link](#first-name-number-to-letter) | [link](#middle-name-number-to-letter) | [link](#last-name-number-to-letter) | [link](#mothers-maiden-name-number-to-letter) | [link](#mothers-first-name-number-to-letter) | [link](#address-street-number-to-letter) | [link](#address-city-number-to-letter) | [link](#email-number-to-letter) | [link](#phone-number-to-letter)  |
 | **[Random Typo](#random-typo)** | [link](#first-name-random-typo) | [link](#middle-name-random-typo) | [link](#last-name-random-typo) | [link](#mothers-maiden-name-random-typo) | [link](#mothers-first-name-random-typo) | [link](#address-street-random-typo) | [link](#address-city-random-typo) | [link](#email-random-typo) | [link](#phone-random-typo) |
+| **[Alternative Ending Vowels](#alternative-ending-vowels)** | [link](#first-name-alternative-ending-vowels) | [link](#middle-name-alternative-ending-vowels) | [link](#last-name-alternative-ending-vowels) | [link](#mothers-maiden-name-alternative-ending-vowels) | [link](#mothers-first-name-alternative-ending-vowels) | [link](#address-street-alternative-ending-vowels) | [link](#address-city-alternative-ending-vowels) | [link](#email-alternative-ending-vowels) | |
+| **[Special Characters](#special-characters)** | [link](#first-name-special-characters) | [link](#middle-name-special-characters) | [link](#last-name-special-characters) | [link](#mothers-maiden-name-special-characters) | [link](#mothers-first-name-special-characters) | [link](#address-street-special-characters) | [link](#address-city-special-characters) | [link](#email-special-characters) | |
+| **[Special Characters Extended](#special-characters-extended)** | [link](#first-name-special-characters-extended) | [link](#middle-name-special-characters-extended) | [link](#last-name-special-characters-extended) | [link](#mothers-maiden-name-special-characters-extended) | [link](#mothers-first-name-special-characters-extended) | [link](#address-street-special-characters-extended) | [link](#address-city-special-characters-extended) | [link](#email-special-characters-extended) | |
+
+
 
 
 
@@ -373,6 +378,12 @@ The OBX-2 value is calculated by adding 1 to the previous OBX-2 value. If there 
 `run procedure ADDRESS_CITY_ALTERNATIVE_ENDINGS`
 
 [See Alternative Endings](#alternative-endings)
+
+## Address City Alternative Ending Vowels
+
+`run procedure ADDRESS_CITY_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
 
 ## Address City Alternative Spellings
 
@@ -457,6 +468,18 @@ Examples:
 
 [See Random Typo](#random-typo)
 
+## Address City Special Characters
+
+`run procedure ADDRESS_CITY_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## Address City Special Characters Extended
+
+`run procedure ADDRESS_CITY_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
+
 ## Address Street Add Alternative Beginnings
 
 `run procedure ADDRESS_STREET_ALTERNATIVE_BEGINNINGS`
@@ -474,6 +497,12 @@ Examples:
 `run procedure ADDRESS_STREET_ALTERNATIVE_ENDINGS`
 
 [See Alternative Endings](#alternative-endings)
+
+## Address Street Alternative Ending Vowels
+
+`run procedure ADDRESS_STREET_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
 
 ## Address Street Alternative Spellings
 
@@ -561,6 +590,18 @@ This uses the standard typo logic to introduce one issue into the street. This w
 `run procedure ADDRESS_STREET_RANDOM_TYPO`
 
 [See Random Typo](#random-typo)
+
+## Address Street Special Characters
+
+`run procedure ADDRESS_STREET_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## Address Street Special Characters Extended
+
+`run procedure ADDRESS_STREET_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
 
 ## Administrative Sex Variation
 
@@ -706,7 +747,13 @@ Examples:
 
 `run procedure EMAIL_ALTERNATIVE_ENDINGS`
 
-[See Add Variation](#add-variation)
+[See Alternative Endings](#alternative-endings)
+
+## Email Alternative Ending Vowels
+
+`run procedure EMAIL_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
 
 ## Email Alternative Vowels
 
@@ -774,6 +821,18 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 
 [See Random Typo](#random-typo)
 
+## Email Special Characters
+
+`run procedure EMAIL_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## Email Special Characters Extended
+
+`run procedure EMAIL_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
+
 ## First Name Add Variation
 
 `run procedure FIRST_NAME_ADD_VARIATION`
@@ -837,6 +896,12 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 |Harper|Harperrie|
 
 [See Alternative Endings](#alternative-endings)
+
+## First Name Alternative Ending Vowels
+
+`run procedure FIRST_NAME_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
 
 ## First Name Alternative Spellings
 
@@ -1027,6 +1092,18 @@ Examples:
 
 [See Random Typo](#random-typo)
 
+## First Name Special Characters
+
+`run procedure FIRST_NAME_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## First Name Special Characters Extended
+
+`run procedure FIRST_NAME_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
+
 ## Last Name Change
 
 `run procedure LAST_NAME_CHANGE`
@@ -1206,6 +1283,12 @@ If the last name ends with `AIRA` then the name is updated to be the same but wi
 
 [See Alternative Endings](#alternative-endings)
 
+## Last Name Alternative Ending Vowels
+
+`run procedure LAST_NAME_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
+
 ## Last Name Repeated Consonants
 
 `run procedure LAST_NAME_REPEATED_CONSONANTS`
@@ -1240,6 +1323,18 @@ Examples:
 `run procedure LAST_NAME_ADD_VARIATION`
 
 [See Add Variation](#add-variation)
+
+## Last Name Special Characters
+
+`run procedure LAST_NAME_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## Last Name Special Characters Extended
+
+`run procedure LAST_NAME_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
 
 ## Middle Name Change
 
@@ -1354,6 +1449,12 @@ Examples:
 
 [See Alternative Endings](#alternative-endings)
 
+## Middle Name Alternative Ending Vowels
+
+`run procedure MIDDLE_NAME_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
+
 ## Middle Name Repeated Consonants
 
 `run procedure MIDDLE_NAME_REPEATED_CONSONANTS`
@@ -1391,6 +1492,18 @@ If the middle name passed in does not have an eligible alternative spelling, it 
 
 [See Add Variation](#add-variation)
 
+## Middle Name Special Characters
+
+`run procedure MIDDLE_NAME_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## Middle Name Special Characters Extended
+
+`run procedure MIDDLE_NAME_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
+
 ## Mother's First Name Add Variation
 
 `run procedure MOTHERS_FIRST_NAME_ADD_VARIATION`
@@ -1408,6 +1521,12 @@ If the middle name passed in does not have an eligible alternative spelling, it 
 `run procedure MOTHERS_FIRST_NAME_ALTERNATIVE_ENDINGS`
 
 [See Alternative Endings](#alternative-endings)
+
+## Mother's First Name Alternative Ending Vowels
+
+`run procedure MOTHERS_FIRST_NAME_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
 
 ## Mother's First Name Alternative Spellings
 
@@ -1492,6 +1611,18 @@ Examples:
 
 [See Random Typo](#random-typo)
 
+## Mother's First Name Special Characters
+
+`run procedure MOTHERS_FIRST_NAME_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## Mother's First Name Special Characters Extended
+
+`run procedure MOTHERS_FIRST_NAME_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
+
 ## Mother's Maiden Name Change
 
 `run procedure MOTHERS_FIRST_NAME_CHANGE`
@@ -1564,6 +1695,12 @@ Example:
 
 [See Alternative Endings](#alternative-endings)
 
+## Mother's Maiden Name Alternative Ending Vowels
+
+`run procedure MOTHERS_MAIDEN_NAME_ALTERNATIVE_ENDING_VOWELS`
+
+[See Alternative Ending Vowels](#alternative-ending-vowels)
+
 ## Mother's Maiden Name Hyphenate Variation
 
 `run procedure MOTHERS_MAIDEN_NAME_HYPHENATE_VARIATION`
@@ -1622,6 +1759,18 @@ If the mother's maiden name ends with `AIRA` then the name is updated to be the 
 `run procedure MOTHERS_MAIDEN_NAME_ADD_VARIATION`
 
 [See Add Variation](#add-variation)
+
+## Mother's Maiden Name Special Characters
+
+`run procedure MOTHERS_MAIDEN_NAME_SPECIAL_CHARACTERS`
+
+[See Special Characters](#special-characters)
+
+## Mother's Maiden Name Special Characters Extended
+
+`run procedure MOTHERS_MAIDEN_NAME_SPECIAL_CHARACTERS_EXTENDED`
+
+[See Special Characters Extended](#special-characters-extended)
 
 ## Phone Change
 
@@ -1881,6 +2030,19 @@ Here are the substitutions. They are tried in descending order until a match is 
 |y|ie|
 |z|ss|
 
+## Alternative Ending Vowels
+
+Trailing vowels and vowel sounds are swapped around with like-sounding letters. If the input doesn't end with any of the matching letter combinations, it picks a brand new name from a set of lists that does end with a vowel sound. This guarantees that the input will change, either swapping trailing vowels or a new name with eligible trailing vowels.
+
+Here are the groups of letters that will be tested for and exchanged. The swap will stay within the same group, so a `y` can swap to an `ie`, but a `y` will not be replaced with an `ew`.
+
+|Groups|
+|-----|
+|"ie", "y", "ey", "ee", "i"|
+|"o", "oe", "oh", "ow"|
+|"u", "ew", "ue", "eau", "ou", "ieu", "iew"|
+|"a", "ah", "uh"|
+
 ## Alternative Spellings
 
 Proper names can be swapped out for a name with an alternative spelling, for example `Sarah` to `Sara`, or vice-versa. If a name is provided that doesn't have an alternative spelling, such as `Brad`, a name that does have an alternative spelling will be swapped in, for example `Zach` (`Zack`). Some names have more than one alternative spelling, in that case the swap is randomly selected from that group.
@@ -1993,3 +2155,78 @@ Here are some example transitions.
 |DeShawn'|DeShawn'|
 |DeShaw'n|DeShawN|
 |D'eShawn|DEShawn|
+
+## Special Characters
+
+This procedure attempts to swap a single eligible character with a similar looking diacritic character. It will never change the first character. A swap is guaranteed if at least one of the eligible characters is in the user input (outside the first character). The procedure does not swap back from diacritic to non-diacritic character.
+
+Here are the eligible characters and their possible exchanges:
+
+| Eligible | Swaps   |
+|----------|---------|
+| a        | á       |
+| e        | é       |
+| i        | í       |
+| n        | ñ       |
+| o        | ó       |
+| u        | ú, ü    |
+
+And some exmaple input/outputs:
+
+|Input|Output|
+|-----|------|
+|Amy|Amy|
+|Derek|Dérek|
+|Derek|Derék|
+|Louie|Lóuie|
+|Louie|Loúie|
+|Louie|Loüie|
+|Louie|Louíe|
+|Louie|Louíé|
+
+## Special Characters Extended
+
+This procedure attempts to swap a single eligible character with a similar looking diacritic character from a much larger set of both eligible and replacement diacritics. It will never change the first character. A swap is guaranteed if at least one of the eligible characters is in the user input (outside the first character). The procedure does not swap back from diacritic to non-diacritic character.
+
+Here are the eligible characters and their possible exchanges:
+
+| Eligible | Swaps                             |
+| -------- | --------------------------------- |
+| a        | ā, â, ä, á, à, ą, å, ǟ, æ, ă, ạ, ã, ả, ấ, ắ, ặ |
+| c        | č, ç, ć, ĉ                       |
+| d        | ḑ, đ, ď                         |
+| e        | ē, ê, ë, é, è, ę, ė, ě, ё, ề       |
+| g        | ģ, ğ, ĝ                          |
+| h        | ĥ                                |
+| i        | ī, î, ï, í, ì, į                   |
+| j        | ĵ                                |
+| k        | ķ, ќ                            |
+| l        | ļ, ł, ĺ                          |
+| n        | ņ, ñ, ŉ, ň, ń                    |
+| o        | ô, ö, ó, ò, õ, ő, ō, ȯ, ȱ, ȭ, ø, ơ, ỏ |
+| r        | ŗ, ř, ŕ, ґ                      |
+| s        | š, ś, ş, ș, ŝ                    |
+| t        | ț, ť                            |
+| u        | ū, û, ü, ú, ù, ų, ū, ű, ŭ, ư       |
+| w        | ŵ, ẅ, ẃ, ẁ                    |
+| y        | ŷ, ÿ, ý, ỳ, ў                   |
+| z        | ž, ź, ż                          |
+
+And some exmaple input/outputs:
+
+| Input    | Output   |
+| -------- | -------- |
+| Derek    | Dérek    |
+| Louie    | Louïe    |
+| Benjamin | Bénjamin |
+| Sophia   | Sǒphia   |
+| Ethan    | Eťhan    |
+| Mason    | Mǎson    |
+| Jacob    | Jǒcob    |
+| William  | Wílliam  |
+| Harper   | Hárper   |
+| Mia      | Mía      |
+| Michael  | Mïchael  |
+| Daniel   | Dániel   |
+| Charlotte| Chǎrlotte|
+| Matthew  | Mǎtthew  |
