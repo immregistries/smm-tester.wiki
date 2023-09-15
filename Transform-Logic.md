@@ -1115,6 +1115,8 @@ Will cycle a last name that has a dash to separate two names to a space separati
 ## Last Name Prefix Variation
 
 `run procedure LAST_NAME_PREFIX_VARIATION`
+or
+`run procedure MOTHERS_MAIDEN_NAME_PREFIX_VARIATION`
 
 Will cycle a name through two versions of a last name with a set of fairly common prefixes. Prefixes may be just prepended to a name (e.g. 'McDonald'), but in other cases may include a space (e.g. 'Mc Donald'). If the name does not have a recognized prefix then a prefix will be added. If the name is only a prefix (e.g. 'Mc') then a random name will be added. That way you can pick a standard prefix and get a random name every time. 
 
