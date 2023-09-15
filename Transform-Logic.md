@@ -1115,7 +1115,9 @@ Will cycle a last name that has a dash to separate two names to a space separati
 ## Last Name Prefix Variation
 
 `run procedure LAST_NAME_PREFIX_VARIATION`
+
 or
+
 `run procedure MOTHERS_MAIDEN_NAME_PREFIX_VARIATION`
 
 Will cycle a name through two versions of a last name with a set of fairly common prefixes. Prefixes may be just prepended to a name (e.g. 'McDonald'), but in other cases may include a space (e.g. 'Mc Donald'). If the name does not have a recognized prefix then a prefix will be added. If the name is only a prefix (e.g. 'Mc') then a random name will be added. That way you can pick a standard prefix and get a random name every time. 
@@ -1168,6 +1170,28 @@ These are the prefixes that are recognized:
 * Ven Het
 * Von
 
+## Remove Last Name Prefix
+
+`run procedure REMOVE_LAST_NAME_PREFIX`
+
+or
+
+`run procedure REMOVE_MOTHERS_MAIDEN_NAME_PREFIX`
+
+This procedure can reverse the above procedure (Last Name Prefix Variation). If a last name starts with any of the prefixes in the list above, it will remove it leaving the rest of the last name as is. If the last name consists of only the prefix, it will replace the last name with a random last name.
+
+|Input|Output|
+|-----|------|
+|Von Smith|Smith|
+|VonSmith|Smith|
+|De La Washington|Washington|
+|McDonald|Donald|
+|Mcdonald|Donald|
+|vonsmith|smith|
+|VON SMITH|SMITH|
+|Von|Lincoln|
+|Von|Fillmore|
+|Von|Jackson|
 
 ## Last Name Remove AIRA Suffix
 
