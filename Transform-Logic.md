@@ -1813,7 +1813,7 @@ Example that shows removing all refusals from the message:
 
 `run procedure SUFFIX_VARIATION`
 
-Alternates a known suffix between the suffix, last name, and first name fields. The suffix must be Jr, Sr, II, or III. If the suffix is missing or not recognized in the suffix field, or not found at the end of the last name or first name field then a new suffix is randomly chosen and placed in the suffix field. 
+Alternates a known suffix between the suffix, last name, and first name fields. The suffix must be "Jr.", "Jr", "Junior", "Sr.", "Sr", "Senior", "III", "II", "2nd", or "3rd". If the suffix is missing or not recognized in the suffix field, or not found at the end of the last name or first name field then a new suffix is randomly chosen and placed in the suffix field. 
 
 Examples
 
