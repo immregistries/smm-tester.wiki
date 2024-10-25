@@ -263,7 +263,22 @@ Any of these commands listed above can be modified with the following:
 * if 18-
 * if 19-
 
-This means that the transformation will only take affect if the patient’s age is satisfied. This is used in production systems where the receiver sets requirements for certain fields based on the age of the patient. 
+This means that the transformation will only take affect if the patient’s age is satisfied. This is used in production systems where the receiver sets requirements for certain fields based on the age of the patient.
+
+## Special Vaccine Modifiers
+
+Any of these commands listed above can be modified with the following:
+
+* `if administered`
+  * and `RXA-9` is equal to `00`
+* `if historical`
+  * and `RXA-9` is equal to `01` or `02` or `03` or `04` or `05` or `06` or `07` or `08`
+* `if refusal`
+  * and `RXA-9` is blank and `RXA-20` is equal to `RE`
+* `if non-admin`
+  * and `RXA-9` is blank and `RXA-20` is equal to `NA`
+
+This means that the transformation will only take affect if the values in `RXA-9` and `RXA-9` meet the associated requirements.
 
 ## Concatenation
 
