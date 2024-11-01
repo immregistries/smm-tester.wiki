@@ -1828,7 +1828,7 @@ Example that shows removing all refusals from the message:
 
 `run procedure SUFFIX_VARIATION`
 
-Alternates a known suffix between the suffix, last name, and first name fields. The suffix must be "Jr.", "Jr", "Junior", "Sr.", "Sr", "Senior", "III", "II", "2nd", or "3rd". If the suffix is missing or not recognized in the suffix field, or not found at the end of the last name or first name field then a new suffix is randomly chosen and placed in the suffix field. 
+Alternates a known suffix between the suffix, last name, and first name fields. The suffix must be "Jr", "Junior", "Sr", "Senior", "III", or "II". If the suffix is missing or not recognized in the suffix field, or not found at the end of the last name or first name field then a new suffix is randomly chosen and placed in the suffix field. 
 
 Examples
 
@@ -1840,6 +1840,40 @@ Examples
 |Smith, Sam, |Smith, Sam, II|
 |Smith, Sam, |Smith, Sam, Jr|
 |Smith, Sam, UNKNOWN|Smith, Sam, Jr|
+
+## Suffix Variation Numbers
+
+`run procedure SUFFIX_VARIATION_NUMBERS`
+
+Alternates a known suffix between the suffix, last name, and first name fields. The suffix must be "2nd" or "3rd". If the suffix is missing or not recognized in the suffix field, or not found at the end of the last name or first name field then a new suffix is randomly chosen and placed in the suffix field. 
+
+Examples
+
+|Input|Output|
+|-----|------|
+|Smith, Sam, 2nd|Smith 2nd, Sam, |
+|Smith 2nd, Sam, |Smith, Sam 2nd, |
+|Smith, Sam 2nd, |Smith, Sam, 2nd|
+|Smith, Sam, |Smith, Sam, 2nd|
+|Smith, Sam, |Smith, Sam, 3rd|
+|Smith, Sam, UNKNOWN|Smith, Sam, 2nd|
+
+## Suffix Variation Periods
+
+`run procedure SUFFIX_VARIATION_PERIODS`
+
+Alternates a known suffix between the suffix, last name, and first name fields. The suffix must be "Jr." or "Sr.". If the suffix is missing or not recognized in the suffix field, or not found at the end of the last name or first name field then a new suffix is randomly chosen and placed in the suffix field. 
+
+Examples
+
+|Input|Output|
+|-----|------|
+|Smith, Sam, Jr.|Smith Jr., Sam, |
+|Smith Jr., Sam, |Smith, Sam Jr., |
+|Smith, Sam Jr., |Smith, Sam, Jr|
+|Smith, Sam, |Smith, Sam, Sr.|
+|Smith, Sam, |Smith, Sam, Jr.|
+|Smith, Sam, UNKNOWN|Smith, Sam, Jr.|
 
 ## Typo
 
