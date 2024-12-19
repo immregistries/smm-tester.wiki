@@ -35,9 +35,11 @@
 `run procedure ADDRESS_CITY_ADD_VARIATION`
 
 Used in
-| ** Measures ** | ** Tests ** |
-| CITY-VARI-X-S-001 | MPAT-SO-ADDR-CityVariation-maxDems-01.2 
-MPAT-SO-ADDR-CityVariation-maxDems-010.4 |
+
+| Measures          | Tests                                                                                            |
+|-------------------|--------------------------------------------------------------------------------------------------|
+| CITY-VARI-X-S-001 | MPAT-SO-ADDR-CityVariation-maxDems-01.2 <br/>MPAT-SO-ADDR-CityVariation-maxDems-01.4             |
+| CITY-VARI-N-S-001 | MPAT-SO-ADDR-CityVariation-minDems-01.2 <br/>MPAT-SO-ADDR-CityVariation-minDems-01.4       
 
 
 
