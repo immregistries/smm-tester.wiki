@@ -1,6 +1,6 @@
 # Procedures used in M&I - HL7 Patient Matching Content Area
 
-## Subset grid of procedures
+## Grid of procedures
 
 
 
@@ -33,6 +33,14 @@
 ## Address City Add Variation
 
 `run procedure ADDRESS_CITY_ADD_VARIATION`
+
+Used in
+| ** Measures ** | ** Tests ** |
+| CITY-VARI-X-S-001 | MPAT-SO-ADDR-CityVariation-maxDems-01.2 
+MPAT-SO-ADDR-CityVariation-maxDems-010.4 |
+
+
+
 
 [See Add Variation](#add-variation)
 
