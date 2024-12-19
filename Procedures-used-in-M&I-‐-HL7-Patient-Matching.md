@@ -40,7 +40,7 @@ Cities without an apostrophe or space is replaced with a word with either an apo
 Cities with an apostrophe or space will be contracted back to a mixed-case name. The apostrophe takes precedence over the space, and only one of them is contracted. There are edge cases where a city will not be transformed, for cities that are too short or do not have vowels.
 
 
-'Used in
+**Used in**
 
 | Measures          | Tests                                                                                            |
 |-------------------|--------------------------------------------------------------------------------------------------|
