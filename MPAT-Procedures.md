@@ -36,7 +36,7 @@
 
 The city's name will be varied by shifting between two possible states:
 
-* Cities without an apostrophe or space is replaced with a word with either an apostrophe or space appearing before the first capitalized letter after the first letter in a mixed-cased word or after the first group of vowels.
+* Cities without an apostrophe or space are replaced with a word with either an apostrophe or space appearing before the first capitalized letter after the first letter in a mixed-cased word or after the first group of vowels.
 * Cities with an apostrophe or space will be contracted back to a mixed-case name. The apostrophe takes precedence over the space, and only one of them is contracted. There are edge cases where a city will not be transformed, for cities that are too short or do not have vowels.
 
 
@@ -94,7 +94,7 @@ Example:
 
 `run procedure ADDRESS_CITY_HYPHENATE_VARIATION`
 
-Will cycle a city name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new city name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
+Cycles a city name that has a dash to separate two names to a space separating the same two names and vice-versa. If there are not two names then a new city name will be appended separated by a dash. Case is preserved if all upper or lower case, otherwise the first letters of each name are capitalized. 
 
 |Input|Output|
 |-----|------|
@@ -106,7 +106,7 @@ Will cycle a city name that has a dash to separate two names to a space separati
 
 `run procedure ADDRESS_CITY_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the city . This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+This duplicates consonants that are found in the city. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant but gives preferences three times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -200,9 +200,7 @@ Uses the last name list to check alternative spelling eligibility and to swap an
 
 `run procedure ADDRESS_STREET_CHANGE`
 
-This will change the name of the street the address indicates. This is not as good as was hoped for, such as picking a new name that might be a variation of the original one. The biggest impediment is that the address is not a real address, so it's not possible to vary it in a way that keeps it as a mailable address. 
-
-The function assumes that the street is in this format [street_number] [street_name] [street_type]. The street name will be replaced without inspection.
+Changes the name of the street the address indicates. The function assumes that the street is in this format [street_number] [street_name] [street_type]. The street name will be replaced without inspection.
 
 Example:
 
@@ -224,7 +222,7 @@ Will append a random hyphenated street name to the existing street name.
 
 `run procedure ADDRESS_STREET_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the street address. This will do nothing if the address has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+Duplicates consonants that are found in the street address. This will do nothing if the address has no consonants. The algorithm will duplicate any consonant, but gives preferences three times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -237,7 +235,7 @@ Examples:
 
 `run procedure ADDRESS_STREET_TYPO`
 
-This uses the standard typo logic to introduce one issue into the street. This will ensure it is slightly different, but mostly the same. 
+Uses the standard typo logic to introduce one issue into the street. This will ensure it is slightly different, but mostly the same. 
 
 |Input|Output|
 |-----|------|
@@ -291,7 +289,7 @@ Allows for switching between `M` and `F`.  If you want to use the value `U`, the
 
 `run procedure ANONYMIZE_AND_UPDATE_RECORD`
 
-The purpose of this procedure is to modify the message so that the patient identifying information has been changed so that the patient will likely not match with this same message sent previously. The other change is to move foward all the dates of the message so that it appears this message was generated yesterday. This ensures that example message do not appear to be dated, but rather to represent recent events. 
+Modifies the message to ensure the patient identifying information has been changed so that the patient will likely not match with this same message sent previously. The other change is to move forward all the dates of the message so that it appears this message was generated yesterday. This ensures that example message do not appear to be dated, but rather to represent recent events. 
 
 Fields Modified
 
@@ -344,7 +342,7 @@ Examples:
 
 `run procedure DATE_OF_BIRTH_MONTH_SHIFT`
 
-This will shift the day back by one month. If the day is on the 29th, 30th, or 31st of month then it will be shifted back to the 28th to ensure there are no conflicts with calendar math. Recommend calling **Date of Birth Rectify** first to ensure date is not on the end of the end of the month.
+Shifts the day back by one month. If the day is on the 29th, 30th, or 31st of month then it will be shifted back to the 28th to ensure there are no conflicts with calendar math. Recommend calling **Date of Birth Rectify** first to ensure date is not on the end of the end of the month.
 
 Examples:
 
@@ -359,7 +357,7 @@ Examples:
 
 `run procedure DATE_OF_BIRTH_RECTIFY`
 
-This function is needed to shift the dates so that they can be moved around without causing calendar date problems. Execute this first to normalize the dates an ensure there are no dates on the first couple of days of the month or on the last several days of the month. The dates will always shift back, but no more than a a few days. 
+Shifts the dates so that they can be moved around without causing calendar date problems. Executing this first will normalize the dates an ensure there are no dates on the first couple of days of the month or on the last several days of the month. The dates will always shift back, but no more than a few days. 
 
 Examples:
 
@@ -424,7 +422,7 @@ Examples:
 
 `run procedure EMAIL_CHANGE`
 
-Replaces email with a newly generated email. Same as Email Typo, it only acts on emailsthat are already present in the message in PID-13. If there is no value then no email will be generated. An email is any value in PID-13.4 that has an `@` sign. 
+Replaces email address with a newly generated email address. Same as Email Typo, it only acts on email addresses that are already present in the message in PID-13. If there is no value then no email address will be generated. An email address is any value in PID-13.4 that has an at sign (@). 
 
 ## Email Hyphenate Variation
 
@@ -440,7 +438,7 @@ Will append a hyphen and random lowercase last name before the `@` in the email 
 
 `run procedure EMAIL_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the email address. This will do nothing if the address has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+Duplicates consonants that are found in the email address. This will do nothing if the address has no consonants. The algorithm will duplicate any consonant but gives preferences three times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -448,11 +446,11 @@ Examples:
 |-----|------|
 |bob@gmail.com|bobb@gmail.com|
 
-## Email Typo
+## Email Address Typo
 
 `run procedure EMAIL_TYPO`
 
-Only affects the value in PID-13.4. It will check all repeats and if it sees content that includes a ampersand, it will create a typo. There is no need to specially designate it. Just to be aware, the ampersand could be typoed and if it is running the procedure again will not detect that this is an email address. Thus running this repeatedly might give inconsistent number of typos. 
+Only affects the value in PID-13.4. It will check all repeats and if it sees content that includes a ampersand, it will create a typo. There is no need to specially designate it.
 
 [See Typo](#typo)
 
