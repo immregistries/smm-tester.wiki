@@ -1458,7 +1458,7 @@ Only affects the value in PID-13.7. It will check all repeats and if it sees con
 
 `run procedure REMOVE_VACCINATION_GROUPS where [Field Ref] equals '[Value]'`
 
-This is a general purpose procedure to remove all segments associated with a specific vaccination criteria that meet a specific condition. This was originally developed to remove all refused vaccinations from production messages being sent to IIS. When running the message you must specify which field in the segment group to look at and what value it must be. If the value is met then that ORC/RXA/OBX group is removed from the message. 
+Removes all segments associated with a specific vaccination criteria that meet a specific condition. This was originally developed to remove all refused vaccinations from production messages being sent to IIS. When running the message you must specify which field in the segment group to look at and what value it must be. If the value is met then that ORC/RXA/OBX group is removed from the message. 
 
 Example that shows removing all refusals from the message:
 
@@ -1519,7 +1519,7 @@ Examples
 
 ## Typo
 
-Procedures for inducing a typo in user entered fields are all solved with the same logic. A random letter is chosen in the name, any letter after the first one. (The first one is never typoed.) The randomly chosen letter is replaced with a letter that sits next to it on the keyboard.
+Induces a typo in user entered fields are all solved with the same logic. A random letter is chosen in the name, any letter after the first one. (The first one is never typoed.) The randomly chosen letter is replaced with a letter that sits next to it on the keyboard.
 
 Examples
 
@@ -1741,7 +1741,7 @@ Here are a few example swaps:
 
 ## Alternative Vowels
 
-The algorithm randomly selects a vowel or vowel combination and tries to substitute with another randomly selected vowel that is considered be similar to it in pronunciation in at least some English words. It has no context, so often the substitution will make little sense in it's position. But it seems to make sensible replacements, that many are possible, if not all of them likely. This algorithm does not guarantee to find a substitution. It will not work if there are no vowels or no vowels passed the first position. If the name begins with a vowel then no substitution is made. If a substitution can not be randomly found in 100 tries, then the name is not changed, but rather left as is. 
+Selects a vowel or vowel combination and tries to substitute with another randomly selected vowel that is considered be similar to it in pronunciation in at least some English words. It has no context, so often the substitution will make little sense in it's position. But it seems to make sensible replacements, that many are possible, if not all of them likely. This algorithm does not guarantee to find a substitution. It will not work if there are no vowels or no vowels passed the first position. If the name begins with a vowel then no substitution is made. If a substitution can not be randomly found in 100 tries, then the name is not changed, but rather left as is. 
 
 Here are the groups of vowels that are considered to be self-replaceable:
 
@@ -1835,7 +1835,7 @@ Here are some example transitions.
 
 ## Special Characters
 
-This procedure attempts to swap a single eligible character with a similar looking diacritic character. It will never change the first character. A swap is guaranteed if at least one of the eligible characters is in the user input (outside the first character). The procedure does not swap back from diacritic to non-diacritic character.
+Attempts to swap a single eligible character with a similar looking diacritic character. It will never change the first character. A swap is guaranteed if at least one of the eligible characters is in the user input (outside the first character). The procedure does not swap back from diacritic to non-diacritic character.
 
 Here are the eligible characters and their possible exchanges:
 
@@ -1863,7 +1863,7 @@ And some exmaple input/outputs:
 
 ## Special Characters Extended
 
-This procedure attempts to swap a single eligible character with a similar looking diacritic character from a much larger set of both eligible and replacement diacritics. It will never change the first character. A swap is guaranteed if at least one of the eligible characters is in the user input (outside the first character). The procedure does not swap back from diacritic to non-diacritic character.
+Attempts to swap a single eligible character with a similar looking diacritic character from a much larger set of both eligible and replacement diacritics. It will never change the first character. A swap is guaranteed if at least one of the eligible characters is in the user input (outside the first character). The procedure does not swap back from diacritic to non-diacritic character.
 
 Here are the eligible characters and their possible exchanges:
 
@@ -1909,312 +1909,3 @@ And some exmaple input/outputs:
 | Matthew  | Mǎtthew  |
 
 '
-
-| Measures          | Tests                                                                                            |
-|-------------------|--------------------------------------------------------------------------------------------------|
-| CITY-VARI-X-S-001 | MPAT-SO-ADDR-CityVariation-maxDems-01.2 <br/>MPAT-SO-ADDR-CityVariation-maxDems-01.4             |
-| CITY-VARI-N-S-001 | MPAT-SO-ADDR-CityVariation-minDems-01.2 <br/>MPAT-SO-ADDR-CityVariation-minDems-01.4             |
-| CITY-ABEG-X-S-001 | MPAT-SO-ADDR-CityAltBeginnings-maxDems-01.2 <br/>MPAT-SO-ADDR-CityAltBeginnings-maxDems-01.4     |
-| CITY-ABEG-N-S-001 | MPAT-SO-ADDR-CityAltBeginnings-minDems-01.2 <br/>MPAT-SO-ADDR-CityAltBeginnings-minDems-01.4     |
-| CITY-AENV-X-S-001 | MPAT-SO-ADDR-CityAltEndVowels-maxDems-01.2 <br/>MPAT-SO-ADDR-CityAltEndVowels-maxDems-01.4       |
-| CITY-AENV-N-S-001 | MPAT-SO-ADDR-CityAltEndVowels-minDems-01.2 <br/>MPAT-SO-ADDR-CityAltEndVowels-minDems-01.4       |
-| CITY-AEND-X-S-001 | MPAT-SO-ADDR-CityAltEndings-maxDems-01.2 <br/>MPAT-SO-ADDR-CityAltEndings-maxDems-01.4           |
-| CITY-AEND-N-S-001 | MPAT-SO-ADDR-CityAltEndings-minDems-01.2 <br/>MPAT-SO-ADDR-CityAltEndings-minDems-01.4           |
-| CITY-ALTS-X-S-001 | MPAT-SO-ADDR-CityAltSpelling-maxDems-01.2 <br/>MPAT-SO-ADDR-CityAltSpelling-maxDems-01.4         |
-| CITY-ALTS-N-S-001 | MPAT-SO-ADDR-CityAltSpelling-minDems-01.2 <br/>MPAT-SO-ADDR-CityAltSpelling-minDems-01.4         |
-| CITY-ALTV-X-S-001 | MPAT-SO-ADDR-CityAltVowels-maxDems-01.2 <br/>MPAT-SO-ADDR-CityAltVowels-maxDems-01.4             |
-| CITY-ALTV-N-S-001 | MPAT-SO-ADDR-CityAltVowels-minDems-01.2 <br/>MPAT-SO-ADDR-CityAltVowels-minDems-01.4             |
-| CITY-DELT-X-S-001 | MPAT-SO-ADDR-CityChange-maxDems-01.2 <br/>MPAT-SO-ADDR-CityChange-maxDems-01.4                   |
-| CITY-DELT-N-S-001 | MPAT-SO-ADDR-CityChange-minDems-01.2 <br/>MPAT-SO-ADDR-CityChange-minDems-01.4                   |
-| CITY-HYPV-X-S-001 | MPAT-SO-ADDR-CityHyphenVariation-maxDems-01.2 <br/>MPAT-SO-ADDR-CityHyphenVariation-maxDems-01.4 |
-| CITY-HYPV-N-S-001 | MPAT-SO-ADDR-CityHyphenVariation-minDems-01.2 <br/>MPAT-SO-ADDR-CityHyphenVariation-minDems-01.4 |
-| CITY-TYPO-X-S-003 | MPAT-SO-ADDR-CityTypoLTN-maxDems-01.2 <br/>MPAT-SO-ADDR-CityTypoLTN-maxDems-01.4                 |
-| CITY-TYPO-N-S-003 | MPAT-SO-ADDR-CityTypoLTN-minDems-01.2 <br/>MPAT-SO-ADDR-CityTypoLTN-minDems-01.4                 |
-| CITY-REPC-X-S-001 | MPAT-SO-ADDR-CityRepCons-maxDems-01.2 <br/>MPAT-SO-ADDR-CityRepCons-maxDems-01.4                 |
-| CITY-REPC-N-S-001 | MPAT-SO-ADDR-CityRepCons-minDems-01.2 <br/>MPAT-SO-ADDR-CityRepCons-minDems-01.4                 |
-| CITY-VARI-X-S-002 | MPAT-SO-ADDR-CityVariationSC-maxDems-01.2 <br/>MPAT-SO-ADDR-CityVariationSC-maxDems-01.4         |
-| CITY-VARI-N-S-002 | MPAT-SO-ADDR-CityVariationSC-minDems-01.2 <br/>MPAT-SO-ADDR-CityVariationSC-minDems-01.4         |
-| CITY-VARI-X-S-003 | MPAT-SO-ADDR-CityVariationSCE-maxDems-01.2 <br/>MPAT-SO-ADDR-CityVariationSCE-maxDems-01.4       |
-| CITY-VARI-N-S-003 | MPAT-SO-ADDR-CityVariationSCE-minDems-01.2 <br/>MPAT-SO-ADDR-CityVariationSCE-minDems-01.4       |
-| CITY-TYPO-X-S-002 | MPAT-SO-ADDR-CityTypoTranspose-maxDems-01.2 <br/>MPAT-SO-ADDR-CityTypoTranspose-maxDems-01.4     |
-| CITY-TYPO-N-S-002 | MPAT-SO-ADDR-CityTypoTranspose-minDems-01.2 <br/>MPAT-SO-ADDR-CityTypoTranspose-minDems-01.4     |
-| CITY-TYPO-X-S-001 | MPAT-SO-ADDR-CityTypo-maxDems-01.2 <br/>MPAT-SO-ADDR-CityTypo-maxDems-01.4                       |
-| CITY-TYPO-N-S-001 | MPAT-SO-ADDR-CityTypo-minDems-01.2 <br/>MPAT-SO-ADDR-CityTypo-minDems-01.4                       |
-| STRE-VARI-X-S-001 | MPAT-SO-ADDR-StVariation-maxDems-01.2 <br/>MPAT-SO-ADDR-StVariation-maxDems-01.4                 |
-| STRE-VARI-N-S-001 | MPAT-SO-ADDR-StVariation-minDems-01.2 <br/>MPAT-SO-ADDR-StVariation-minDems-01.4                 |
-| STRE-ABEG-X-S-001 | MPAT-SO-ADDR-StAltBeginnings-maxDems-01.2 <br/>MPAT-SO-ADDR-StAltBeginnings-maxDems-01.4         |
-| STRE-ABEG-N-S-001 | MPAT-SO-ADDR-StAltBeginnings-minDems-01.2 <br/>MPAT-SO-ADDR-StAltBeginnings-minDems-01.4         |
-| STRE-AENV-X-S-001 | MPAT-SO-ADDR-StAltEndVowels-maxDems-01.2 <br/>MPAT-SO-ADDR-StAltEndVowels-maxDems-01.4           |
-| STRE-AENV-N-S-001 | MPAT-SO-ADDR-StAltEndVowels-minDems-01.2 <br/>MPAT-SO-ADDR-StAltEndVowels-minDems-01.4           |
-| STRE-AEND-X-S-001 | MPAT-SO-ADDR-StAltEndings-maxDems-01.2 <br/>MPAT-SO-ADDR-StAltEndings-maxDems-01.4               |
-| STRE-AEND-N-S-001 | MPAT-SO-ADDR-StAltEndings-minDems-01.2 <br/>MPAT-SO-ADDR-StAltEndings-minDems-01.4               |
-| STRE-ALTS-X-S-001 | MPAT-SO-ADDR-StAltSpelling-maxDems-01.2 <br/>MPAT-SO-ADDR-StAltSpelling-maxDems-01.4             |
-| STRE-ALTS-N-S-001 | MPAT-SO-ADDR-StAltSpelling-minDems-01.2 <br/>MPAT-SO-ADDR-StAltSpelling-minDems-01.4             |
-| STRE-ALTV-X-S-001 | MPAT-SO-ADDR-StAltVowels-maxDems-01.2 <br/>MPAT-SO-ADDR-StAltVowels-maxDems-01.4                 |
-| STRE-ALTV-N-S-001 | MPAT-SO-ADDR-StAltVowels-minDems-01.2 <br/>MPAT-SO-ADDR-StAltVowels-minDems-01.4                 |
-| STRE-DELT-X-S-001 | MPAT-SO-ADDR-StChange-maxDems-01.2 <br/>MPAT-SO-ADDR-StChange-maxDems-01.4                       |
-| STRE-DELT-N-S-001 | MPAT-SO-ADDR-StChange-minDems-01.2 <br/>MPAT-SO-ADDR-StChange-minDems-01.4                       |
-| STRE-HYPV-X-S-001 | MPAT-SO-ADDR-StHyphenVariation-maxDems-01.2 <br/>MPAT-SO-ADDR-StHyphenVariation-maxDems-01.4     |
-| STRE-HYPV-N-S-001 | MPAT-SO-ADDR-StHyphenVariation-minDems-01.2 <br/>MPAT-SO-ADDR-StHyphenVariation-minDems-01.4     |
-| STRE-TYPO-X-S-002 | MPAT-SO-ADDR-StTypoLTN-maxDems-01.2 <br/>MPAT-SO-ADDR-StTypoLTN-maxDems-01.4                     |
-| STRE-TYPO-N-S-002 | MPAT-SO-ADDR-StTypoLTN-minDems-01.2 <br/>MPAT-SO-ADDR-StTypoLTN-minDems-01.4                     |
-| STRE-TYPO-X-S-003 | MPAT-SO-ADDR-StTypoNTL-maxDems-01.2 <br/>MPAT-SO-ADDR-StTypoNTL-maxDems-01.4                     |
-| STRE-TYPO-N-S-003 | MPAT-SO-ADDR-StTypoNTL-minDems-01.2 <br/>MPAT-SO-ADDR-StTypoNTL-minDems-01.4                     |
-| STRE-REPC-X-S-001 | MPAT-SO-ADDR-StRepCons-maxDems-01.2 <br/>MPAT-SO-ADDR-StRepCons-maxDems-01.4                     |
-| STRE-REPC-N-S-001 | MPAT-SO-ADDR-StRepCons-minDems-01.2 <br/>MPAT-SO-ADDR-StRepCons-minDems-01.4                     |
-| STRE-VARI-X-S-002 | MPAT-SO-ADDR-StVariationSC-maxDems-01.2 <br/>MPAT-SO-ADDR-StVariationSC-maxDems-01.4             |
-| STRE-VARI-N-S-002 | MPAT-SO-ADDR-StVariationSC-minDems-01.2 <br/>MPAT-SO-ADDR-StVariationSC-minDems-01.4             |
-| STRE-VARI-X-S-003 | MPAT-SO-ADDR-StVariationSCE-maxDems-01.2 <br/>MPAT-SO-ADDR-StVariationSCE-maxDems-01.4           |
-| STRE-VARI-N-S-003 | MPAT-SO-ADDR-StVariationSCE-minDems-01.2 <br/>MPAT-SO-ADDR-StVariationSCE-minDems-01.4           |
-| STRE-TYPO-X-S-004 | MPAT-SO-ADDR-StTypoTranspose-maxDems-01.2 <br/>MPAT-SO-ADDR-StTypoTranspose-maxDems-01.4         |
-| STRE-TYPO-N-S-004 | MPAT-SO-ADDR-StTypoTranspose-minDems-01.2 <br/>MPAT-SO-ADDR-StTypoTranspose-minDems-01.4         |
-| STRE-TYPO-X-S-001 | MPAT-SO-ADDR-StTypo-maxDems-01.2 <br/>MPAT-SO-ADDR-StTypo-maxDems-01.4                           |
-| STRE-TYPO-N-S-001 | MPAT-SO-ADDR-StTypo-minDems-01.2 <br/>MPAT-SO-ADDR-StTypo-minDems-01.4                           |
-| GEND-VARI-X-S-001 | MPAT-SO-SEX-Variation-maxDems-01.2 <br/>MPAT-SO-SEX-Variation-maxDems-01.4                       |
-| GEND-VARI-X-S-002 | MPAT-SO-SEX-Variation-maxDems-02.2 <br/>MPAT-SO-SEX-Variation-maxDems-02.4                       |
-| GEND-VARI-X-S-003 | MPAT-SO-SEX-Variation-maxDems-03.2 <br/>MPAT-SO-SEX-Variation-maxDems-03.4                       |
-| GEND-VARI-N-S-001 | MPAT-SO-SEX-Variation-minDems-01.2 <br/>MPAT-SO-SEX-Variation-minDems-01.4                       |
-| GEND-VARI-N-S-002 | MPAT-SO-SEX-Variation-minDems-02.2 <br/>MPAT-SO-SEX-Variation-minDems-02.4                       |
-| GEND-VARI-N-S-003 | MPAT-SO-SEX-Variation-minDems-03.2 <br/>MPAT-SO-SEX-Variation-minDems-03.4                       |
-| DOBI-SHFT-X-S-001 | MPAT-SO-DOB-DayShift-maxDems-01.2 <br/>MPAT-SO-DOB-DayShift-maxDems-01.4                         |
-| DOBI-SHFT-X-S-002 | MPAT-SO-DOB-DayShift-maxDems-02.2 <br/>MPAT-SO-DOB-DayShift-maxDems-02.4                         |
-| DOBI-SHFT-X-S-003 | MPAT-SO-DOB-DayShift-maxDems-03.2 <br/>MPAT-SO-DOB-DayShift-maxDems-03.4                         |
-| DOBI-SHFT-X-S-004 | MPAT-SO-DOB-DayShift-maxDems-04.2 <br/>MPAT-SO-DOB-DayShift-maxDems-04.4                         |
-| DOBI-SHFT-X-S-005 | MPAT-SO-DOB-DayShift-maxDems-05.2 <br/>MPAT-SO-DOB-DayShift-maxDems-05.4                         |
-| DOBI-SHFT-X-S-006 | MPAT-SO-DOB-DayShift-maxDems-06.2 <br/>MPAT-SO-DOB-DayShift-maxDems-06.4                         |
-| DOBI-SHFT-X-S-007 | MPAT-SO-DOB-DayShift-maxDems-07.2 <br/>MPAT-SO-DOB-DayShift-maxDems-07.4                         |
-| DOBI-SHFT-N-S-001 | MPAT-SO-DOB-DayShift-minDems-01.2 <br/>MPAT-SO-DOB-DayShift-minDems-01.4                         |
-| DOBI-SHFT-N-S-002 | MPAT-SO-DOB-DayShift-minDems-02.2 <br/>MPAT-SO-DOB-DayShift-minDems-02.4                         |
-| DOBI-SHFT-N-S-003 | MPAT-SO-DOB-DayShift-minDems-03.2 <br/>MPAT-SO-DOB-DayShift-minDems-03.4                         |
-| DOBI-SHFT-N-S-004 | MPAT-SO-DOB-DayShift-minDems-04.2 <br/>MPAT-SO-DOB-DayShift-minDems-04.4                         |
-| DOBI-SHFT-N-S-005 | MPAT-SO-DOB-DayShift-minDems-05.2 <br/>MPAT-SO-DOB-DayShift-minDems-05.4                         |
-| DOBI-SHFT-N-S-006 | MPAT-SO-DOB-DayShift-minDems-06.2 <br/>MPAT-SO-DOB-DayShift-minDems-06.4                         |
-| DOBI-SHFT-N-S-007 | MPAT-SO-DOB-DayShift-minDems-07.2 <br/>MPAT-SO-DOB-DayShift-minDems-07.4                         |
-| DOBI-SHFT-X-S-008 | MPAT-SO-DOB-MonthDaySwap-maxDems-01.2 <br/>MPAT-SO-DOB-MonthDaySwap-maxDems-01.4                 |
-| DOBI-SHFT-N-S-008 | MPAT-SO-DOB-MonthDaySwap-minDems-01.2 <br/>MPAT-SO-DOB-MonthDaySwap-minDems-01.4                 |
-| DOBI-SHFT-X-S-009 | MPAT-SO-DOB-MonthShift-maxDems-01.2 <br/>MPAT-SO-DOB-MonthShift-maxDems-01.4                     |
-| DOBI-SHFT-N-S-009 | MPAT-SO-DOB-MonthShift-minDems-01.2 <br/>MPAT-SO-DOB-MonthShift-minDems-01.4                     |
-| DOBI-SHFT-X-S-010 | MPAT-SO-DOB-YearShift-maxDems-01.2 <br/>MPAT-SO-DOB-YearShift-maxDems-01.4                       |
-| DOBI-SHFT-N-S-010 | MPAT-SO-DOB-YearShift-minDems-01.2 <br/>MPAT-SO-DOB-YearShift-minDems-01.4                       |
-| EMLA-VARI-X-S-001 | MPAT-SO-EML-Variation-maxDems-01.2 <br/>MPAT-SO-EML-Variation-maxDems-01.4                       |
-| EMLA-VARI-N-S-001 | MPAT-SO-EML-Variation-minDems-01.2 <br/>MPAT-SO-EML-Variation-minDems-01.4                       |
-| EMLA-ABEG-X-S-001 | MPAT-SO-EML-AltBeginnings-maxDems-01.2 <br/>MPAT-SO-EML-AltBeginnings-maxDems-01.4               |
-| EMLA-ABEG-N-S-001 | MPAT-SO-EML-AltBeginnings-minDems-01.2 <br/>MPAT-SO-EML-AltBeginnings-minDems-01.4               |
-| EMLA-AENV-X-S-001 | MPAT-SO-EML-AltEndVowels-maxDems-01.2 <br/>MPAT-SO-EML-AltEndVowels-maxDems-01.4                 |
-| EMLA-AENV-N-S-001 | MPAT-SO-EML-AltEndVowels-minDems-01.2 <br/>MPAT-SO-EML-AltEndVowels-minDems-01.4                 |
-| EMLA-AEND-X-S-001 | MPAT-SO-EML-AltEndings-maxDems-01.2 <br/>MPAT-SO-EML-AltEndings-maxDems-01.4                     |
-| EMLA-AEND-N-S-001 | MPAT-SO-EML-AltEndings-minDems-01.2 <br/>MPAT-SO-EML-AltEndings-minDems-01.4                     |
-| EMLA-ALTV-X-S-001 | MPAT-SO-EML-AltVowels-maxDems-01.2 <br/>MPAT-SO-EML-AltVowels-maxDems-01.4                       |
-| EMLA-ALTV-N-S-001 | MPAT-SO-EML-AltVowels-minDems-01.2 <br/>MPAT-SO-EML-AltVowels-minDems-01.4                       |
-| EMLA-DELT-X-S-001 | MPAT-SO-EML-EmailChange-maxDems-01.2 <br/>MPAT-SO-EML-EmailChange-maxDems-01.4                   |
-| EMLA-DELT-N-S-001 | MPAT-SO-EML-EmailChange-minDems-01.2 <br/>MPAT-SO-EML-EmailChange-minDems-01.4                   |
-| EMLA-HYPV-X-S-001 | MPAT-SO-EML-HyphenVariation-maxDems-01.2 <br/>MPAT-SO-EML-HyphenVariation-maxDems-01.4           |
-| EMLA-HYPV-N-S-001 | MPAT-SO-EML-HyphenVariation-minDems-01.2 <br/>MPAT-SO-EML-HyphenVariation-minDems-01.4           |
-| EMLA-TYPO-X-S-002 | MPAT-SO-EML-EmailTypoLTN-maxDems-01.2 <br/>MPAT-SO-EML-EmailTypoLTN-maxDems-01.4                 |
-| EMLA-TYPO-N-S-002 | MPAT-SO-EML-EmailTypoLTN-minDems-01.2 <br/>MPAT-SO-EML-EmailTypoLTN-minDems-01.4                 |
-| EMLA-REPC-X-S-001 | MPAT-SO-EML-RepCons-maxDems-01.2 <br/>MPAT-SO-EML-RepCons-maxDems-01.4                           |
-| EMLA-REPC-N-S-001 | MPAT-SO-EML-RepCons-minDems-01.2 <br/>MPAT-SO-EML-RepCons-minDems-01.4                           |
-| EMLA-VARI-X-S-002 | MPAT-SO-EML-VariationSC-maxDems-01.2 <br/>MPAT-SO-EML-VariationSC-maxDems-01.4                   |
-| EMLA-VARI-N-S-002 | MPAT-SO-EML-VariationSC-minDems-01.2 <br/>MPAT-SO-EML-VariationSC-minDems-01.4                   |
-| EMLA-VARI-X-S-003 | MPAT-SO-EML-VariationSCE-maxDems-01.2 <br/>MPAT-SO-EML-VariationSCE-maxDems-01.4                 |
-| EMLA-VARI-N-S-003 | MPAT-SO-EML-VariationSCE-minDems-01.2 <br/>MPAT-SO-EML-VariationSCE-minDems-01.4                 |
-| EMLA-TYPO-X-S-003 | MPAT-SO-EML-EmailTypoTranspose-maxDems-01.2 <br/>MPAT-SO-EML-EmailTypoTranspose-maxDems-01.4     |
-| EMLA-TYPO-N-S-003 | MPAT-SO-EML-EmailTypoTranspose-minDems-01.2 <br/>MPAT-SO-EML-EmailTypoTranspose-minDems-01.4     |
-| EMLA-TYPO-X-S-001 | MPAT-SO-EML-EmailTypo-maxDems-01.2 <br/>MPAT-SO-EML-EmailTypo-maxDems-01.4                       |
-| EMLA-TYPO-N-S-001 | MPAT-SO-EML-EmailTypo-minDems-01.2 <br/>MPAT-SO-EML-EmailTypo-minDems-01.4                       |
-| FINM-VARI-X-S-001 | MPAT-SO-FN-Variation-maxDems-01.2 <br/>MPAT-SO-FN-Variation-maxDems-01.4                         |
-| FINM-VARI-X-S-002 | MPAT-SO-FN-Variation-maxDems-02.2 <br/>MPAT-SO-FN-Variation-maxDems-02.4                         |
-| FINM-VARI-N-S-001 | MPAT-SO-FN-Variation-minDems-01.2 <br/>MPAT-SO-FN-Variation-minDems-01.4                         |
-| FINM-VARI-N-S-002 | MPAT-SO-FN-Variation-minDems-02.2 <br/>MPAT-SO-FN-Variation-minDems-02.4                         |
-| FINM-ABEG-X-S-001 | MPAT-SO-FN-AltBeginnings-maxDems-01.2 <br/>MPAT-SO-FN-AltBeginnings-maxDems-01.4                 |
-| FINM-ABEG-N-S-001 | MPAT-SO-FN-AltBeginnings-minDems-01.2 <br/>MPAT-SO-FN-AltBeginnings-minDems-01.4                 |
-| FINM-AENV-X-S-001 | MPAT-SO-FN-AltEndVowels-maxDems-01.2 <br/>MPAT-SO-FN-AltEndVowels-maxDems-01.4                   |
-| FINM-AENV-N-S-001 | MPAT-SO-FN-AltEndVowels-minDems-01.2 <br/>MPAT-SO-FN-AltEndVowels-minDems-01.4                   |
-| FINM-AEND-X-S-001 | MPAT-SO-FN-AltEndings-maxDems-01.2 <br/>MPAT-SO-FN-AltEndings-maxDems-01.4                       |
-| FINM-AEND-N-S-001 | MPAT-SO-FN-AltEndings-minDems-01.2 <br/>MPAT-SO-FN-AltEndings-minDems-01.4                       |
-| FINM-ALTS-X-S-001 | MPAT-SO-FN-AltSpelling-maxDems-01.2 <br/>MPAT-SO-FN-AltSpelling-maxDems-01.4                     |
-| FINM-ALTS-N-S-001 | MPAT-SO-FN-AltSpelling-minDems-01.2 <br/>MPAT-SO-FN-AltSpelling-minDems-01.4                     |
-| FINM-ALTV-X-S-001 | MPAT-SO-FN-AltVowels-maxDems-01.2 <br/>MPAT-SO-FN-AltVowels-maxDems-01.4                         |
-| FINM-ALTV-N-S-001 | MPAT-SO-FN-AltVowels-minDems-01.2 <br/>MPAT-SO-FN-AltVowels-minDems-01.4                         |
-| FINM-NICK-X-S-001 | MPAT-SO-FN-Nickname-maxDems-01.2 <br/>MPAT-SO-FN-Nickname-maxDems-01.4                           |
-| FINM-NICK-N-S-001 | MPAT-SO-FN-Nickname-minDems-01.2 <br/>MPAT-SO-FN-Nickname-minDems-01.4                           |
-| FINM-HYPV-X-S-001 | MPAT-SO-FN-HyphenVariation-maxDems-01.2 <br/>MPAT-SO-FN-HyphenVariation-maxDems-01.4             |
-| FINM-HYPV-N-S-001 | MPAT-SO-FN-HyphenVariation-minDems-01.2 <br/>MPAT-SO-FN-HyphenVariation-minDems-01.4             |
-| FINM-TYPO-X-S-003 | MPAT-SO-FN-TypoLTN-maxDems-01.2 <br/>MPAT-SO-FN-TypoLTN-maxDems-01.4                             |
-| FINM-TYPO-N-S-003 | MPAT-SO-FN-TypoLTN-minDems-01.2 <br/>MPAT-SO-FN-TypoLTN-minDems-01.4                             |
-| FINM-REPC-X-S-001 | MPAT-SO-FN-RepCons-maxDems-01.2 <br/>MPAT-SO-FN-RepCons-maxDems-01.4                             |
-| FINM-REPC-N-S-001 | MPAT-SO-FN-RepCons-minDems-01.2 <br/>MPAT-SO-FN-RepCons-minDems-01.4                             |
-| FINM-VARI-X-S-003 | MPAT-SO-FN-VariationSC-maxDems-01.2 <br/>MPAT-SO-FN-VariationSC-maxDems-01.4                     |
-| FINM-VARI-N-S-003 | MPAT-SO-FN-VariationSC-minDems-01.2 <br/>MPAT-SO-FN-VariationSC-minDems-01.4                     |
-| FINM-VARI-X-S-004 | MPAT-SO-FN-VariationSCE-maxDems-01.2 <br/>MPAT-SO-FN-VariationSCE-maxDems-01.4                   |
-| FINM-VARI-N-S-004 | MPAT-SO-FN-VariationSCE-minDems-01.2 <br/>MPAT-SO-FN-VariationSCE-minDems-01.4                   |
-| FINM-TYPO-X-S-002 | MPAT-SO-FN-TypoTranspose-maxDems-01.2 <br/>MPAT-SO-FN-TypoTranspose-maxDems-01.4                 |
-| FINM-TYPO-N-S-002 | MPAT-SO-FN-TypoTranspose-minDems-01.2 <br/>MPAT-SO-FN-TypoTranspose-minDems-01.4                 |
-| FINM-TYPO-X-S-001 | MPAT-SO-FN-Typo-maxDems-01.2 <br/>MPAT-SO-FN-Typo-maxDems-01.4                                   |
-| FINM-TYPO-N-S-001 | MPAT-SO-FN-Typo-minDems-01.2 <br/>MPAT-SO-FN-Typo-minDems-01.4                                   |
-| LANM-VARI-X-S-003 | MPAT-SO-LN-Variation-maxDems-01.2 <br/>MPAT-SO-LN-Variation-maxDems-01.4                         |
-| LANM-VARI-X-S-004 | MPAT-SO-LN-Variation-maxDems-02.2 <br/>MPAT-SO-LN-Variation-maxDems-02.4                         |
-| LANM-VARI-N-S-003 | MPAT-SO-LN-Variation-minDems-01.2 <br/>MPAT-SO-LN-Variation-minDems-01.4                         |
-| LANM-VARI-N-S-004 | MPAT-SO-LN-Variation-minDems-02.2 <br/>MPAT-SO-LN-Variation-minDems-02.4                         |
-| LANM-ABEG-X-S-001 | MPAT-SO-LN-AltBeginnings-maxDems-01.2 <br/>MPAT-SO-LN-AltBeginnings-maxDems-01.4                 |
-| LANM-ABEG-N-S-001 | MPAT-SO-LN-AltBeginnings-minDems-01.2 <br/>MPAT-SO-LN-AltBeginnings-minDems-01.4                 |
-| LANM-AENV-X-S-001 | MPAT-SO-LN-AltEndVowels-maxDems-01.2 <br/>MPAT-SO-LN-AltEndVowels-maxDems-01.4                   |
-| LANM-AENV-N-S-001 | MPAT-SO-LN-AltEndVowels-minDems-01.2 <br/>MPAT-SO-LN-AltEndVowels-minDems-01.4                   |
-| LANM-AEND-X-S-001 | MPAT-SO-LN-AltEndings-maxDems-01.2 <br/>MPAT-SO-LN-AltEndings-maxDems-01.4                       |
-| LANM-AEND-N-S-001 | MPAT-SO-LN-AltEndings-minDems-01.2 <br/>MPAT-SO-LN-AltEndings-minDems-01.4                       |
-| LANM-ALTS-X-S-001 | MPAT-SO-LN-AltSpelling-maxDems-01.2 <br/>MPAT-SO-LN-AltSpelling-maxDems-01.4                     |
-| LANM-ALTS-N-S-001 | MPAT-SO-LN-AltSpelling-minDems-01.2 <br/>MPAT-SO-LN-AltSpelling-minDems-01.4                     |
-| LANM-ALTV-X-S-001 | MPAT-SO-LN-AltVowels-maxDems-01.2 <br/>MPAT-SO-LN-AltVowels-maxDems-01.4                         |
-| LANM-ALTV-N-S-001 | MPAT-SO-LN-AltVowels-minDems-01.2 <br/>MPAT-SO-LN-AltVowels-minDems-01.4                         |
-| LANM-SWAP-X-S-001 | MPAT-SO-LN-HyphenSwap-maxDems-01.2 <br/>MPAT-SO-LN-HyphenSwap-maxDems-01.4                       |
-| LANM-SWAP-N-S-001 | MPAT-SO-LN-HyphenSwap-minDems-01.2 <br/>MPAT-SO-LN-HyphenSwap-minDems-01.4                       |
-| LANM-HYPV-X-S-001 | MPAT-SO-LN-HyphenVariation-maxDems-01.2 <br/>MPAT-SO-LN-HyphenVariation-maxDems-01.4             |
-| LANM-HYPV-N-S-001 | MPAT-SO-LN-HyphenVariation-minDems-01.2 <br/>MPAT-SO-LN-HyphenVariation-minDems-01.4             |
-| LANM-TYPO-X-S-003 | MPAT-SO-LN-TypoLTN-maxDems-01.2 <br/>MPAT-SO-LN-TypoLTN-maxDems-01.4                             |
-| LANM-TYPO-N-S-003 | MPAT-SO-LN-TypoLTN-minDems-01.2 <br/>MPAT-SO-LN-TypoLTN-minDems-01.4                             |
-| LANM-VARI-X-S-001 | MPAT-SO-LN-PrefixVariation-maxDems-01.2 <br/>MPAT-SO-LN-PrefixVariation-maxDems-01.4             |
-| LANM-VARI-N-S-001 | MPAT-SO-LN-PrefixVariation-minDems-01.2 <br/>MPAT-SO-LN-PrefixVariation-minDems-01.4             |
-| LANM-REPC-X-S-001 | MPAT-SO-LN-RepCons-maxDems-01.2 <br/>MPAT-SO-LN-RepCons-maxDems-01.4                             |
-| LANM-REPC-N-S-001 | MPAT-SO-LN-RepCons-minDems-01.2 <br/>MPAT-SO-LN-RepCons-minDems-01.4                             |
-| LANM-VARI-X-S-005 | MPAT-SO-LN-VariationSC-maxDems-01.2 <br/>MPAT-SO-LN-VariationSC-maxDems-01.4                     |
-| LANM-VARI-N-S-005 | MPAT-SO-LN-VariationSC-minDems-01.2 <br/>MPAT-SO-LN-VariationSC-minDems-01.4                     |
-| LANM-VARI-X-S-006 | MPAT-SO-LN-VariationSCE-maxDems-01.2 <br/>MPAT-SO-LN-VariationSCE-maxDems-01.4                   |
-| LANM-VARI-N-S-006 | MPAT-SO-LN-VariationSCE-minDems-01.2 <br/>MPAT-SO-LN-VariationSCE-minDems-01.4                   |
-| LANM-TYPO-X-S-002 | MPAT-SO-LN-TypoTranspose-maxDems-01.2 <br/>MPAT-SO-LN-TypoTranspose-maxDems-01.4                 |
-| LANM-TYPO-N-S-002 | MPAT-SO-LN-TypoTranspose-minDems-01.2 <br/>MPAT-SO-LN-TypoTranspose-minDems-01.4                 |
-| LANM-TYPO-X-S-001 | MPAT-SO-LN-Typo-maxDems-01.2 <br/>MPAT-SO-LN-Typo-maxDems-01.4                                   |
-| LANM-TYPO-N-S-001 | MPAT-SO-LN-Typo-minDems-01.2 <br/>MPAT-SO-LN-Typo-minDems-01.4                                   |
-| MDNM-VARI-X-S-001 | MPAT-SO-MN-Variation-maxDems-01.2 <br/>MPAT-SO-MN-Variation-maxDems-01.4                         |
-| MDNM-VARI-X-S-002 | MPAT-SO-MN-Variation-maxDems-02.2 <br/>MPAT-SO-MN-Variation-maxDems-02.4                         |
-| MDNM-VARI-N-S-001 | MPAT-SO-MN-Variation-minDems-01.2 <br/>MPAT-SO-MN-Variation-minDems-01.4                         |
-| MDNM-VARI-N-S-002 | MPAT-SO-MN-Variation-minDems-02.2 <br/>MPAT-SO-MN-Variation-minDems-02.4                         |
-| MDNM-ABEG-X-S-001 | MPAT-SO-MN-AltBeginnings-maxDems-01.2 <br/>MPAT-SO-MN-AltBeginnings-maxDems-01.4                 |
-| MDNM-ABEG-N-S-001 | MPAT-SO-MN-AltBeginnings-minDems-01.2 <br/>MPAT-SO-MN-AltBeginnings-minDems-01.4                 |
-| MDNM-AEND-X-S-001 | MPAT-SO-MN-AltEndings-maxDems-01.2 <br/>MPAT-SO-MN-AltEndings-maxDems-01.4                       |
-| MDNM-AEND-N-S-001 | MPAT-SO-MN-AltEndings-minDems-01.2 <br/>MPAT-SO-MN-AltEndings-minDems-01.4                       |
-| MDNM-ALTS-X-S-001 | MPAT-SO-MN-AltSpelling-maxDems-01.2 <br/>MPAT-SO-MN-AltSpelling-maxDems-01.4                     |
-| MDNM-ALTS-N-S-001 | MPAT-SO-MN-AltSpelling-minDems-01.2 <br/>MPAT-SO-MN-AltSpelling-minDems-01.4                     |
-| MDNM-ALTV-X-S-001 | MPAT-SO-MN-AltVowels-maxDems-01.2 <br/>MPAT-SO-MN-AltVowels-maxDems-01.4                         |
-| MDNM-AENV-X-S-001 | MPAT-SO-MN-AltEndVowels-maxDems-01.2 <br/>MPAT-SO-MN-AltEndVowels-maxDems-01.4                   |
-| MDNM-ALTV-N-S-001 | MPAT-SO-MN-AltVowels-minDems-01.2 <br/>MPAT-SO-MN-AltVowels-minDems-01.4                         |
-| MDNM-AENV-N-S-001 | MPAT-SO-MN-AltEndVowels-minDems-01.2 <br/>MPAT-SO-MN-AltEndVowels-minDems-01.4                   |
-| MDNM-HYPV-X-S-001 | MPAT-SO-MN-HyphenVariation-maxDems-01.2 <br/>MPAT-SO-MN-HyphenVariation-maxDems-01.4             |
-| MDNM-HYPV-N-S-001 | MPAT-SO-MN-HyphenVariation-minDems-01.2 <br/>MPAT-SO-MN-HyphenVariation-minDems-01.4             |
-| FINM-INFN-X-S-001 | MPAT-SO-FN-MiddleInFirst-maxDems-01.2 <br/>MPAT-SO-FN-MiddleInFirst-maxDems-01.4                 |
-| FINM-INFN-X-S-002 | MPAT-SO-FN-MiddleInFirst-maxDems-02.2 <br/>MPAT-SO-FN-MiddleInFirst-maxDems-02.4                 |
-| FINM-INFN-N-S-001 | MPAT-SO-FN-MiddleInFirst-minDems-01.2 <br/>MPAT-SO-FN-MiddleInFirst-minDems-01.4                 |
-| FINM-INFN-N-S-002 | MPAT-SO-FN-MiddleInFirst-minDems-02.2 <br/>MPAT-SO-FN-MiddleInFirst-minDems-02.4                 |
-| MDNM-TYPO-X-S-003 | MPAT-SO-MN-TypoLTN-maxDems-01.2 <br/>MPAT-SO-MN-TypoLTN-maxDems-01.4                             |
-| MDNM-TYPO-N-S-003 | MPAT-SO-MN-TypoLTN-minDems-01.2 <br/>MPAT-SO-MN-TypoLTN-minDems-01.4                             |
-| MDNM-REPC-X-S-001 | MPAT-SO-MN-RepCons-maxDems-01.2 <br/>MPAT-SO-MN-RepCons-maxDems-01.4                             |
-| MDNM-REPC-N-S-001 | MPAT-SO-MN-RepCons-minDems-01.2 <br/>MPAT-SO-MN-RepCons-minDems-01.4                             |
-| MDNM-VARI-X-S-003 | MPAT-SO-MN-VariationSC-maxDems-01.2 <br/>MPAT-SO-MN-VariationSC-maxDems-01.4                     |
-| MDNM-VARI-N-S-003 | MPAT-SO-MN-VariationSC-minDems-01.2 <br/>MPAT-SO-MN-VariationSC-minDems-01.4                     |
-| MDNM-VARI-X-S-004 | MPAT-SO-MN-VariationSCE-maxDems-01.2 <br/>MPAT-SO-MN-VariationSCE-maxDems-01.4                   |
-| MDNM-VARI-N-S-004 | MPAT-SO-MN-VariationSCE-minDems-01.2 <br/>MPAT-SO-MN-VariationSCE-minDems-01.4                   |
-| MDNM-TYPO-X-S-002 | MPAT-SO-MN-TypoTranspose-maxDems-01.2 <br/>MPAT-SO-MN-TypoTranspose-maxDems-01.4                 |
-| MDNM-TYPO-N-S-002 | MPAT-SO-MN-TypoTranspose-minDems-01.2 <br/>MPAT-SO-MN-TypoTranspose-minDems-01.4                 |
-| MDNM-TYPO-X-S-001 | MPAT-SO-MN-Typo-maxDems-01.2 <br/>MPAT-SO-MN-Typo-maxDems-01.4                                   |
-| MDNM-TYPO-N-S-001 | MPAT-SO-MN-Typo-minDems-01.2 <br/>MPAT-SO-MN-Typo-minDems-01.4                                   |
-| MMLN-VARI-X-S-001 | MPAT-SO-MML-Variation-maxDems-01.2 <br/>MPAT-SO-MML-Variation-maxDems-01.4                       |
-| MMLN-VARI-X-S-002 | MPAT-SO-MML-Variation-maxDems-02.2 <br/>MPAT-SO-MML-Variation-maxDems-02.4                       |
-| MMLN-VARI-N-S-001 | MPAT-SO-MML-Variation-minDems-01.2 <br/>MPAT-SO-MML-Variation-minDems-01.4                       |
-| MMLN-VARI-N-S-002 | MPAT-SO-MML-Variation-minDems-02.2 <br/>MPAT-SO-MML-Variation-minDems-02.4                       |
-| MMLN-ABEG-X-S-001 | MPAT-SO-MML-AltBeginnings-maxDems-01.2 <br/>MPAT-SO-MML-AltBeginnings-maxDems-01.4               |
-| MMLN-ABEG-N-S-001 | MPAT-SO-MML-AltBeginnings-minDems-01.2 <br/>MPAT-SO-MML-AltBeginnings-minDems-01.4               |
-| MMLN-AENV-X-S-001 | MPAT-SO-MML-AltEndVowels-maxDems-01.2 <br/>MPAT-SO-MML-AltEndVowels-maxDems-01.4                 |
-| MMLN-AENV-N-S-001 | MPAT-SO-MML-AltEndVowels-minDems-01.2 <br/>MPAT-SO-MML-AltEndVowels-minDems-01.4                 |
-| MMLN-AEND-X-S-001 | MPAT-SO-MML-AltEndings-maxDems-01.2 <br/>MPAT-SO-MML-AltEndings-maxDems-01.4                     |
-| MMLN-AEND-N-S-001 | MPAT-SO-MML-AltEndings-minDems-01.2 <br/>MPAT-SO-MML-AltEndings-minDems-01.4                     |
-| MMLN-ALTS-X-S-001 | MPAT-SO-MML-AltSpelling-maxDems-01.2 <br/>MPAT-SO-MML-AltSpelling-maxDems-01.4                   |
-| MMLN-ALTS-N-S-001 | MPAT-SO-MML-AltSpelling-minDems-01.2 <br/>MPAT-SO-MML-AltSpelling-minDems-01.4                   |
-| MMLN-ALTV-X-S-001 | MPAT-SO-MML-AltVowels-maxDems-01.2 <br/>MPAT-SO-MML-AltVowels-maxDems-01.4                       |
-| MMLN-ALTV-N-S-001 | MPAT-SO-MML-AltVowels-minDems-01.2 <br/>MPAT-SO-MML-AltVowels-minDems-01.4                       |
-| MMLN-HYPV-X-S-001 | MPAT-SO-MML-HyphenVariation-maxDems-01.2 <br/>MPAT-SO-MML-HyphenVariation-maxDems-01.4           |
-| MMLN-HYPV-N-S-001 | MPAT-SO-MML-HyphenVariation-minDems-01.2 <br/>MPAT-SO-MML-HyphenVariation-minDems-01.4           |
-| MMLN-TYPO-X-S-003 | MPAT-SO-MML-TypoLTN-maxDems-01.2 <br/>MPAT-SO-MML-TypoLTN-maxDems-01.4                           |
-| MMLN-TYPO-N-S-003 | MPAT-SO-MML-TypoLTN-minDems-01.2 <br/>MPAT-SO-MML-TypoLTN-minDems-01.4                           |
-| MMLN-REPC-X-S-001 | MPAT-SO-MML-RepCons-maxDems-01.2 <br/>MPAT-SO-MML-RepCons-maxDems-01.4                           |
-| MMLN-REPC-N-S-001 | MPAT-SO-MML-RepCons-minDems-01.2 <br/>MPAT-SO-MML-RepCons-minDems-01.4                           |
-| MMLN-VARI-X-S-003 | MPAT-SO-MML-VariationSC-maxDems-01.2 <br/>MPAT-SO-MML-VariationSC-maxDems-01.4                   |
-| MMLN-VARI-N-S-003 | MPAT-SO-MML-VariationSC-minDems-01.2 <br/>MPAT-SO-MML-VariationSC-minDems-01.4                   |
-| MMLN-VARI-X-S-004 | MPAT-SO-MML-VariationSCE-maxDems-01.2 <br/>MPAT-SO-MML-VariationSCE-maxDems-01.4                 |
-| MMLN-VARI-N-S-004 | MPAT-SO-MML-VariationSCE-minDems-01.2 <br/>MPAT-SO-MML-VariationSCE-minDems-01.4                 |
-| MMLN-TYPO-X-S-002 | MPAT-SO-MML-TypoTranspose-maxDems-01.2 <br/>MPAT-SO-MML-TypoTranspose-maxDems-01.4               |
-| MMLN-TYPO-N-S-002 | MPAT-SO-MML-TypoTranspose-minDems-01.2 <br/>MPAT-SO-MML-TypoTranspose-minDems-01.4               |
-| MMLN-TYPO-X-S-001 | MPAT-SO-MML-Typo-maxDems-01.2 <br/>MPAT-SO-MML-Typo-maxDems-01.4                                 |
-| MMLN-TYPO-N-S-001 | MPAT-SO-MML-Typo-minDems-01.2 <br/>MPAT-SO-MML-Typo-minDems-01.4                                 |
-| PHNU-DELT-X-S-001 | MPAT-SO-PH-PhoneChange-maxDems-01.2 <br/>MPAT-SO-PH-PhoneChange-maxDems-01.4                     |
-| PHNU-DELT-N-S-001 | MPAT-SO-PH-PhoneChange-minDems-01.2 <br/>MPAT-SO-PH-PhoneChange-minDems-01.4                     |
-| PHNU-TYPO-X-S-004 | MPAT-SO-PH-TypoLTN-maxDems-01.2 <br/>MPAT-SO-PH-TypoLTN-maxDems-01.4                             |
-| PHNU-TYPO-N-S-004 | MPAT-SO-PH-TypoLTN-minDems-01.2 <br/>MPAT-SO-PH-TypoLTN-minDems-01.4                             |
-| PHNU-TYPO-X-S-003 | MPAT-SO-PH-TypoNTL-maxDems-01.2 <br/>MPAT-SO-PH-TypoNTL-maxDems-01.4                             |
-| PHNU-TYPO-N-S-003 | MPAT-SO-PH-TypoNTL-minDems-01.2 <br/>MPAT-SO-PH-TypoNTL-minDems-01.4                             |
-| PHNU-TYPO-X-S-002 | MPAT-SO-PH-TypoTranspose-maxDems-01.2 <br/>MPAT-SO-PH-TypoTranspose-maxDems-01.4                 |
-| PHNU-TYPO-N-S-002 | MPAT-SO-PH-TypoTranspose-minDems-01.2 <br/>MPAT-SO-PH-TypoTranspose-minDems-01.4                 |
-| PHNU-DELT-X-S-002 | MPAT-SO-PH-PhoneChange-maxDems-02.2 <br/>MPAT-SO-PH-PhoneChange-maxDems-02.4                     |
-| PHNU-TYPO-X-S-001 | MPAT-SO-PH-Typo-maxDems-01.2 <br/>MPAT-SO-PH-Typo-maxDems-01.4                                   |
-| PHNU-DELT-N-S-002 | MPAT-SO-PH-PhoneChange-minDems-02.2 <br/>MPAT-SO-PH-PhoneChange-minDems-02.4                     |
-| PHNU-TYPO-N-S-001 | MPAT-SO-PH-Typo-minDems-01.2 <br/>MPAT-SO-PH-Typo-minDems-01.4                                   |
-| LANM-VARI-X-S-002 | MPAT-SO-LN-PrefixVariation-maxDems-02.2 <br/>MPAT-SO-LN-PrefixVariation-maxDems-02.4             |
-| LANM-VARI-N-S-002 | MPAT-SO-LN-PrefixVariation-minDems-02.2 <br/>MPAT-SO-LN-PrefixVariation-minDems-02.4             |
-| SUFX-VARI-X-S-001 | MPAT-SO-SUF-SuffixVariation-maxDems-01.2 <br/>MPAT-SO-SUF-SuffixVariation-maxDems-01.4           |
-| SUFX-VARI-X-S-002 | MPAT-SO-SUF-SuffixVariation-maxDems-02.2 <br/>MPAT-SO-SUF-SuffixVariation-maxDems-02.4           |
-| SUFX-VARI-X-S-003 | MPAT-SO-SUF-SuffixVariation-maxDems-03.2 <br/>MPAT-SO-SUF-SuffixVariation-maxDems-03.4           |
-| SUFX-VARI-X-S-004 | MPAT-SO-SUF-SuffixVariation-maxDems-04.2 <br/>MPAT-SO-SUF-SuffixVariation-maxDems-04.4           |
-| SUFX-VARI-N-S-001 | MPAT-SO-SUF-SuffixVariation-minDems-01.2 <br/>MPAT-SO-SUF-SuffixVariation-minDems-01.4           |
-| SUFX-VARI-N-S-002 | MPAT-SO-SUF-SuffixVariation-minDems-02.2 <br/>MPAT-SO-SUF-SuffixVariation-minDems-02.4           |
-| SUFX-VARI-N-S-003 | MPAT-SO-SUF-SuffixVariation-minDems-03.2 <br/>MPAT-SO-SUF-SuffixVariation-minDems-03.4           |
-| SUFX-VARI-N-S-004 | MPAT-SO-SUF-SuffixVariation-minDems-04.2 <br/>MPAT-SO-SUF-SuffixVariation-minDems-04.4           |
-| MDNM-INIT-X-S-001 | MPAT-SO-MN-MiddleInitial-maxDems-01.2 <br/>MPAT-SO-MN-MiddleInitial-maxDems-01.4                 |
-| MDNM-INIT-X-S-002 | MPAT-SO-MN-MiddleInitial-maxDems-02.2 <br/>MPAT-SO-MN-MiddleInitial-maxDems-02.4                 |
-| ADDR-TRUN-X-S-001 | MPAT-SO-ADDR-PartialAddr-maxDems-01.2 <br/>MPAT-SO-ADDR-PartialAddr-maxDems-01.4                 |
-| ADDR-TRUN-X-S-002 | MPAT-SO-ADDR-PartialAddr-maxDems-02.2 <br/>MPAT-SO-ADDR-PartialAddr-maxDems-02.4                 |
-| ADDR-TRUN-X-S-003 | MPAT-SO-ADDR-PartialAddr-maxDems-03.2 <br/>MPAT-SO-ADDR-PartialAddr-maxDems-03.4                 |
-| ADDR-TRUN-X-S-004 | MPAT-SO-ADDR-PartialAddr-maxDems-04.2 <br/>MPAT-SO-ADDR-PartialAddr-maxDems-04.4                 |
-| ZIPC-VARI-X-S-001 | MPAT-SO-ADDR-ZipcodeVariation-maxDems-01.2 <br/>MPAT-SO-ADDR-ZipcodeVariation-maxDems-01.4       |
-| MRNU-DELT-X-S-001 | MPAT-SO-MRN-ChangedMRN-maxDems-01.2 <br/>MPAT-SO-MRN-ChangedMRN-maxDems-01.4                     |
-| FINM-TRUN-X-S-001 | MPAT-SO-FN-Trunc-maxDems-01.2 <br/>MPAT-SO-FN-Trunc-maxDems-01.4                                 |
-| FINM-TRUN-X-S-002 | MPAT-SO-FN-Trunc-maxDems-02.2 <br/>MPAT-SO-FN-Trunc-maxDems-02.4                                 |
-| LANM-TRUN-X-S-001 | MPAT-SO-LN-Trunc-maxDems-01.2 <br/>MPAT-SO-LN-Trunc-maxDems-01.4                                 |
-| LANM-TRUN-X-S-002 | MPAT-SO-LN-Trunc-maxDems-02.2 <br/>MPAT-SO-LN-Trunc-maxDems-02.4                                 |
-| MMLN-TRUN-X-S-001 | MPAT-SO-MML-Trunc-maxDems-01.2 <br/>MPAT-SO-MML-Trunc-maxDems-01.4                               |
-| MMLN-TRUN-X-S-002 | MPAT-SO-MML-Trunc-maxDems-02.2 <br/>MPAT-SO-MML-Trunc-maxDems-02.4                               |
-| STRE-TRUN-X-S-001 | MPAT-SO-ADDR-StTrunc-maxDems-01.2 <br/>MPAT-SO-ADDR-StTrunc-maxDems-01.4                         |
-| STRE-TRUN-X-S-002 | MPAT-SO-ADDR-StTrunc-maxDems-02.2 <br/>MPAT-SO-ADDR-StTrunc-maxDems-02.4                         |
-| CITY-TRUN-X-S-001 | MPAT-SO-ADDR-CityTrunc-maxDems-01.2 <br/>MPAT-SO-ADDR-CityTrunc-maxDems-01.4                     |
-| CITY-TRUN-X-S-002 | MPAT-SO-ADDR-CityTrunc-maxDems-02.2 <br/>MPAT-SO-ADDR-CityTrunc-maxDems-02.4                     |
-| LANM-INLN-X-S-001 | MPAT-SO-LN-MiddleInLast-maxDems-01.2 <br/>MPAT-SO-LN-MiddleInLast-maxDems-01.4                   |
-| LANM-INLN-X-S-002 | MPAT-SO-LN-MiddleInLast-maxDems-02.2 <br/>MPAT-SO-LN-MiddleInLast-maxDems-02.4                   |
-| MDNM-INMN-X-S-001 | MPAT-SO-MN-LastInMiddle-maxDems-01.2 <br/>MPAT-SO-MN-LastInMiddle-maxDems-01.4                   |
-| MDNM-INMN-X-S-002 | MPAT-SO-MN-LastInMiddle-maxDems-02.2 <br/>MPAT-SO-MN-LastInMiddle-maxDems-02.4                   |
-| FINM-SWAP-X-S-001 | MPAT-SO-FN-FirstLastSwap-maxDems-01.2 <br/>MPAT-SO-FN-FirstLastSwap-maxDems-01.4                 |
-| FINM-SWAP-X-S-002 | MPAT-SO-FN-FirstLastSwap-maxDems-02.2 <br/>MPAT-SO-FN-FirstLastSwap-maxDems-02.4                 |
-| GEND-VARI-X-S-004 | MPAT-SO-SEX-Variation-maxDems-04.2 <br/>MPAT-SO-SEX-Variation-maxDems-04.4                       |
-| FINM-INFN-X-S-003 | MPAT-SO-FN-MiddleInFirst-maxDems-03.2 <br/>MPAT-SO-FN-MiddleInFirst-maxDems-03.4                 |
-| MDNM-INIT-N-S-001 | MPAT-SO-MN-MiddleInitial-minDems-01.2 <br/>MPAT-SO-MN-MiddleInitial-minDems-01.4                 |
-| MDNM-INIT-N-S-002 | MPAT-SO-MN-MiddleInitial-minDems-02.2 <br/>MPAT-SO-MN-MiddleInitial-minDems-02.4                 |
-| ADDR-TRUN-N-S-001 | MPAT-SO-ADDR-PartialAddr-minDems-01.2 <br/>MPAT-SO-ADDR-PartialAddr-minDems-01.4                 |
-| ADDR-TRUN-N-S-002 | MPAT-SO-ADDR-PartialAddr-minDems-02.2 <br/>MPAT-SO-ADDR-PartialAddr-minDems-02.4                 |
-| ADDR-TRUN-N-S-003 | MPAT-SO-ADDR-PartialAddr-minDems-03.2 <br/>MPAT-SO-ADDR-PartialAddr-minDems-03.4                 |
-| ADDR-TRUN-N-S-004 | MPAT-SO-ADDR-PartialAddr-minDems-04.2 <br/>MPAT-SO-ADDR-PartialAddr-minDems-04.4                 |
-| ZIPC-VARI-N-S-001 | MPAT-SO-ADDR-ZipcodeVariation-minDems-01.2 <br/>MPAT-SO-ADDR-ZipcodeVariation-minDems-01.4       |
-| MRNU-DELT-N-S-001 | MPAT-SO-MRN-ChangedMRN-minDems-01.2 <br/>MPAT-SO-MRN-ChangedMRN-minDems-01.4                     |
-| FINM-TRUN-N-S-001 | MPAT-SO-FN-Trunc-minDems-01.2 <br/>MPAT-SO-FN-Trunc-minDems-01.4                                 |
-| FINM-TRUN-N-S-002 | MPAT-SO-FN-Trunc-minDems-02.2 <br/>MPAT-SO-FN-Trunc-minDems-02.4                                 |
-| LANM-TRUN-N-S-001 | MPAT-SO-LN-Trunc-minDems-01.2 <br/>MPAT-SO-LN-Trunc-minDems-01.4                                 |
-| LANM-TRUN-N-S-002 | MPAT-SO-LN-Trunc-minDems-02.2 <br/>MPAT-SO-LN-Trunc-minDems-02.4                                 |
-| MMLN-TRUN-N-S-001 | MPAT-SO-MML-Trunc-minDems-01.2 <br/>MPAT-SO-MML-Trunc-minDems-01.4                               |
-| MMLN-TRUN-N-S-002 | MPAT-SO-MML-Trunc-minDems-02.2 <br/>MPAT-SO-MML-Trunc-minDems-02.4                               |
-| STRE-TRUN-N-S-001 | MPAT-SO-ADDR-StTrunc-minDems-01.2 <br/>MPAT-SO-ADDR-StTrunc-minDems-01.4                         |
-| STRE-TRUN-N-S-002 | MPAT-SO-ADDR-StTrunc-minDems-02.2 <br/>MPAT-SO-ADDR-StTrunc-minDems-02.4                         |
-| CITY-TRUN-N-S-001 | MPAT-SO-ADDR-CityTrunc-minDems-01.2 <br/>MPAT-SO-ADDR-CityTrunc-minDems-01.4                     |
-| CITY-TRUN-N-S-002 | MPAT-SO-ADDR-CityTrunc-minDems-02.2 <br/>MPAT-SO-ADDR-CityTrunc-minDems-02.4                     |
-| LANM-INLN-N-S-001 | MPAT-SO-LN-MiddleInLast-minDems-01.2 <br/>MPAT-SO-LN-MiddleInLast-minDems-01.4                   |
-| LANM-INLN-N-S-002 | MPAT-SO-LN-MiddleInLast-minDems-02.2 <br/>MPAT-SO-LN-MiddleInLast-minDems-02.4                   |
-| MDNM-INMN-N-S-001 | MPAT-SO-MN-LastInMiddle-minDems-01.2 <br/>MPAT-SO-MN-LastInMiddle-minDems-01.4                   |
-| MDNM-INMN-N-S-002 | MPAT-SO-MN-LastInMiddle-minDems-02.2 <br/>MPAT-SO-MN-LastInMiddle-minDems-02.4                   |
-| FINM-SWAP-N-S-001 | MPAT-SO-FN-FirstLastSwap-minDems-01.2 <br/>MPAT-SO-FN-FirstLastSwap-minDems-01.4                 |
-| FINM-SWAP-N-S-002 | MPAT-SO-FN-FirstLastSwap-minDems-02.2 <br/>MPAT-SO-FN-FirstLastSwap-minDems-02.4                 |
-| GEND-VARI-N-S-004 | MPAT-SO-SEX-Variation-minDems-04.2 <br/>MPAT-SO-SEX-Variation-minDems-04.4                       |
-| FINM-INFN-N-S-003 | MPAT-SO-FN-MiddleInFirst-minDems-03.2 <br/>MPAT-SO-FN-MiddleInFirst-minDems-03.4                 |
