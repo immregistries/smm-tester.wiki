@@ -106,7 +106,7 @@ Cycles a city name that has a dash to separate two names to a space separating t
 
 `run procedure ADDRESS_CITY_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the city. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant but gives preferences three times higher to a subset of consonants that are probably more often found doubled in names. 
+Cuplicates consonants that are found in the city. Does nothing if the name has no consonants. The algorithm will duplicate any consonant but gives preferences three times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -222,7 +222,7 @@ Will append a random hyphenated street name to the existing street name.
 
 `run procedure ADDRESS_STREET_REPEATED_CONSONANTS`
 
-Duplicates consonants that are found in the street address. This will do nothing if the address has no consonants. The algorithm will duplicate any consonant, but gives preferences three times higher to a subset of consonants that are probably more often found doubled in names. 
+Duplicates consonants that are found in the street address. Does nothing if the address has no consonants. The algorithm will duplicate any consonant, but gives preferences three times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -323,7 +323,7 @@ Fields Modified
 
 `run procedure DATE_OF_BIRTH_DAY_SHIFT`
 
-This will shift the date back by one day. If the day is the 1st of the month it will shift back to the 28th of the previous month. Recommended to run **Date of Birth Rectify** first to ensure the date is not close to the beginning of the month. 
+Shift the date back by one day. If the day is the 1st of the month it will shift back to the 28th of the previous month. Recommended to run **Date of Birth Rectify** first to ensure the date is not close to the beginning of the month. 
 
 Examples:
 
@@ -937,7 +937,7 @@ If the last name ends with `AIRA` then the name is updated to be the same but wi
 
 `run procedure LAST_NAME_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+Duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
@@ -1010,7 +1010,7 @@ Will cycle a middle name that has a dash to separate two names to a space separa
 
 `run procedure MIDDLE_NAME_IN_FIRST_NAME_VARIATION`
 
-Simply moves the name from the middle name position to the first name position, concatenated behind the name. Unless the middle name is empty, then it tries to find the second name behind the first and moves that to the middle name. If there is no first name, or the middle name is missing and the first name does not have an extra name, then no change is made. This function is not safe for use on real data. If the first name contains three or more names, it assumes the first name is the first name, and the rest are part of the middle name. Thus "Mary Ann" will be split. 
+Moves the name from the middle name position to the first name position, concatenated behind the name. Unless the middle name is empty, then it tries to find the second name behind the first and moves that to the middle name. If there is no first name, or the middle name is missing and the first name does not have an extra name, then no change is made. This function is not safe for use on real data. If the first name contains three or more names, it assumes the first name is the first name, and the rest are part of the middle name. Thus "Mary Ann" will be split. 
 
 Examples:
 
