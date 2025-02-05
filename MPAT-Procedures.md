@@ -1533,7 +1533,6 @@ Examples
 |Ye Sune|Ye Sume|
 |CARPENTER|CATPENTER|
 
-There is an interesting article on typing mistakes here: https://datagenetics.com/blog/november42012/index.html I did not end up following this, but want to keep this for future reference in case we want to make further improvements.
 
 ## Transpose Typo
 
@@ -1590,9 +1589,9 @@ Examples
 
 ## Alternative Beginnings
 
-Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) I pulled a list of known English consonants from here: https://ab51.org/?page_id=10178 Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter.
+Initial letters are very important to matching, but these can either be mistyped, misheard, or have common substitutes. This looks at the initial consonant or consonant cluster and replaces with something that seems close (either phonetically or on the keyboard.) The source of the list of known English consonants is: https://ab51.org/?page_id=10178 . Some of the substitutions are not very strong, but every letter has to have a substitution so that we can ensure that all names put through this procedure will now start with a different letter.
 
-This is the list of substitutions, the top ones are tried first and the rest in order. This ensures the three digit, then two digit match before trying to match the single digits. 
+This is the list of substitutions, the top ones are tried first and the rest in order. This ensures the three character, then two character match before trying to match the single characters. 
 
 |Consonant|Substitution|
 |-----|------|
