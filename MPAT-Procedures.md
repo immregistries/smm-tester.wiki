@@ -340,25 +340,6 @@ Examples:
 
 `run procedure DATE_OF_BIRTH_MONTH_DAY_SWAP`
 
-We want to see if IIS can pick up on accidental date swaps, such as reporting Jan 5 instead of May 1. 
-
-The challenge with this measure is that for a given random date there is only a 12/30.5 chance that the day will be between the 1st and 12th of the month. Any higher day can't be swapped without creating an invalid date, which we would expect IIS to not accept and most systems to never send. So the solution is that if the first time this argument is run the day is greater than 12 then the date will be shifted backwards in time until it lines up with a day in the 1-12 range. This seems to be an acceptable solution as making a patient a bit older is not usually a problem. The farthest that can be moved back is almost 3 months. A 31st date will be moved backwards two months and placed on the 7th day of the month. (E.g. 03/31/2022 would be moved back to 01/07/2022)
-
-However, if the date is within 1-12 days then it will flip the month and day. Warning, this could put the birth date into the future. Would recommend using patients that are at least a year old and have at least a year until the first vaccination was given, in order to give space for the swap to happen without breaking import rules. 
-
-If you think it would be helpful, I could also change the logic to look to see if the date would be in the future (in either swap position) and then move back the date so that in it's current state, or in it's flipped state it will always be in the present. This would mean that even after moving the date back 3 months, I may need to move it back even further if the current form, or the form I would flip it to in a second step would make a future date. Please tell me if you want me to take this extra step or if you would rather solve this with just making sure the test case is setup properly.
-
-Here are some examples:
-
-|Input|Output|
-|-----|------|
-|20220105|20220501|
-|20220215|20220103|
-|20220230|20211206|
-|2022023|2022023|
-|BAD|BAD|
-|20220105104530|20220501|
-
 ## Date of Birth Month Shift
 
 `run procedure DATE_OF_BIRTH_MONTH_SHIFT`
