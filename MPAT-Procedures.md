@@ -667,7 +667,7 @@ If the first name ends with `AIRA` then the name is updated to be the same but w
 
 `run procedure FIRST_NAME_REPEATED_CONSONANTS`
 
-This duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
+Duplicates consonants that are found in the name. This will do nothing if the name has no consonants. The algorithm will duplicate any consonant, but gives preferences 3 times higher to a subset of consonants that are probably more often found doubled in names. 
 
 Examples:
 
