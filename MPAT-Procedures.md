@@ -564,7 +564,7 @@ Only affects the value in PID-13.4. It will check all repeats and if it sees con
 
 `run procedure FIRST_NAME_ALTERNATIVE_SPELLINGS`
 
-If the first name passed in does not have an eligible alternative spelling, it will change to a first name that does have one. The algorithm attempts to preserve the gender of the name, but cannot guarantee that.
+If the first name passed in does not have an eligible alternative spelling, it will change to a first name that does have one. The algorithm attempts to preserve the sex of the name, but cannot guarantee that.
 
 [See Alternative Spellings](#alternative-spellings)
 
@@ -1120,7 +1120,7 @@ Examples:
 
 `run procedure MIDDLE_NAME_ALTERNATIVE_SPELLINGS`
 
-If the middle name passed in does not have an eligible alternative spelling, it will change to a middle name that does have one. The algorithm attempts to preserve the gender of the name, but cannot guarantee that.
+If the middle name passed in does not have an eligible alternative spelling, it will change to a middle name that does have one. The algorithm attempts to preserve the sex of the name, but cannot guarantee that.
 
 [See Alternative Spellings](#alternative-spellings)
 
